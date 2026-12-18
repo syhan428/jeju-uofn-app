@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주열방대학 앱 · 흑백 와이어프레임 v3 (운영처 MVP)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#111;--g1:#444;--g2:#767676;--g3:#bdbdbd;--g4:#e6e6e6;--g5:#f5f5f5}
+*{box-sizing:border-box}
+body{margin:0;background:#e4e4e4;color:var(--ink);font-family:Pretendard,'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* 상단 도구 막대 */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 24px;background:#fff;border-bottom:1.5px solid var(--ink)}
+.bar h1{margin:0 auto 0 0;font-size:16px;font-weight:800}
+.bar .hint{font-size:12px;color:var(--g2)}
+@media (max-width:900px){.bar .hint{display:none}.bar h1{font-size:14px}}
+.tb{height:38px;padding:0 16px;border-radius:19px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
+.tb.dark{background:var(--ink);color:#fff}
+.tb .n{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#fff;color:var(--ink);font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+.tb:not(.dark) .n{background:var(--ink);color:#fff}
+.tb:focus-visible,.go:focus-visible{outline:3px solid #000;outline-offset:2px}
+.jump{position:sticky;top:63px;z-index:19;display:flex;gap:6px;padding:10px 24px;background:#f0f0f0;border-bottom:1px solid var(--g3);overflow:auto}
+.jump a{flex:none;padding:6px 12px;border-radius:999px;border:1.2px solid var(--ink);background:#fff;color:var(--ink);font-size:12px;font-weight:700;text-decoration:none}
+
+/* 캔버스 */
+main{padding:32px 32px 120px}
+.sec{margin:0 0 64px;scroll-margin-top:120px}
+.sec>h2{margin:0 0 6px;font-size:22px;font-weight:800}
+.sec>p{margin:0 0 22px;font-size:13px;color:var(--g1);line-height:1.6;max-width:900px}
+.row{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start}
+.scr{width:390px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:130px}
+.scr-t{font-size:15px;font-weight:800}
+.scr-n{font-size:12px;line-height:1.5;color:var(--g1);min-height:36px}
+.scr.flash .ph{box-shadow:0 0 0 5px var(--ink)}
+
+/* 휴대폰 틀 */
+.ph{position:relative;width:390px;height:844px;overflow:hidden;background:#fff;border:2px solid var(--ink);border-radius:38px;transition:box-shadow .3s}
+.ph.tall{height:auto;min-height:844px;padding-bottom:96px}
+.pad{padding:20px}
+.col{display:flex;flex-direction:column;gap:14px}
+.r{display:flex;align-items:center;gap:8px}
+.sb{justify-content:space-between}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.h{font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.h2{font-size:17px;font-weight:800}
+.s{font-size:13px;line-height:1.55;color:var(--g1)}
+.xs{font-size:11px;color:var(--g2)}
+.b{font-weight:700}
+.lbl{font-size:13px;font-weight:700}
+
+/* 사진 자리 (X 표시) */
+.img{position:relative;display:flex;align-items:center;justify-content:center;background:
+ linear-gradient(to top right,transparent calc(50% - .8px),var(--g3) calc(50% - .8px),var(--g3) calc(50% + .8px),transparent calc(50% + .8px)),
+ linear-gradient(to bottom right,transparent calc(50% - .8px),var(--g3) calc(50% - .8px),var(--g3) calc(50% + .8px),transparent calc(50% + .8px)),var(--g4);border:1.5px solid var(--g2);border-radius:20px;overflow:hidden}
+.img>.lb{padding:4px 9px;border-radius:999px;background:#fff;border:1px solid var(--g2);font-size:11px;color:var(--g1)}
+.ov{position:absolute;display:flex;gap:6px}
+.full{position:absolute;inset:0;border:0;border-radius:0;align-items:flex-start;padding-top:120px}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 40%,rgba(0,0,0,.82) 100%)}
+.wt{color:#fff}
+.wt .s,.wt .xs{color:rgba(255,255,255,.85)}
+
+/* 요소 */
+.btn{height:54px;border-radius:27px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-align:center}
+.btn.w{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.inv{background:#fff;color:var(--ink)}
+.btn.line{background:transparent;color:#fff;border:1.5px solid #fff}
+.chip{display:inline-flex;align-items:center;padding:6px 11px;border-radius:999px;border:1.3px solid var(--ink);font-size:12px;font-weight:600;background:#fff;white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff}
+.chip.d{border-style:dashed}
+.chip.sm{padding:3px 8px;font-size:10px}
+.card{border:1.5px solid var(--g3);border-radius:20px;padding:14px;background:#fff}
+.card.k{border-color:var(--ink)}
+.card.dsh{border-style:dashed}
+.fld{border:1.5px solid var(--g3);border-radius:14px;padding:8px 14px;font-size:14px;background:#fff;min-height:50px}
+.fld .xs{display:block;margin-bottom:2px}
+.cir{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;text-align:center}
+.cir>i{width:58px;height:58px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.cir>i::after{content:"";width:20px;height:20px;border:1.5px solid var(--ink);border-radius:5px}
+.tile{min-height:84px;border:1.5px solid var(--g3);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;padding:8px;text-align:center}
+.tile::before{content:"";width:22px;height:22px;border:1.5px solid var(--ink);border-radius:6px}
+.tile.on{border:2px solid var(--ink);background:var(--g5)}
+.tile.on::before{background:var(--ink);content:"✓";color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff;flex:none}
+.dot.f{background:var(--ink)}
+.bar2{height:8px;border-radius:4px;background:var(--g4);overflow:hidden}
+.bar2>i{display:block;height:100%;width:72%;background:var(--ink)}
+.seg{display:flex;padding:4px;border:1.5px solid var(--g3);border-radius:22px}
+.seg>span{flex:1;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--g2)}
+.seg>span.on{background:var(--ink);color:#fff;font-weight:700}
+.av{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--g5);flex:none}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--ink);border-radius:30px 30px 0 0}
+.dash{border-top:2px dashed var(--g3)}
+.sw{width:48px;height:28px;border-radius:14px;border:1.5px solid var(--ink);background:#fff;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:var(--ink)}
+.sw.on{background:var(--ink)}
+.sw.on::after{left:auto;right:3px;background:#fff}
+.lock{opacity:.55}
+.tl{display:flex;gap:12px}
+.tl>.y{width:64px;flex:none;font-size:12px;font-weight:800}
+.tl>.ln{display:flex;flex-direction:column;align-items:center}
+.tl>.ln>i{width:2px;flex:1;background:var(--g3);min-height:20px}
+.msg{border:1.5px solid var(--ink);border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:13px;line-height:1.55;background:var(--g5)}
+.note{border-left:3px solid var(--ink);padding:4px 0 4px 10px;font-size:11px;line-height:1.5;color:var(--g1)}
+
+/* 하단 탭 */
+.nav{position:absolute;left:0;right:0;bottom:0;height:80px;padding-bottom:8px;border-top:1.5px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:space-around}
+.nav>span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--g2)}
+.nav>span::before{content:"";width:18px;height:18px;border:1.5px solid var(--g2);border-radius:5px}
+.nav>span.on{color:var(--ink);font-weight:800}
+.nav>span.on::before{background:var(--ink);border-color:var(--ink)}
+.nav>.plus{width:56px;height:56px;margin-top:-30px;border-radius:50%;background:var(--ink);color:#fff;font-size:28px;font-weight:300;border:5px solid #fff;outline:1.5px solid var(--ink);justify-content:center}
+.nav>.plus::before{display:none}
+.nav.adm{background:var(--ink);border-top-color:var(--ink)}
+.nav.adm>span{color:#9a9a9a}
+.nav.adm>span::before{border-color:#9a9a9a}
+.nav.adm>span.on{color:#fff}
+.nav.adm>span.on::before{background:#fff;border-color:#fff}
+.go{cursor:pointer}
+.bot{border:2px solid var(--ink);border-radius:22px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.botin{display:flex;align-items:center;height:44px;border-radius:22px;border:1.5px solid var(--g3);padding:0 6px 0 16px;background:var(--g5);font-size:13px;color:var(--g2)}
+.botin i{margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center}
+.bub{max-width:84%;padding:10px 14px;border-radius:18px;font-size:13px;line-height:1.5}
+.bub.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+.bub.ai{align-self:flex-start;background:var(--g5);border:1.5px solid var(--g3);border-bottom-left-radius:4px}
+.emb{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;background:#fff;flex:none}
+
+/* 편집 모드 */
+body.editing [data-eid]{outline:1px dashed var(--g2);outline-offset:1px;cursor:text}
+body.editing [data-eid]:hover{outline:1.5px solid var(--ink)}
+body.editing [data-eid]:focus{outline:2px solid var(--ink);background:#fff;color:var(--ink)}
+[data-eid].changed{box-shadow:inset 0 -5px 0 #cfcfcf}
+
+/* 수정 사항 패널 */
+.panel{position:fixed;top:0;right:0;bottom:0;z-index:30;width:440px;max-width:100%;background:#fff;border-left:2px solid var(--ink);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s}
+.panel.open{transform:none}
+.ph-h{padding:18px 20px;border-bottom:1.5px solid var(--ink);display:flex;align-items:center;justify-content:space-between}
+.ph-h b{font-size:17px}
+.list{flex:1;overflow:auto;padding:12px 20px;display:flex;flex-direction:column;gap:10px}
+.it{border:1.5px solid var(--g3);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.it .w{font-size:11px;font-weight:700;color:var(--g2)}
+.it .o{color:var(--g2);text-decoration:line-through}
+.it .nw{font-weight:700}
+.it .acts{display:flex;gap:6px}
+.it .acts button{height:28px;padding:0 10px;border-radius:14px;border:1.2px solid var(--ink);background:#fff;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.empty{padding:40px 10px;text-align:center;color:var(--g2);font-size:14px;line-height:1.6}
+.ph-f{padding:14px 20px;border-top:1.5px solid var(--ink);display:flex;flex-direction:column;gap:8px}
+.ph-f .r2{display:flex;gap:8px}
+.ph-f .tb{justify-content:center}
+.ph-f .r2 .tb{flex:1}
+.toast{position:fixed;left:50%;bottom:28px;z-index:40;transform:translateX(-50%) translateY(20px);opacity:0;padding:12px 18px;border-radius:24px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion: reduce){.panel,.toast,.ph{transition:none}}
+@media print{.bar,.jump,.panel,.toast{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>제주열방대학 앱 · 흑백 와이어프레임 v3 (운영처 MVP)</h1>
+  <span class="hint" id="hint">편집 모드를 켜면 화면 속 글자를 바로 고칠 수 있어요</span>
+  <button class="tb" id="bEdit" type="button" aria-pressed="false">✎ 편집 모드 켜기</button>
+  <button class="tb dark" id="bList" type="button">수정 사항 모아보기 <span class="n" id="cnt">0</span></button>
+</div>
+<nav class="jump" aria-label="구역 바로가기">
+  <a href="#sec-start">시작</a><a href="#sec-guest">게스트</a><a href="#sec-apply">신청 (로그인 없이)</a><a href="#sec-res">거주자 (학생·간사)</a><a href="#sec-bot">열방 도우미</a><a href="#sec-comm">커뮤니티</a><a href="#sec-admin">관리자 모드</a>
+</nav>
+
+<main>
+
+<!-- ===================== 시작 ===================== -->
+<section class="sec" id="sec-start">
+  <h2>시작</h2>
+  <p>첫 화면은 사진을 꽉 채우고 글자는 사진 안에 둬요. 로그인 상태에 따라 아래 버튼만 달라져요.</p>
+  <div class="row">
+
+    <div class="scr" id="s1" data-name="1. 첫 화면 (로그인 전)">
+      <div class="scr-t">1. 첫 화면 · 로그인 전</div>
+      <div class="scr-n">캠퍼스 사진 4장이 천천히 바뀌어요. 버튼은 "게스트로 입장하기"와 "로그인" 두 개</div>
+      <div class="ph">
+        <div class="img full"><span class="lb">사진 4장 슬라이드: 깃발 광장 · 파노라마 · 정문 표지석 · 눈 온 정문</span></div>
+        <div class="scrim"></div>
+        <div class="ov" style="left:20px;right:20px;top:20px"><i style="flex:1;height:3px;background:#fff"></i><i style="flex:1;height:3px;background:rgba(255,255,255,.4)"></i><i style="flex:1;height:3px;background:rgba(255,255,255,.4)"></i><i style="flex:1;height:3px;background:rgba(255,255,255,.4)"></i></div>
+        <div class="ov" style="left:20px;top:36px"><span class="chip">제주시 조천읍</span><span class="chip">since 1996</span></div>
+        <div class="col wt" style="position:absolute;left:24px;right:24px;bottom:30px;gap:12px">
+          <span class="av" style="width:58px;height:58px;background:transparent;border:2px solid #fff;color:#fff;font-size:10px">원형 로고</span>
+          <span class="h" style="font-size:34px">제주열방대학</span>
+          <span class="s" style="font-size:15px">하나님의 꿈과 비전을 따라<br>열방으로 나아갑니다</span>
+          <div class="col" style="gap:10px;margin-top:14px">
+            <span class="btn inv go" data-go="g1">게스트로 입장하기</span>
+            <span class="btn line go" data-go="s2">로그인</span>
+          </div>
+          <span class="xs" style="text-align:center">외부 단체·손님은 게스트로 입장해 예약과 게스트룸을 신청할 수 있어요</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scr" id="s1b" data-name="1-2. 첫 화면 (로그인 상태)">
+      <div class="scr-t">1-2. 첫 화면 · 로그인 상태</div>
+      <div class="scr-n">이미 로그인한 사람에게는 이름과 환영 인사, "입장하기" 버튼 하나만</div>
+      <div class="ph">
+        <div class="img full"><span class="lb">사진 4장 슬라이드: 깃발 광장 · 파노라마 · 정문 표지석 · 눈 온 정문</span></div>
+        <div class="scrim"></div>
+        <div class="ov" style="left:20px;right:20px;top:20px"><i style="flex:1;height:3px;background:#fff"></i><i style="flex:1;height:3px;background:rgba(255,255,255,.4)"></i><i style="flex:1;height:3px;background:rgba(255,255,255,.4)"></i><i style="flex:1;height:3px;background:rgba(255,255,255,.4)"></i></div>
+        <div class="col wt" style="position:absolute;left:24px;right:24px;bottom:30px;gap:12px">
+          <span class="s">제주열방대학</span>
+          <span class="h" style="font-size:32px">[이름] 님,<br>다시 만나서 반가워요</span>
+          <span class="chip" style="align-self:flex-start">CYP DTS · 학생</span>
+          <span class="btn inv go" data-go="r1" style="margin-top:16px">입장하기 →</span>
+          <span class="xs go" data-go="s2" style="text-align:center">다른 계정으로 로그인</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scr" id="s2" data-name="2. 로그인">
+      <div class="scr-t">2. 로그인</div>
+      <div class="scr-n">학생·간사 모두 같은 로그인. 계정 역할에 따라 거주자 홈 또는 관리 권한이 붙어요</div>
+      <div class="ph">
+        <div class="img" style="position:absolute;left:0;right:0;top:0;height:330px;border-radius:0;border-width:0 0 1.5px"><span class="lb">사진: 깃발 광장의 그네</span></div>
+        <span class="av go" data-go="s1" style="position:absolute;left:18px;top:22px;background:#fff;width:40px;height:40px">‹</span>
+        <div class="sheet col" style="top:290px;padding:28px 24px 24px">
+          <div class="col" style="gap:6px"><span class="h">다시 만나서 반가워요</span><span class="s">학생·간사 모두 같은 화면에서 로그인해요</span></div>
+          <div class="fld"><span class="xs">이메일</span>[name]@uofnjeju.org</div>
+          <div class="fld"><span class="xs">비밀번호</span>••••••••</div>
+          <span class="btn go" data-go="r1">로그인</span>
+          <div class="r" style="justify-content:center;gap:16px"><span class="xs">비밀번호 찾기</span><span class="xs">계정 문의</span></div>
+          <div class="card dsh">
+            <div class="xs b" style="margin-bottom:8px">시안 보기용 (실제 앱에는 없어요)</div>
+            <div class="g2"><span class="btn w go" data-go="r1" style="height:42px;font-size:13px">학생으로 보기</span><span class="btn w go" data-go="a0" style="height:42px;font-size:13px">관리 간사로 보기</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== 게스트 ===================== -->
+<section class="sec" id="sec-guest">
+  <h2>게스트 (로그인 없이)</h2>
+  <p>외부 손님·단체·지원자용. 내부 메뉴(수리 요청 등)는 숨기고 열방대학 소개, 훈련 과정, 신청만 보여요. 하단 탭: 홈 · 둘러보기 · 신청 · 로그인</p>
+  <div class="row">
+
+    <div class="scr" id="g1" data-name="G1. 게스트 홈">
+      <div class="scr-t">G1. 게스트 홈</div>
+      <div class="scr-n">사진 바로 아래에 열방 도우미(AI 채팅). 그 아래 훈련 과정, 공개 소식, 신청 (스크롤 전체)</div>
+      <div class="ph tall">
+        <div class="pad col" style="gap:14px">
+          <div class="r sb"><div class="r"><span class="emb">원형 로고</span><span class="b" style="font-size:17px">제주열방대학</span></div><span class="chip go" data-go="s2">로그인</span></div>
+          <div class="img" style="height:180px">
+            <span class="lb">사진: 깃발 광장과 B1동 (파란 하늘)</span>
+            <div class="ov col" style="left:14px;bottom:14px;gap:2px;background:#fff;padding:10px 12px;border-radius:12px;border:1px solid var(--g2)"><span class="xs">성령의 대학</span><span class="b">하나님의 꿈과 비전을 따라 열방으로</span></div>
+          </div>
+          <div class="bot go" data-go="b1">
+            <div class="r"><span class="av" style="background:var(--ink);color:#fff">AI</span><div class="col" style="gap:0"><span class="b">열방 도우미</span><span class="xs">예약 · 게스트룸 · 캠퍼스 안내를 채팅으로</span></div></div>
+            <div class="botin">무엇이든 물어보세요<i>↑</i></div>
+            <div class="r" style="gap:6px;flex-wrap:wrap"><span class="chip">게스트룸 신청하고 싶어요</span><span class="chip">수련회 단체 예약</span><span class="chip">오시는 길</span></div>
+          </div>
+          <div class="r sb"><span class="h2">어떤 훈련이 있나요?</span><span class="xs">전체 일정 ›</span></div>
+          <div class="card k r" style="gap:12px;padding:12px"><span class="av" style="border-radius:14px;width:48px;height:48px">DTS</span><div class="col" style="flex:1;gap:2px"><span class="b">예수제자훈련학교 (DTS)</span><span class="xs">12주 강의 + 전도여행 · 모든 과정의 첫걸음</span><span class="xs">2027년 2/23 · 8/31 시작</span></div></div>
+          <div class="card r" style="gap:12px;padding:12px"><span class="av" style="border-radius:14px;width:48px;height:48px">2단계</span><div class="col" style="flex:1;gap:2px"><span class="b">DTS 이후 과정</span><span class="xs">[성경연구학교 · 선교 · 상담 등 과정 목록 확인 필요]</span></div></div>
+          <div class="card r" style="gap:12px;padding:12px"><span class="av" style="border-radius:14px;width:48px;height:48px">세미나</span><div class="col" style="flex:1;gap:2px"><span class="b">세미나</span><span class="xs">짧은 기간 집중 훈련 · [세미나 목록 확인 필요]</span></div></div>
+          <div class="r sb"><span class="h2">열방대학 소식</span><span class="xs">공개 소식만</span></div>
+          <div class="r" style="gap:10px;margin-right:-20px;overflow:hidden">
+            <div class="card" style="flex:none;width:220px;padding:0;overflow:hidden"><div class="img" style="height:100px;border-radius:0;border-width:0 0 1.5px"><span class="lb">사진: 공동체 단체 사진</span></div><div class="col" style="padding:10px 12px;gap:2px"><span class="xs">CYP DTS 23기 · 어제</span><span class="s">전도여행 파송 예배를 드렸어요</span></div></div>
+            <div class="card" style="flex:none;width:220px;padding:0;overflow:hidden"><div class="img" style="height:100px;border-radius:0;border-width:0 0 1.5px"><span class="lb">사진: B1 중정</span></div><div class="col" style="padding:10px 12px;gap:2px"><span class="xs">운영처 · 공지</span><span class="s">12/26(토) 캠퍼스 대청소</span></div></div>
+          </div>
+          <div class="note">단체톡과 글쓰기는 로그인한 학생·간사만 쓸 수 있어요</div>
+          <span class="h2">방문·이용 신청</span>
+          <div class="g2"><div class="card k col go" data-go="g4" style="gap:4px;padding:12px"><span class="b">단체 시설 예약</span><span class="xs">강의실 · 식사 · 숙소</span></div><div class="card k col go" data-go="g6" style="gap:4px;padding:12px"><span class="b">게스트룸 신청</span><span class="xs">간사 · 선교사 · 수료생 · 공무</span></div></div>
+          <div class="r" style="justify-content:center;gap:12px;padding-top:6px"><span class="chip d">UofN 로고</span><span class="chip d">YWAM 로고</span></div>
+        </div>
+        <div class="nav"><span class="on">홈</span><span class="go" data-go="g2">둘러보기</span><span class="go" data-go="g3">신청</span><span class="go" data-go="s2">로그인</span></div>
+      </div>
+    </div>
+
+    <div class="scr" id="g2" data-name="G2. 열방대학 둘러보기">
+      <div class="scr-t">G2. 열방대학 둘러보기 (스크롤 전체)</div>
+      <div class="scr-n">지금의 열방대학 · 캠퍼스 지도 · 역사 · 공동체 · 오시는 길. 거주자도 같은 화면을 봐요</div>
+      <div class="ph tall">
+        <div class="img" style="height:380px;border-radius:0;border-width:0 0 1.5px"><span class="lb">사진: 캠퍼스 파노라마</span><span class="ov chip" style="left:20px;top:22px">CAMPUS TOUR</span></div>
+        <div class="card k col" style="position:relative;margin:-60px 12px 0;gap:8px;padding:20px"><span class="h" style="font-size:27px">열방대학 둘러보기</span><span class="s">제주열방대학은 YWAM 소속의 기독교 대학으로, 동아시아 선교의 허브로 자리매김하고 있어요. 제주의 자연과 다양한 문화 속에서 신앙과 삶을 함께 배워요.</span></div>
+
+        <div class="col" style="padding:30px 20px 0;gap:12px">
+          <div class="col" style="gap:2px"><span class="xs b">01</span><span class="h2" style="font-size:20px">지금의 열방대학</span></div>
+          <div class="g3">
+            <div class="card col" style="gap:2px;padding:12px"><span class="b" style="font-size:20px">1996</span><span class="xs">제주 DTS 1기</span></div>
+            <div class="card col" style="gap:2px;padding:12px"><span class="b" style="font-size:20px">4학기</span><span class="xs">1년 훈련 일정</span></div>
+            <div class="card col" style="gap:2px;padding:12px"><span class="b" style="font-size:20px">[ ]명</span><span class="xs">함께 사는 공동체</span></div>
+          </div>
+          <span class="s">DTS를 시작으로 성경, 선교, 상담 등 다양한 과정과 세미나가 1년 4학기로 진행돼요.</span>
+        </div>
+
+        <div class="col" style="padding:34px 20px 0;gap:12px">
+          <div class="col" style="gap:2px"><span class="xs b">02</span><span class="h2" style="font-size:20px">캠퍼스 지도</span></div>
+          <div class="card k" style="padding:0;overflow:hidden">
+            <div style="position:relative;height:260px;background:repeating-linear-gradient(0deg,#fff 0 19px,#eee 19px 20px),#fff">
+              <div style="position:absolute;left:14px;top:200px;width:70px;height:40px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">① 정문</div>
+              <div style="position:absolute;left:110px;top:150px;width:110px;height:70px;border:1.5px dashed var(--ink);border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">② 깃발 광장</div>
+              <div style="position:absolute;left:240px;top:150px;width:110px;height:56px;border:1.5px solid var(--ink);border-radius:8px;background:var(--g5);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">③ A동</div>
+              <div style="position:absolute;left:150px;top:30px;width:90px;height:90px;border:1.5px solid var(--ink);border-radius:8px;background:var(--g5);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;text-align:center">④ B1·B2동</div>
+              <div style="position:absolute;left:260px;top:40px;width:90px;height:70px;border:1.5px solid var(--ink);border-radius:8px;background:var(--g5);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">⑤ D동</div>
+              <div style="position:absolute;left:24px;top:40px;width:90px;height:64px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;text-align:center">⑥ 게스트룸</div>
+              <span class="chip sm" style="position:absolute;right:10px;bottom:10px">[실제 배치도로 교체]</span>
+            </div>
+            <div class="col" style="padding:12px 14px;gap:4px"><span class="xs">번호를 누르면 건물 사진과 설명이 나와요</span></div>
+          </div>
+        </div>
+
+        <div class="col" style="padding:34px 20px 0;gap:12px">
+          <div class="col" style="gap:2px"><span class="xs b">03</span><span class="h2" style="font-size:20px">열방대학의 역사</span></div>
+          <div class="col" style="gap:0">
+            <div class="tl"><span class="y">1989.02</span><span class="ln"><span class="dot f"></span><i></i></span><span class="s" style="padding-bottom:12px">한국예수전도단 간사총회에서 한국에 열방대학을 세우기로 결정</span></div>
+            <div class="tl"><span class="y">1994.02</span><span class="ln"><span class="dot"></span><i></i></span><span class="s" style="padding-bottom:12px">제주도 대학 부지를 받음</span></div>
+            <div class="tl"><span class="y">1996.09</span><span class="ln"><span class="dot f"></span><i></i></span><span class="s" style="padding-bottom:12px">제주 DTS 1기 시작 (제주 곽지)</span></div>
+            <div class="tl"><span class="y">1996.11</span><span class="ln"><span class="dot"></span><i></i></span><span class="s" style="padding-bottom:12px">로렌 커닝햄과 함께 북촌 캠퍼스 기공 예배</span></div>
+            <div class="tl"><span class="y">1997.07</span><span class="ln"><span class="dot"></span><i></i></span><span class="s" style="padding-bottom:12px">A, B1, B2동 완공</span></div>
+            <div class="tl"><span class="y">1997.09</span><span class="ln"><span class="dot f"></span><i></i></span><span class="s" style="padding-bottom:12px">제주 DTS 3기, 북촌 캠퍼스에서 시작</span></div>
+            <div class="tl"><span class="y">1998.09</span><span class="ln"><span class="dot"></span><i></i></span><span class="s" style="padding-bottom:12px">D동 완공</span></div>
+            <div class="tl"><span class="y">2001~</span><span class="ln"><span class="dot"></span></span><span class="s">[2001년 이후 연혁 추가 필요]</span></div>
+          </div>
+        </div>
+
+        <div class="col" style="padding:34px 20px 0;gap:12px">
+          <div class="col" style="gap:2px"><span class="xs b">04</span><span class="h2" style="font-size:20px">함께 사는 공동체</span></div>
+          <div class="card k" style="padding:0;overflow:hidden"><div class="img" style="height:180px;border-radius:0;border-width:0 0 1.5px"><span class="lb">사진: 공동체 단체 사진</span></div><div class="col" style="padding:16px;gap:4px"><span class="b" style="font-size:16px">"여러 나라에서 온 사람들이 한 식탁에 둘러앉아요"</span><span class="xs">DTS · 학교 · 간사 공동체</span></div></div>
+        </div>
+
+        <div class="col" style="padding:34px 20px 0;gap:12px">
+          <div class="col" style="gap:2px"><span class="xs b">05</span><span class="h2" style="font-size:20px">오시는 길</span></div>
+          <div class="card" style="padding:0;overflow:hidden"><div class="img" style="height:110px;border-radius:0;border-width:0 0 1.5px"><span class="lb">지도 앱 연결</span></div><div class="col" style="padding:14px;gap:6px"><span class="b" style="font-size:14px">제주특별자치도 제주시 조천읍 북흘로 135</span><span class="xs">대표전화 070-4272-5620 · 평일 10:00–17:00</span><div class="g2" style="padding-top:6px"><span class="btn w" style="height:42px;font-size:13px">지도 앱으로 보기</span><span class="btn w" style="height:42px;font-size:13px">전화하기</span></div></div></div>
+        </div>
+        <div class="nav"><span class="go" data-go="g1">홈</span><span class="on">둘러보기</span><span class="go" data-go="g3">신청</span><span class="go" data-go="s2">로그인</span></div>
+      </div>
+    </div>
+
+    <div class="scr" id="g3" data-name="G3. 신청 (탭)">
+      <div class="scr-t">G3. 신청 탭</div>
+      <div class="scr-n">무엇을 신청할지 고르고, 이미 신청했다면 신청 번호로 진행 상황을 확인해요</div>
+      <div class="ph">
+        <div class="pad col" style="gap:14px">
+          <span class="h">무엇을 신청할까요?</span>
+          <div class="card k col go" data-go="g4" style="gap:6px;padding:18px"><div class="r sb"><span class="h2">단체 시설 예약</span><span>›</span></div><span class="s">하루~며칠 단위로 강의실, 식사, 숙소를 함께 신청해요</span></div>
+          <div class="card k col go" data-go="g6" style="gap:6px;padding:18px"><div class="r sb"><span class="h2">게스트룸 신청</span><span>›</span></div><span class="s">간사, 선교사, 수료생, 공무 방문 등 개인 숙박. 방은 운영처가 배정해요</span></div>
+          <div class="card dsh col lock go" data-go="s2" style="gap:6px;padding:18px"><div class="r sb"><span class="h2">시설 수리 요청</span><span class="chip sm">로그인 필요</span></div><span class="s">캠퍼스에 사는 학생·간사만 쓸 수 있어요</span></div>
+          <div class="dash" style="margin:4px 0"></div>
+          <span class="h2">이미 신청하셨나요?</span>
+          <div class="g2"><div class="fld"><span class="xs">신청 번호</span>[R-2412-07]</div><div class="fld"><span class="xs">연락처 뒷자리</span>[1234]</div></div>
+          <span class="btn w go" data-go="g7">진행 상황 확인하기</span>
+        </div>
+        <div class="nav"><span class="go" data-go="g1">홈</span><span class="go" data-go="g2">둘러보기</span><span class="on">신청</span><span class="go" data-go="s2">로그인</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== 신청 ===================== -->
+<section class="sec" id="sec-apply">
+  <h2>신청 (로그인 없이)</h2>
+  <p>단체 시설 예약과 게스트룸 신청은 로그인 없이 이름·연락처·기간만 받아요. 신청하면 "요청됨" → 운영처 확인 → 확정 문자 또는 전화. 신청 번호로 진행 상황을 다시 볼 수 있어요.</p>
+  <div class="row">
+
+    <div class="scr" id="g4" data-name="G4. 단체 시설 예약 신청">
+      <div class="scr-t">G4. 단체 시설 예약 신청</div>
+      <div class="scr-n">자잘한 시간 단위가 아니라 단체팀이 날짜 단위로 강의실·식사·숙소를 한 번에 요청</div>
+      <div class="ph">
+        <div class="pad col" style="gap:12px">
+          <div class="r sb"><span class="av go" data-go="g3" style="width:40px;height:40px;background:#fff">‹</span><span class="xs b">로그인 없이 신청</span><span style="width:40px"></span></div>
+          <div class="col" style="gap:4px"><span class="h">단체 시설 예약 신청</span><span class="s">운영처가 확인 후 문자 또는 전화로 확정 안내를 드려요</span></div>
+          <div class="fld"><span class="xs">단체(팀) 이름</span>[OO교회 청년부 수련회]</div>
+          <div class="g2"><div class="fld"><span class="xs">담당자 이름</span>[이름]</div><div class="fld"><span class="xs">연락처</span>[010-0000-0000]</div></div>
+          <div class="g2"><div class="fld"><span class="xs">오는 날</span>[2027.01.12]</div><div class="fld"><span class="xs">가는 날</span>[2027.01.14]</div></div>
+          <div class="fld"><span class="xs">인원</span>[25]명 · [2박 3일]</div>
+          <span class="lbl">필요한 것 (여러 개 고를 수 있어요)</span>
+          <div class="g3"><span class="tile on">강의실</span><span class="tile on">식사</span><span class="tile on">숙소</span></div>
+          <div class="fld" style="min-height:58px"><span class="xs">요청 사항</span>[첫날 저녁부터 마지막 날 점심까지 식사, 찬양팀 장비]</div>
+        </div>
+        <div style="position:absolute;left:20px;right:20px;bottom:24px"><span class="btn go" data-go="g5">예약 요청하기</span></div>
+      </div>
+    </div>
+
+    <div class="scr" id="g5" data-name="G5. 단체 예약 요청됨">
+      <div class="scr-t">G5. 단체 예약 · 요청됨</div>
+      <div class="scr-n">요청 직후 화면. 확정되면 같은 번호로 확정 문자가 가거나 담당 간사가 전화해요</div>
+      <div class="ph">
+        <div class="pad col" style="gap:16px;padding-top:44px">
+          <span class="av" style="width:72px;height:72px;background:var(--ink);color:#fff;font-size:28px;align-self:center">✓</span>
+          <div class="col" style="gap:6px;align-items:center;text-align:center"><span class="h">예약 요청이 접수됐어요</span><span class="s">운영처가 확인하고 확정되면 문자로 알려 드려요.<br>필요하면 담당 간사가 전화드릴게요.</span></div>
+          <div class="card k" style="padding:0">
+            <div class="r sb" style="padding:14px 16px;background:var(--g5);border-radius:18px 18px 0 0"><div class="col" style="gap:2px"><span class="xs b">신청 번호 [R-2412-07]</span><span class="b">[OO교회 청년부 수련회]</span></div><span class="chip on">요청됨</span></div>
+            <div class="dash" style="margin:0 14px"></div>
+            <div class="g3" style="padding:14px 16px"><div class="col" style="gap:2px"><span class="xs">기간</span><span class="b" style="font-size:13px">[1/12~1/14]</span></div><div class="col" style="gap:2px"><span class="xs">인원</span><span class="b" style="font-size:13px">[25]명</span></div><div class="col" style="gap:2px"><span class="xs">필요</span><span class="b" style="font-size:13px">강의실·식사·숙소</span></div></div>
+          </div>
+          <span class="lbl">앞으로 이렇게 진행돼요</span>
+          <div class="r" style="gap:6px"><span class="chip on">① 요청됨</span><span>—</span><span class="chip">② 운영처 확인</span><span>—</span><span class="chip">③ 확정</span></div>
+          <span class="xs b">확정 문자 예시</span>
+          <div class="msg">[제주열방대학] [OO교회 청년부 수련회] 1/12~1/14 강의실·식사·숙소 예약이 확정되었습니다. 문의 070-4272-5620</div>
+        </div>
+        <div class="r" style="position:absolute;left:20px;right:20px;bottom:24px"><span class="btn w go" data-go="g1" style="width:120px">홈으로</span><span class="btn go" data-go="g3" style="flex:1">신청 번호 저장</span></div>
+      </div>
+    </div>
+
+    <div class="scr" id="g6" data-name="G6. 게스트룸 신청">
+      <div class="scr-t">G6. 게스트룸 신청</div>
+      <div class="scr-n">누구인지와 얼마나 머무는지만 받아요. 방은 운영처가 정해서 배정해요</div>
+      <div class="ph">
+        <div class="pad col" style="gap:12px">
+          <div class="r sb"><span class="av go" data-go="g3" style="width:40px;height:40px;background:#fff">‹</span><span class="xs b">로그인 없이 신청</span><span style="width:40px"></span></div>
+          <div class="col" style="gap:4px"><span class="h">게스트룸 신청</span><span class="s">방은 운영처가 확인하고 배정해 드려요</span></div>
+          <span class="lbl">어떤 분이신가요?</span>
+          <div class="r" style="gap:6px;flex-wrap:wrap"><span class="chip on">간사</span><span class="chip">선교사</span><span class="chip">수료생</span><span class="chip">공무</span><span class="chip">가족·지인</span><span class="chip">기타</span></div>
+          <div class="g2"><div class="fld"><span class="xs">이름</span>[이름]</div><div class="fld"><span class="xs">연락처</span>[010-0000-0000]</div></div>
+          <div class="fld"><span class="xs">소속 (선교단체·교회·베이스)</span>[YWAM OO베이스]</div>
+          <div class="g2"><div class="fld"><span class="xs">들어오는 날</span>[12/22 (화)]</div><div class="fld"><span class="xs">나가는 날</span>[12/24 (목)] · 2박</div></div>
+          <div class="g2"><div class="fld"><span class="xs">인원</span>[2]명</div><div class="fld"><span class="xs">방문 목적</span>[강의]</div></div>
+          <div class="fld"><span class="xs">요청 사항</span>[아이 동반, 1층이면 좋겠어요]</div>
+        </div>
+        <div style="position:absolute;left:20px;right:20px;bottom:24px"><span class="btn go" data-go="g7">신청하기</span></div>
+      </div>
+    </div>
+
+    <div class="scr" id="g7" data-name="G7. 신청 진행 상황">
+      <div class="scr-t">G7. 신청 진행 상황 (알림 예시 3가지)</div>
+      <div class="scr-n">신청 번호로 조회하면 보이는 화면. 같은 내용이 문자로도 가요</div>
+      <div class="ph">
+        <div class="pad col" style="gap:14px">
+          <div class="r sb"><span class="av go" data-go="g3" style="width:40px;height:40px;background:#fff">‹</span><span class="xs b">신청 번호 [G-2412-11]</span><span style="width:40px"></span></div>
+          <span class="h">게스트룸 신청</span>
+          <div class="card col" style="gap:8px"><div class="r sb"><span class="chip">① 신청됨</span><span class="xs">12/18 10:02</span></div><span class="s">신청이 접수됐어요. 운영처가 방을 확인하고 있어요.</span></div>
+          <div class="card k col" style="gap:8px"><div class="r sb"><span class="chip on">② 배정 완료</span><span class="xs">12/18 15:40</span></div><span class="b">[A2] 방이 배정됐어요</span><span class="s">12/22 (화) 15시부터 체크인 · 2박 · [2]명<br>도착하면 [본관 1층 운영처]에 들러 주세요.</span></div>
+          <div class="card dsh col" style="gap:8px"><div class="r sb"><span class="chip d">③ 조정 필요</span><span class="xs">다른 예시</span></div><span class="s">요청하신 날짜에는 빈 방이 없어요. <b>12/23~12/25</b>는 가능해요.</span><div class="g2"><span class="btn" style="height:40px;font-size:13px">바꾼 날짜로 할게요</span><span class="btn w" style="height:40px;font-size:13px">전화로 문의</span></div></div>
+          <div class="note">③은 운영처가 관리자 화면에서 "조정 필요"를 보내면 나타나요</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== 거주자 ===================== -->
+<section class="sec" id="sec-res">
+  <h2>거주자 (학생·간사, 로그인)</h2>
+  <p>하단 탭: 홈 · 커뮤니티 · + (바로 수리 요청) · 내 요청 · 내 정보. 둘러보기는 홈의 메뉴로 들어가요. 내 요청에는 수리 요청과 예약·게스트룸 신청 진행 상황이 함께 모여요.</p>
+  <div class="row">
+
+    <div class="scr" id="r1" data-name="R1. 거주자 홈">
+      <div class="scr-t">R1. 거주자 홈</div>
+      <div class="scr-n">오늘의 캠퍼스 사진 바로 아래 열방 도우미. 메뉴 4개, 이번 주 일정, 진행 중인 내 요청 (스크롤 전체)</div>
+      <div class="ph tall">
+        <div class="pad col" style="gap:16px">
+          <div class="r sb"><div class="col" style="gap:2px"><span class="s">좋은 아침이에요</span><span class="h" style="font-size:23px">[이름] 님</span></div><div class="r"><span class="av" style="background:#fff">알림</span><span class="av">[이]</span></div></div>
+          <div class="img go" data-go="g2" style="height:200px">
+            <span class="lb">사진: 큰 나무 (B동 중정)</span>
+            <span class="ov chip on" style="left:14px;top:14px">오늘의 캠퍼스</span>
+            <div class="ov col" style="left:16px;bottom:14px;gap:2px;background:#fff;padding:8px 12px;border-radius:12px;border:1px solid var(--g2)"><span class="b">큰 나무 그늘</span><span class="xs">B동 중정 · 쉬어 가기 좋은 곳</span></div>
+          </div>
+          <div class="bot go" data-go="b2">
+            <div class="r"><span class="av" style="background:var(--ink);color:#fff">AI</span><div class="col" style="gap:0"><span class="b">열방 도우미</span><span class="xs">수리 요청 · 예약 · 게스트룸 · 캠퍼스 안내</span></div></div>
+            <div class="botin">무엇이든 물어보세요<i>↑</i></div>
+            <div class="r" style="gap:6px;flex-wrap:wrap"><span class="chip">수리 요청하고 싶어요</span><span class="chip">이번 주 일정</span><span class="chip">부모님 게스트룸</span></div>
+          </div>
+          <span class="h2">무엇이 필요하세요?</span>
+          <div class="r sb"><span class="cir go" data-go="r2"><i></i>수리 요청</span><span class="cir go" data-go="g4"><i></i>단체 예약</span><span class="cir go" data-go="g6"><i></i>게스트룸</span><span class="cir go" data-go="g2"><i></i>둘러보기</span></div>
+          <div class="r sb"><span class="h2">이번 주 캠퍼스</span><span class="xs">전체 보기</span></div>
+          <div class="r" style="gap:10px;margin-right:-20px;overflow:hidden">
+            <div class="card k col" style="flex:none;width:150px;height:100px;justify-content:space-between;padding:12px"><span class="chip sm" style="align-self:flex-start">12/24 목</span><div class="col" style="gap:2px"><span class="b">성탄 예배</span><span class="xs">[대강당] · 저녁 7시</span></div></div>
+            <div class="card col" style="flex:none;width:150px;height:100px;justify-content:space-between;padding:12px"><span class="chip sm" style="align-self:flex-start">12/26 토</span><div class="col" style="gap:2px"><span class="b">캠퍼스 대청소</span><span class="xs">운영처 · 오전 10시</span></div></div>
+            <div class="card col" style="flex:none;width:150px;height:100px;justify-content:space-between;padding:12px"><span class="chip sm" style="align-self:flex-start">1/12 화</span><div class="col" style="gap:2px"><span class="b">외부 단체 방문</span><span class="xs">[OO교회] · 25명</span></div></div>
+          </div>
+          <div class="card r go" data-go="r4" style="padding:10px;gap:12px"><span class="img" style="width:46px;height:46px;border-radius:12px;flex:none"></span><div class="col" style="flex:1;gap:2px"><span class="b">[샤워실 배수구 막힘]</span><span class="xs">처리 중 · [이름] 간사가 맡았어요</span></div><span class="chip">3/4단계</span></div>
+        </div>
+        <div class="nav"><span class="on">홈</span><span class="go" data-go="c1">커뮤니티</span><span class="plus go" data-go="r2">+</span><span class="go" data-go="r4">내 요청</span><span class="go" data-go="r5">내 정보</span></div>
+      </div>
+    </div>
+
+    <div class="scr" id="r2" data-name="R2. 수리 요청 작성">
+      <div class="scr-t">R2. 수리 요청 작성</div>
+      <div class="scr-n">종류 → 건물(사진으로 고르기) → 내용·사진 → 보내기. 어디서든 + 버튼으로 들어와요</div>
+      <div class="ph">
+        <div class="pad col" style="gap:16px">
+          <div class="r sb"><span class="av go" data-go="r1" style="width:40px;height:40px;background:#fff">‹</span><span class="xs b">수리 요청</span><span style="width:40px"></span></div>
+          <div class="col" style="gap:4px"><span class="h">어디가 불편하세요?</span><span class="s">운영처가 확인하고 담당자를 정해 드려요</span></div>
+          <div class="g3"><span class="tile on">물 · 배관</span><span class="tile">전기 · 조명</span><span class="tile">문 · 창문</span><span class="tile">냉난방</span><span class="tile">가구 · 비품</span><span class="tile">기타</span></div>
+          <span class="lbl">어느 건물인가요?</span>
+          <div class="g4">
+            <div class="col" style="gap:4px"><span class="img" style="height:56px;border-radius:12px"></span><span class="xs" style="text-align:center">A동</span></div>
+            <div class="col" style="gap:4px"><span class="img" style="height:56px;border-radius:12px;border:2.5px solid var(--ink)"></span><span class="xs b" style="text-align:center;color:var(--ink)">B1·B2동</span></div>
+            <div class="col" style="gap:4px"><span class="img" style="height:56px;border-radius:12px"></span><span class="xs" style="text-align:center">D동</span></div>
+            <div class="col" style="gap:4px"><span class="fld" style="height:56px;min-height:0;display:flex;align-items:center;justify-content:center;font-size:11px">더 보기</span><span class="xs" style="text-align:center">&nbsp;</span></div>
+          </div>
+          <div class="fld" style="display:flex;align-items:center">[2층 공용 샤워실]</div>
+          <span class="lbl">무슨 일인지 알려 주세요</span>
+          <div class="fld" style="min-height:58px">[배수구가 막혀서 물이 잘 안 빠져요]</div>
+          <div class="r" style="gap:10px"><span class="fld" style="width:56px;height:56px;min-height:0;border-style:dashed;display:flex;align-items:center;justify-content:center;padding:0">＋</span><span class="xs">사진이 있으면 더 빨리 고칠 수 있어요</span></div>
+        </div>
+        <div class="r" style="position:absolute;left:20px;right:20px;bottom:24px"><span class="btn w" style="padding:0 18px;font-size:13px">● 급해요</span><span class="btn go" data-go="r3" style="flex:1">요청 보내기</span></div>
+      </div>
+    </div>
+
+    <div class="scr" id="r3" data-name="R3. 수리 요청 접수 완료">
+      <div class="scr-t">R3. 수리 요청 접수 완료</div>
+      <div class="scr-n">체크 표시와 함께 티켓 모양 접수증을 보여줘요</div>
+      <div class="ph">
+        <div class="img" style="position:absolute;left:12px;right:12px;top:12px;height:360px;border-radius:30px"><span class="lb">사진: 정원을 가꾸는 운영처</span></div>
+        <span class="av" style="position:absolute;left:50%;top:332px;margin-left:-38px;width:76px;height:76px;border:6px solid #fff;outline:1.5px solid var(--ink);background:var(--ink);color:#fff;font-size:24px">✓</span>
+        <div class="col" style="position:absolute;left:20px;right:20px;top:430px;align-items:center;gap:18px;text-align:center">
+          <div class="col" style="gap:6px;align-items:center"><span class="h">요청이 잘 접수됐어요</span><span class="s">담당 간사님이 정해지면 알림으로 알려 드릴게요</span></div>
+          <div class="card k" style="width:100%;padding:0;text-align:left">
+            <div class="r sb" style="padding:14px 16px;background:var(--g5);border-radius:18px 18px 0 0"><div class="col" style="gap:2px"><span class="xs b">접수 번호 [#2412-018]</span><span class="b">[샤워실 배수구 막힘]</span></div><span class="chip on">급해요</span></div>
+            <div class="dash" style="margin:0 14px"></div>
+            <div class="g3" style="padding:14px 16px"><div class="col" style="gap:2px"><span class="xs">종류</span><span class="b" style="font-size:13px">물 · 배관</span></div><div class="col" style="gap:2px"><span class="xs">위치</span><span class="b" style="font-size:13px">[B1동 2층]</span></div><div class="col" style="gap:2px"><span class="xs">예상</span><span class="b" style="font-size:13px">[1~2일]</span></div></div>
+          </div>
+        </div>
+        <div class="r" style="position:absolute;left:20px;right:20px;bottom:24px"><span class="btn w go" data-go="r1" style="width:120px">홈으로</span><span class="btn go" data-go="r4" style="flex:1">진행 상황 보기</span></div>
+      </div>
+    </div>
+
+    <div class="scr" id="r4" data-name="R4. 내 요청">
+      <div class="scr-t">R4. 내 요청</div>
+      <div class="scr-n">수리 요청 + 예약·게스트룸 신청 진행 상황을 한곳에서. "지금 어디까지 됐는지"가 보여요</div>
+      <div class="ph">
+        <div class="pad col" style="gap:14px">
+          <div class="r sb"><span class="h">내 요청</span><span class="chip on go" data-go="r2">+ 수리 요청</span></div>
+          <div class="r" style="gap:6px"><span class="chip on">전체 3</span><span class="chip">수리 2</span><span class="chip">예약·게스트룸 1</span><span class="chip">완료</span></div>
+          <div class="card k" style="padding:0;overflow:hidden">
+            <div class="img" style="height:96px;border-radius:0;border-width:0 0 1.5px"><span class="lb">요청 사진</span><span class="ov chip on" style="left:12px;top:12px">수리 · 처리 중</span></div>
+            <div class="col" style="padding:14px;gap:12px">
+              <div class="col" style="gap:2px"><span class="b" style="font-size:16px">[샤워실 배수구 막힘]</span><span class="xs">12/16 접수 · 물 · 배관 · [B1동 2층]</span></div>
+              <div class="bar2"><i></i></div>
+              <div class="r sb xs"><span>접수</span><span>배정</span><span class="b" style="color:var(--ink)">처리 중</span><span>완료</span></div>
+              <div class="col" style="gap:10px">
+                <div class="r" style="align-items:flex-start;gap:12px"><span class="dot f"></span><div class="col" style="gap:1px"><span class="b" style="font-size:13px">부품을 주문했어요</span><span class="xs">12/17 오후 2:10 · [이름] 간사</span></div></div>
+                <div class="r" style="align-items:flex-start;gap:12px"><span class="dot"></span><div class="col" style="gap:1px"><span style="font-size:13px">담당자가 정해졌어요</span><span class="xs">12/16 오전 10:30</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card r" style="padding:10px;gap:12px"><span class="img" style="width:50px;height:50px;border-radius:14px;flex:none"></span><div class="col" style="flex:1;gap:2px"><span class="b">[방 전등 깜빡임]</span><span class="xs">수리 · [A동 1층] · 12/17 접수</span></div><span class="chip">접수됨</span></div>
+          <div class="card r" style="padding:10px;gap:12px"><span class="av" style="width:50px;height:50px;border-radius:14px">숙소</span><div class="col" style="flex:1;gap:2px"><span class="b">[부모님 방문] 게스트룸</span><span class="xs">12/22~12/24 · 2명</span></div><span class="chip on">배정 완료</span></div>
+        </div>
+        <div class="nav"><span class="go" data-go="r1">홈</span><span class="go" data-go="c1">커뮤니티</span><span class="plus go" data-go="r2">+</span><span class="on">내 요청</span><span class="go" data-go="r5">내 정보</span></div>
+      </div>
+    </div>
+
+    <div class="scr" id="r5" data-name="R5. 내 정보">
+      <div class="scr-t">R5. 내 정보</div>
+      <div class="scr-n">내 역할, 알림 받는 방법, 로그아웃. 관리 권한이 있는 간사에게는 관리자 모드 줄이 하나 더 보여요</div>
+      <div class="ph">
+        <div class="pad col" style="gap:14px">
+          <span class="h">내 정보</span>
+          <div class="card k r" style="gap:12px"><span class="av" style="width:56px;height:56px">[이]</span><div class="col" style="flex:1;gap:4px"><span class="b" style="font-size:17px">[이름]</span><span class="xs">[name]@uofnjeju.org</span><div class="r" style="gap:4px"><span class="chip sm on">학생</span><span class="chip sm">CYP DTS</span><span class="chip sm">[B1동 203호]</span></div></div></div>
+          <div class="card" style="padding:4px 14px">
+            <div class="r sb" style="height:52px"><span class="b" style="font-size:14px">앱 알림</span><span class="sw on"></span></div><div class="dash"></div>
+            <div class="r sb" style="height:52px"><span class="b" style="font-size:14px">문자로도 받기</span><span class="sw"></span></div><div class="dash"></div>
+            <div class="r sb" style="height:52px"><span class="b" style="font-size:14px">언어</span><span class="xs">한국어 ›</span></div>
+          </div>
+          <div class="card dsh r sb go" data-go="a0" style="gap:10px"><div class="col" style="gap:2px"><span class="b" style="font-size:14px">관리자 모드</span><span class="xs">관리 권한이 있는 간사에게만 보여요</span></div><span class="sw"></span></div>
+          <div class="card" style="padding:4px 14px">
+            <div class="r sb" style="height:52px"><span style="font-size:14px">운영처 문의</span><span class="xs">070-4272-5620 ›</span></div><div class="dash"></div>
+            <div class="r sb" style="height:52px"><span style="font-size:14px">로그아웃</span><span class="xs">›</span></div>
+          </div>
+        </div>
+        <div class="nav"><span class="go" data-go="r1">홈</span><span class="go" data-go="c1">커뮤니티</span><span class="plus go" data-go="r2">+</span><span class="go" data-go="r4">내 요청</span><span class="on">내 정보</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== 열방 도우미 ===================== -->
+<section class="sec" id="sec-bot">
+  <h2>열방 도우미 (AI 채팅)</h2>
+  <p>게스트 홈과 거주자 홈 모두 사진 바로 아래에 있어요. 채팅으로 필요한 정보를 하나씩 물어보고, 요약을 보여 준 뒤 확인을 받으면 신청을 대신 넣어 줘요. 방 배정이나 확정은 약속하지 않고 운영처로 넘겨요.</p>
+  <div class="row">
+
+    <div class="scr" id="b1" data-name="B1. 도우미 · 게스트룸 신청 (게스트)">
+      <div class="scr-t">B1. 도우미 · 게스트룸 신청 (게스트)</div>
+      <div class="scr-n">대화로 신분·이름·연락처·기간·인원을 받고, 요약 확인 뒤 신청 카드가 생겨요</div>
+      <div class="ph">
+        <div class="r sb" style="padding:16px 20px 10px;border-bottom:1.5px solid var(--g3)"><span class="av go" data-go="g1" style="width:40px;height:40px;background:#fff">‹</span><span class="b">열방 도우미</span><span class="chip sm">AI</span></div>
+        <div class="col" style="padding:14px 16px;gap:10px">
+          <div class="bub ai">안녕하세요, 열방 도우미예요. 무엇이 필요하세요?</div>
+          <div class="bub me">다음 주에 게스트룸 쓰고 싶어요</div>
+          <div class="bub ai">좋아요! 어떤 분이신가요? (간사, 선교사, 수료생, 공무 등) 그리고 들어오고 나가는 날을 알려 주세요.</div>
+          <div class="bub me">선교사예요. 12월 22일부터 24일까지 2명이요</div>
+          <div class="bub ai">정리해 볼게요. 선교사 · 12/22(화)~12/24(목) 2박 · 2명. 이름과 연락처도 알려 주시면 이대로 신청할게요.</div>
+          <div class="bub me">[이름], 010-0000-0000 이에요. 신청해 주세요</div>
+          <div class="card k col" style="gap:6px"><div class="r sb"><span class="b">게스트룸 · [이름]</span><span class="chip sm on">신청됨</span></div><span class="xs">12/22~12/24 · 2명 · G-2412-11</span><span class="btn" style="height:38px;font-size:13px">진행 상황 보기</span></div>
+        </div>
+        <div class="r" style="position:absolute;left:0;right:0;bottom:0;padding:10px 12px 16px;border-top:1.5px solid var(--g3);background:#fff"><span class="botin" style="flex:1">메시지를 입력하세요<i>↑</i></span></div>
+      </div>
+    </div>
+
+    <div class="scr" id="b2" data-name="B2. 도우미 · 수리 요청 (거주자)">
+      <div class="scr-t">B2. 도우미 · 수리 요청 (거주자)</div>
+      <div class="scr-n">로그인한 사람은 이름·방을 이미 알아서 더 짧아요. 진행 상황도 물어볼 수 있어요</div>
+      <div class="ph">
+        <div class="r sb" style="padding:16px 20px 10px;border-bottom:1.5px solid var(--g3)"><span class="av go" data-go="r1" style="width:40px;height:40px;background:#fff">‹</span><span class="b">열방 도우미</span><span class="chip sm">AI</span></div>
+        <div class="col" style="padding:14px 16px;gap:10px">
+          <div class="bub me">방 전등이 계속 깜빡여요</div>
+          <div class="bub ai">불편하셨겠어요. [B1동 203호] 방 천장 전등이 맞나요? 급한 상황인지도 알려 주세요.</div>
+          <div class="bub me">네 맞아요. 급하진 않아요</div>
+          <div class="bub ai">전기 · 조명 / B1동 203호 천장 전등 깜빡임 / 보통으로 요청할게요. 괜찮을까요?</div>
+          <div class="bub me">네</div>
+          <div class="card k col" style="gap:6px"><div class="r sb"><span class="b">방 전등 깜빡임</span><span class="chip sm on">접수</span></div><span class="xs">전기 · 조명 · B1동 203호 · #2412-031</span><span class="btn" style="height:38px;font-size:13px">진행 상황 보기</span></div>
+          <div class="bub me">샤워실 수리는 어디까지 됐어?</div>
+          <div class="bub ai">[박요셉] 간사님이 맡아서 처리 중이에요. 부품을 주문했고 내일 오후에 고칠 예정이에요.</div>
+        </div>
+        <div class="r" style="position:absolute;left:0;right:0;bottom:0;padding:10px 12px 16px;border-top:1.5px solid var(--g3);background:#fff"><span class="botin" style="flex:1">메시지를 입력하세요<i>↑</i></span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== 커뮤니티 ===================== -->
+<section class="sec" id="sec-comm">
+  <h2>커뮤니티 (거주자 탭)</h2>
+  <p>소식(공지·소식·나눔·기도 제목)과 단체톡 두 칸. 게스트는 "공개"로 올린 공지·소식만 게스트 홈에서 읽을 수 있어요. 단체톡방은 학교·건물·사역 단위로 운영처가 만들어요.</p>
+  <div class="row">
+
+    <div class="scr" id="c1" data-name="C1. 커뮤니티 · 소식">
+      <div class="scr-t">C1. 커뮤니티 · 소식</div>
+      <div class="scr-n">사진과 함께 소식을 나누고 좋아요·댓글. 글쓰기에서 게스트 공개 여부를 골라요</div>
+      <div class="ph">
+        <div class="pad col" style="gap:12px">
+          <div class="r sb"><span class="h">커뮤니티</span><span class="chip on">✎ 글쓰기</span></div>
+          <div class="seg"><span class="on">소식</span><span class="go" data-go="c2">단체톡</span></div>
+          <div class="r" style="gap:6px"><span class="chip sm on">전체</span><span class="chip sm">공지</span><span class="chip sm">소식</span><span class="chip sm">나눔</span><span class="chip sm">기도 제목</span></div>
+          <div class="col" style="gap:8px">
+            <div class="r"><span class="av" style="width:36px;height:36px">운</span><div class="col" style="gap:0;flex:1"><span class="b">운영처</span><span class="xs">2시간 전 · 공개</span></div><span class="chip sm">공지</span></div>
+            <span class="s" style="color:var(--ink)">12/26(토) 오전 10시 캠퍼스 대청소가 있어요. 각 동 앞에 모여 주세요!</span>
+            <div class="img" style="height:150px"><span class="lb">사진: B1 중정 피크닉 테이블</span></div>
+            <div class="r" style="gap:14px"><span class="xs b">♡ 24</span><span class="xs">댓글 5</span></div>
+          </div>
+          <div class="dash"></div>
+          <div class="col" style="gap:8px">
+            <div class="r"><span class="av" style="width:36px;height:36px">C</span><div class="col" style="gap:0;flex:1"><span class="b">CYP DTS 23기</span><span class="xs">어제 · 공개</span></div><span class="chip sm">소식</span></div>
+            <span class="s" style="color:var(--ink)">전도여행 파송 예배를 드렸어요. 기도해 주신 모든 분들 고맙습니다</span>
+            <div class="img" style="height:110px"><span class="lb">사진: 공동체 단체 사진</span></div>
+          </div>
+        </div>
+        <div class="nav"><span class="go" data-go="r1">홈</span><span class="on">커뮤니티</span><span class="plus go" data-go="r2">+</span><span class="go" data-go="r4">내 요청</span><span class="go" data-go="r5">내 정보</span></div>
+      </div>
+    </div>
+
+    <div class="scr" id="c2" data-name="C2. 커뮤니티 · 단체톡 목록">
+      <div class="scr-t">C2. 커뮤니티 · 단체톡 목록</div>
+      <div class="scr-n">내가 속한 단체톡방. 학교 기수, 사는 건물, 운영처 공지방, 사역 모임</div>
+      <div class="ph">
+        <div class="pad col" style="gap:12px">
+          <div class="r sb"><span class="h">커뮤니티</span></div>
+          <div class="seg"><span class="go" data-go="c1">소식</span><span class="on">단체톡</span></div>
+          <div class="col" style="gap:0">
+            <div class="r go" data-go="c3" style="gap:12px;padding:12px 0;border-bottom:1.5px solid var(--g4)"><span class="av" style="border-radius:16px;width:50px;height:50px">CY</span><div class="col" style="gap:0;flex:1"><div class="r sb"><span class="b">CYP DTS 23기</span><span class="xs">32명</span></div><span class="xs">간식은 제가 챙겨갈게요</span></div><span class="chip sm on">3</span></div>
+            <div class="r" style="gap:12px;padding:12px 0;border-bottom:1.5px solid var(--g4)"><span class="av" style="border-radius:16px;width:50px;height:50px">B1</span><div class="col" style="gap:0;flex:1"><div class="r sb"><span class="b">B1동 생활방</span><span class="xs">41명</span></div><span class="xs">2층 샤워실 수리는 내일 오후 예정이에요</span></div><span class="chip sm on">1</span></div>
+            <div class="r" style="gap:12px;padding:12px 0;border-bottom:1.5px solid var(--g4)"><span class="av" style="border-radius:16px;width:50px;height:50px">운영</span><div class="col" style="gap:0;flex:1"><div class="r sb"><span class="b">운영처 공지방</span><span class="xs">186명</span></div><span class="xs">12/24(목) 성탄 예배 후 다과가 있어요</span></div></div>
+            <div class="r" style="gap:12px;padding:12px 0;border-bottom:1.5px solid var(--g4)"><span class="av" style="border-radius:16px;width:50px;height:50px">중보</span><div class="col" style="gap:0;flex:1"><div class="r sb"><span class="b">수요 중보기도</span><span class="xs">23명</span></div><span class="xs">이번 주는 B동 세미나실에서 모여요</span></div></div>
+          </div>
+          <div class="note">단체톡방은 학교·건물·사역 단위로 운영처가 만들어요</div>
+        </div>
+        <div class="nav"><span class="go" data-go="r1">홈</span><span class="on">커뮤니티</span><span class="plus go" data-go="r2">+</span><span class="go" data-go="r4">내 요청</span><span class="go" data-go="r5">내 정보</span></div>
+      </div>
+    </div>
+
+    <div class="scr" id="c3" data-name="C3. 단체톡방">
+      <div class="scr-t">C3. 단체톡방</div>
+      <div class="scr-n">메시지를 주고받는 방. 하단 탭은 숨기고 입력창을 둬요</div>
+      <div class="ph">
+        <div class="r sb" style="padding:16px 20px 10px;border-bottom:1.5px solid var(--g3)"><span class="av go" data-go="c2" style="width:40px;height:40px;background:#fff">‹</span><span class="b">CYP DTS 23기</span><span class="xs">32</span></div>
+        <div class="col" style="padding:14px 16px;gap:12px">
+          <span class="xs" style="align-self:center">12월 18일 금요일</span>
+          <div class="r" style="align-items:flex-end;gap:8px"><span class="av" style="width:32px;height:32px">정</span><div class="col" style="gap:2px"><span class="xs">[정은]</span><div class="bub ai" style="max-width:240px">오늘 저녁 7시 강의실 바뀌었어요! A동 대강의실로 와 주세요</div></div></div>
+          <div class="r" style="align-items:flex-end;gap:8px"><span class="av" style="width:32px;height:32px">민</span><div class="col" style="gap:2px"><span class="xs">[민준]</span><div class="bub ai">네 알겠습니다</div></div></div>
+          <div class="bub me">간식은 제가 챙겨갈게요</div>
+        </div>
+        <div class="r" style="position:absolute;left:0;right:0;bottom:0;padding:10px 12px 16px;border-top:1.5px solid var(--g3);background:#fff"><span class="botin" style="flex:1">메시지 보내기<i>↑</i></span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== 관리자 ===================== -->
+<section class="sec" id="sec-admin">
+  <h2>관리자 모드 (관리 권한 간사)</h2>
+  <p>같은 앱 안에서 스위치로 전환해요. 켜면 화면 위에 검은 띠가 생기고 하단 탭이 관리용으로 바뀌어요: 관리 홈 · 수리 · 예약 · 게스트룸. 끄면 다시 거주자 화면으로 돌아가요.</p>
+  <div class="row">
+
+    <div class="scr" id="a0" data-name="A0. 간사 홈 (일반 모드)">
+      <div class="scr-t">A0. 간사 홈 · 일반 모드</div>
+      <div class="scr-n">관리 권한이 있는 간사의 거주자 홈. 맨 위에 관리자 모드 스위치가 보여요</div>
+      <div class="ph">
+        <div class="pad col" style="gap:16px">
+          <div class="card k r sb go" data-go="a1" style="padding:12px 14px"><div class="col" style="gap:2px"><span class="b" style="font-size:14px">관리자 모드</span><span class="xs">새 수리 요청 [3] · 예약 [2] · 게스트룸 [4]</span></div><span class="sw"></span></div>
+          <div class="r sb"><div class="col" style="gap:2px"><span class="s">운영처</span><span class="h" style="font-size:23px">[이름] 간사님</span></div><span class="av">[김]</span></div>
+          <div class="img" style="height:190px"><span class="lb">사진: 오늘의 캠퍼스</span></div>
+          <span class="h2">무엇이 필요하세요?</span>
+          <div class="r sb"><span class="cir go" data-go="r2"><i></i>수리 요청</span><span class="cir go" data-go="g4"><i></i>단체 예약</span><span class="cir go" data-go="g6"><i></i>게스트룸</span><span class="cir go" data-go="r4"><i></i>내 요청</span></div>
+          <div class="note">일반 모드에서는 학생과 같은 화면이에요. 관리 업무는 스위치를 켠 뒤에만 보여서 섞이지 않아요.</div>
+        </div>
+        <div class="nav"><span class="on">홈</span><span class="go" data-go="c1">커뮤니티</span><span class="plus go" data-go="r2">+</span><span class="go" data-go="r4">내 요청</span><span class="go" data-go="r5">내 정보</span></div>
+      </div>
+    </div>
+
+    <div class="scr" id="a1" data-name="A1. 관리 홈">
+      <div class="scr-t">A1. 관리 홈 · 관리자 모드 켬</div>
+      <div class="scr-n">오늘 처리할 숫자와 할 일 목록. 수리·예약·게스트룸이 한 목록에 급한 순서로</div>
+      <div class="ph">
+        <div class="r sb" style="padding:14px 20px;background:var(--ink);color:#fff"><span class="b" style="font-size:13px">관리자 모드</span><span class="sw on go" data-go="a0" style="border-color:#fff;background:#fff"></span></div>
+        <div class="pad col" style="gap:14px">
+          <div class="col" style="gap:2px"><span class="s">운영처 · 12/18 (금)</span><span class="h">오늘 할 일</span></div>
+          <div class="g3">
+            <div class="card k col sb go" data-go="a2" style="height:92px;padding:12px"><span style="font-size:12px;font-weight:600">새 수리 요청</span><span style="font-size:28px;font-weight:800">[3]</span></div>
+            <div class="card col sb go" data-go="a5" style="height:92px;padding:12px"><span style="font-size:12px;font-weight:600">예약 요청</span><span style="font-size:28px;font-weight:800">[2]</span></div>
+            <div class="card col sb go" data-go="a6" style="height:92px;padding:12px"><span style="font-size:12px;font-weight:600">게스트룸 대기</span><span style="font-size:28px;font-weight:800">[4]</span></div>
+          </div>
+          <div class="card r sb"><div class="col" style="gap:2px"><span class="b">오늘 체크인 [2] · 체크아웃 [1]</span><span class="xs">[A2] 손님 15시 · [OO교회] 25명 16시</span></div><span class="xs">›</span></div>
+          <span class="h2">처리할 일</span>
+          <div class="card r go" data-go="a3" style="padding:10px;gap:12px"><span class="img" style="width:48px;height:48px;border-radius:12px;flex:none"></span><div class="col" style="flex:1;gap:2px"><span class="b">[샤워실 배수구 막힘]</span><span class="xs">수리 · [B1동 2층] · 담당 없음</span></div><span class="chip on">급해요</span></div>
+          <div class="card r go" data-go="a5" style="padding:10px;gap:12px"><span class="av" style="width:48px;height:48px;border-radius:12px">예약</span><div class="col" style="flex:1;gap:2px"><span class="b">[OO교회 청년부 수련회]</span><span class="xs">단체 예약 · 1/12~1/14 · 25명</span></div><span class="chip">요청됨</span></div>
+          <div class="card r go" data-go="a6" style="padding:10px;gap:12px"><span class="av" style="width:48px;height:48px;border-radius:12px">숙소</span><div class="col" style="flex:1;gap:2px"><span class="b">[이름] 선교사</span><span class="xs">게스트룸 · 12/22~12/24 · 2명</span></div><span class="chip">배정 대기</span></div>
+        </div>
+        <div class="nav adm"><span class="on">관리 홈</span><span class="go" data-go="a2">수리</span><span class="go" data-go="a5">예약</span><span class="go" data-go="a6">게스트룸</span></div>
+      </div>
+    </div>
+
+    <div class="scr" id="a2" data-name="A2. 수리 접수함">
+      <div class="scr-t">A2. 수리 접수함</div>
+      <div class="scr-n">요청자가 올린 사진이 썸네일로 보여서 무슨 일인지 바로 알 수 있어요</div>
+      <div class="ph">
+        <div class="r sb" style="padding:14px 20px;background:var(--ink);color:#fff"><span class="b" style="font-size:13px">관리자 모드</span><span class="sw on" style="border-color:#fff;background:#fff"></span></div>
+        <div class="pad col" style="gap:14px">
+          <div class="r sb"><span class="h">수리 접수함</span><span class="av" style="width:40px;height:40px;background:#fff">검색</span></div>
+          <div class="r" style="gap:6px"><span class="chip on">전체 8</span><span class="chip">새 요청 3</span><span class="chip">처리 중 5</span><span class="chip">내 담당</span></div>
+          <span class="xs b">오늘</span>
+          <div class="card r go" data-go="a3" style="gap:12px;align-items:flex-start"><span class="img" style="width:60px;height:60px;border-radius:16px;flex:none"></span><div class="col" style="flex:1;gap:5px"><div class="r" style="gap:4px"><span class="chip sm on">급해요</span><span class="chip sm">새 요청</span></div><span class="b" style="font-size:15px">[샤워실 배수구 막힘]</span><span class="xs">[B1동 2층] · [학생 이름] · 2시간 전</span></div></div>
+          <div class="card r go" data-go="a3" style="gap:12px;align-items:flex-start"><span class="av" style="width:60px;height:60px;border-radius:16px">전기</span><div class="col" style="flex:1;gap:5px"><div class="r" style="gap:4px"><span class="chip sm on">급해요</span><span class="chip sm">새 요청</span></div><span class="b" style="font-size:15px">[강의실 콘센트 불꽃]</span><span class="xs">[A동 2층] · [간사 이름] · 30분 전</span></div></div>
+          <div class="card r go" data-go="a3" style="gap:12px;align-items:flex-start"><span class="img" style="width:60px;height:60px;border-radius:16px;flex:none"></span><div class="col" style="flex:1;gap:5px"><div class="r" style="gap:4px"><span class="chip sm">새 요청</span></div><span class="b" style="font-size:15px">[방 전등 깜빡임]</span><span class="xs">[A동 1층] · [학생 이름] · 4시간 전</span></div></div>
+          <span class="xs b">처리 중</span>
+          <div class="card r go" data-go="a3" style="gap:12px;align-items:flex-start"><span class="img" style="width:60px;height:60px;border-radius:16px;flex:none"></span><div class="col" style="flex:1;gap:5px"><div class="r" style="gap:4px"><span class="chip sm d">처리 중</span></div><span class="b" style="font-size:15px">[정문 외등 고장]</span><span class="xs">담당 [이름] 간사 · 어제</span></div></div>
+        </div>
+        <div class="nav adm"><span class="go" data-go="a1">관리 홈</span><span class="on">수리</span><span class="go" data-go="a5">예약</span><span class="go" data-go="a6">게스트룸</span></div>
+      </div>
+    </div>
+
+    <div class="scr" id="a3" data-name="A3. 수리 처리">
+      <div class="scr-t">A3. 수리 처리</div>
+      <div class="scr-n">담당자 정하기, 진행 상태 바꾸기, 요청자에게 보일 메모 남기기</div>
+      <div class="ph">
+        <div class="img" style="position:absolute;left:0;right:0;top:0;height:260px;border-radius:0;border-width:0 0 1.5px"><span class="lb">요청자가 올린 사진</span></div>
+        <div class="r sb" style="position:absolute;left:18px;right:18px;top:22px"><span class="av go" data-go="a2" style="width:40px;height:40px;background:#fff">‹</span><span class="chip">요청자 사진 1장</span></div>
+        <div class="sheet col" style="top:222px;padding:22px 20px 0;gap:14px">
+          <div class="col" style="gap:6px"><div class="r" style="gap:6px"><span class="chip on">급해요</span><span class="chip">물 · 배관</span><span class="chip">[#2412-018]</span></div><span class="h" style="font-size:22px">[샤워실 배수구 막힘]</span><span class="s">"[배수구가 막혀서 물이 잘 안 빠져요]" · [학생 이름] · [B1동 2층]</span></div>
+          <span class="lbl">담당자</span>
+          <div class="r" style="gap:14px"><span class="cir" style="font-size:11px"><b class="av" style="background:var(--ink);color:#fff">나</b>[나]</span><span class="cir" style="font-size:11px"><b class="av">김</b>[김OO]</span><span class="cir" style="font-size:11px"><b class="av">박</b>[박OO]</span><span class="cir" style="font-size:11px"><b class="av">이</b>[이OO]</span><span class="cir" style="font-size:11px"><b class="av" style="background:#fff;border-style:dashed">＋</b>외부 업체</span></div>
+          <span class="lbl">진행 상태</span>
+          <div class="seg"><span>접수</span><span>배정</span><span class="on">처리 중</span><span>완료</span></div>
+          <div class="r sb"><span class="lbl">요청자에게 남길 말</span><span class="xs">요청자에게 보여요</span></div>
+          <div class="fld" style="font-size:13px;display:flex;align-items:center">[부품을 주문했어요. 내일 오후에 고칠게요]</div>
+        </div>
+        <div class="r" style="position:absolute;left:20px;right:20px;bottom:24px"><span class="btn w" style="width:110px">저장</span><span class="btn go" data-go="a4" style="flex:1">완료 처리하기</span></div>
+      </div>
+    </div>
+
+    <div class="scr" id="a4" data-name="A4. 수리 처리 완료">
+      <div class="scr-t">A4. 수리 처리 완료</div>
+      <div class="scr-n">고친 뒤 사진과 메모는 요청자에게, 자재·비용은 운영처 내부용으로 남겨요</div>
+      <div class="ph">
+        <div class="img" style="position:absolute;left:0;right:0;top:0;height:280px;border-radius:0;border:0;opacity:.45"></div>
+        <div class="sheet col" style="height:640px;padding:14px 20px 24px;gap:16px">
+          <span style="align-self:center;width:40px;height:5px;border-radius:3px;background:var(--g3)"></span>
+          <div class="r" style="gap:12px"><span class="av" style="width:48px;height:48px;background:var(--ink);color:#fff;font-size:18px">✓</span><div class="col" style="gap:2px"><span class="h" style="font-size:21px">완료 처리</span><span class="xs">[샤워실 배수구 막힘] · 처리 기간 [2일]</span></div></div>
+          <div class="r sb"><span class="lbl">고친 뒤 사진</span><span class="xs">요청자에게 함께 보내요</span></div>
+          <div class="r"><span class="img" style="width:96px;height:96px;border-radius:18px"></span><span class="fld" style="width:96px;height:96px;border-style:dashed;display:flex;align-items:center;justify-content:center;font-size:12px">＋ 추가</span></div>
+          <span class="lbl">완료 메모</span>
+          <div class="fld" style="font-size:13px;display:flex;align-items:center">[배수구 트랩을 새것으로 바꿨어요. 이제 물이 잘 빠져요!]</div>
+          <div class="card col" style="gap:8px;background:var(--g5)"><div class="r sb"><span class="lbl">사용 자재 · 비용</span><span class="chip sm">운영처 내부용</span></div><div class="r sb" style="font-size:13px"><span>[배수구 트랩 1개]</span><b>[ ]원</b></div></div>
+          <span class="btn go" data-go="a2" style="margin-top:auto">완료하고 요청자에게 알리기 ✓</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scr" id="a5" data-name="A5. 단체 예약 처리">
+      <div class="scr-t">A5. 단체 예약 처리</div>
+      <div class="scr-n">요청을 보고 강의실·식사·숙소를 정한 뒤 확정 문자를 보내거나 전화해요</div>
+      <div class="ph">
+        <div class="r sb" style="padding:14px 20px;background:var(--ink);color:#fff"><span class="b" style="font-size:13px">관리자 모드</span><span class="sw on" style="border-color:#fff;background:#fff"></span></div>
+        <div class="pad col" style="gap:12px">
+          <div class="r sb"><span class="av go" data-go="a1" style="width:40px;height:40px;background:#fff">‹</span><div class="r" style="gap:6px"><span class="chip">단체 예약</span><span class="chip">[R-2412-07]</span></div></div>
+          <span class="h" style="font-size:23px">[OO교회 청년부 수련회]</span>
+          <div class="g3"><div class="fld"><span class="xs">기간</span><b style="font-size:13px">[1/12~1/14]</b></div><div class="fld"><span class="xs">인원</span><b style="font-size:13px">[25]명</b></div><div class="fld"><span class="xs">담당자</span><b style="font-size:13px">[이름]</b></div></div>
+          <div class="r sb"><span class="xs">[010-0000-0000]</span><span class="xs">"첫날 저녁부터 마지막 날 점심까지 식사"</span></div>
+          <span class="lbl">요청한 것 정하기</span>
+          <div class="card" style="padding:4px 14px">
+            <div class="r sb" style="height:50px"><span class="b" style="font-size:14px">강의실</span><span class="chip">[A동 대강의실] ▾</span></div><div class="dash"></div>
+            <div class="r sb" style="height:50px"><span class="b" style="font-size:14px">식사</span><span class="chip">[6끼 × 25명] ▾</span></div><div class="dash"></div>
+            <div class="r sb" style="height:50px"><span class="b" style="font-size:14px">숙소</span><span class="chip">[D동 2층 · 6실] ▾</span></div>
+          </div>
+          <span class="lbl">진행 상태</span>
+          <div class="seg"><span>요청됨</span><span class="on">확인 중</span><span>확정</span><span>조정</span></div>
+          <div class="fld" style="font-size:13px;display:flex;align-items:center">[내부 메모: 1/13 저녁 식당 다른 팀과 겹침 확인]</div>
+        </div>
+        <div class="col" style="position:absolute;left:20px;right:20px;bottom:20px;gap:8px">
+          <div class="r"><span class="btn w" style="width:120px;font-size:14px">전화하기</span><span class="btn" style="flex:1;font-size:14px">확정 문자 보내기</span></div>
+          <span class="xs" style="text-align:center">조정이 필요하면 [조정 요청 보내기]</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scr" id="a6" data-name="A6. 게스트룸 배정">
+      <div class="scr-t">A6. 게스트룸 배정</div>
+      <div class="scr-n">신청자 정보를 보고 빈 방을 골라 배정해요. 안 되면 "조정 필요"와 가능한 날짜를 보내요</div>
+      <div class="ph">
+        <div class="r sb" style="padding:14px 20px;background:var(--ink);color:#fff"><span class="b" style="font-size:13px">관리자 모드</span><span class="sw on" style="border-color:#fff;background:#fff"></span></div>
+        <div class="pad col" style="gap:12px">
+          <div class="r sb"><span class="av go" data-go="a1" style="width:40px;height:40px;background:#fff">‹</span><div class="r" style="gap:6px"><span class="chip">게스트룸</span><span class="chip">[G-2412-11]</span></div></div>
+          <div class="card k col" style="gap:8px">
+            <div class="r sb"><span class="b" style="font-size:17px">[이름] 선교사</span><span class="chip on">선교사</span></div>
+            <span class="xs">[YWAM OO베이스] · [010-0000-0000] · 방문 목적 [강의]</span>
+            <div class="g3"><div class="col" style="gap:1px"><span class="xs">들어오는 날</span><b style="font-size:13px">12/22 (화)</b></div><div class="col" style="gap:1px"><span class="xs">나가는 날</span><b style="font-size:13px">12/24 (목)</b></div><div class="col" style="gap:1px"><span class="xs">인원</span><b style="font-size:13px">[2]명 · 2박</b></div></div>
+            <span class="xs">요청: "[아이 동반, 1층이면 좋겠어요]"</span>
+          </div>
+          <div class="r sb"><span class="lbl">방 고르기 · 12/22~12/24 빈 방</span><span class="xs">달력 보기 ›</span></div>
+          <div class="g2">
+            <div class="card k col" style="gap:2px;padding:12px;border-width:2.5px"><div class="r sb"><span class="b">[A2]</span><span class="chip sm on">✓ 선택</span></div><span class="xs">독채 · 1층 · 최대 4명</span></div>
+            <div class="card col" style="gap:2px;padding:12px"><div class="r sb"><span class="b">[A3]</span><span class="chip sm">빈 방</span></div><span class="xs">2층 · 최대 2명</span></div>
+            <div class="card col lock" style="gap:2px;padding:12px"><div class="r sb"><span class="b">[B1-201]</span><span class="chip sm d">사용 중</span></div><span class="xs">~12/23 [OO팀]</span></div>
+            <div class="card col" style="gap:2px;padding:12px"><div class="r sb"><span class="b">[B1-202]</span><span class="chip sm">빈 방</span></div><span class="xs">2층 · 최대 3명</span></div>
+          </div>
+          <span class="xs b">신청자에게 갈 문자</span>
+          <div class="msg">[제주열방대학] 12/22~12/24 게스트룸 [A2]가 배정되었습니다. 15시부터 체크인, 도착 시 운영처에 들러 주세요.</div>
+        </div>
+        <div class="r" style="position:absolute;left:20px;right:20px;bottom:24px"><span class="btn w" style="width:130px;font-size:14px">조정 필요</span><span class="btn go" data-go="g7" style="flex:1;font-size:14px">배정 확정</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<aside class="panel" id="panel" aria-label="수정 사항">
+  <div class="ph-h"><b>수정 사항 <span id="cnt2">0</span>건</b><button class="tb" id="bClose" type="button">닫기</button></div>
+  <div class="list" id="list"></div>
+  <div class="ph-f">
+    <button class="tb dark" id="bCopy" type="button">수정 목록 복사하기 (Claude에게 붙여넣기용)</button>
+    <div class="r2">
+      <button class="tb" id="bSave" type="button">수정본 HTML 저장</button>
+      <button class="tb" id="bReset" type="button">모두 되돌리기</button>
+    </div>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var KEY = 'uofn-jeju-wireframe-edits-v3';
+  var items = [];
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+
+  function hasOwnText(el) {
+    for (var i = 0; i < el.childNodes.length; i++) {
+      var n = el.childNodes[i];
+      if (n.nodeType === 3 && n.nodeValue.trim()) return true;
+    }
+    return false;
+  }
+
+  document.querySelectorAll('.scr').forEach(function (scr) {
+    var k = 0;
+    scr.querySelectorAll('*').forEach(function (el) {
+      if (!hasOwnText(el) || el.closest('[data-eid]')) return;
+      var id = scr.id + '-' + (k++);
+      el.setAttribute('data-eid', id);
+      var it = { el: el, id: id, screen: scr.getAttribute('data-name'), orig: el.innerHTML };
+      items.push(it);
+      if (saved[id] != null && saved[id] !== it.orig) el.innerHTML = saved[id];
+    });
+  });
+
+  var body = document.body, cnt = document.getElementById('cnt'), cnt2 = document.getElementById('cnt2');
+  var list = document.getElementById('list'), panel = document.getElementById('panel');
+  var bEdit = document.getElementById('bEdit'), hint = document.getElementById('hint');
+
+  function txt(html) { var d = document.createElement('div'); d.innerHTML = html.replace(/<br\s*\/?>/gi, ' / '); return d.textContent.replace(/\s+/g, ' ').trim(); }
+  function changed() { return items.filter(function (it) { return it.el.innerHTML !== it.orig; }); }
+  function persist() {
+    var o = {};
+    changed().forEach(function (it) { o[it.id] = it.el.innerHTML; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function refresh() {
+    var c = changed();
+    items.forEach(function (it) { it.el.classList.toggle('changed', it.el.innerHTML !== it.orig); });
+    cnt.textContent = c.length; cnt2.textContent = c.length;
+    list.innerHTML = '';
+    if (!c.length) { list.innerHTML = '<div class="empty">아직 고친 곳이 없어요.<br>위의 [편집 모드 켜기]를 누르고<br>화면 속 글자를 눌러 고쳐 보세요.</div>'; return; }
+    c.forEach(function (it, i) {
+      var d = document.createElement('div'); d.className = 'it';
+      d.innerHTML = '<span class="w"></span><span class="o"></span><span class="nw"></span><div class="acts"><button type="button" data-a="go">화면에서 보기</button><button type="button" data-a="undo">되돌리기</button></div>';
+      d.querySelector('.w').textContent = '#' + (i + 1) + ' · ' + it.screen;
+      d.querySelector('.o').textContent = txt(it.orig) || '(비어 있음)';
+      d.querySelector('.nw').textContent = txt(it.el.innerHTML) || '(지움)';
+      d.querySelector('[data-a=go]').onclick = function () { panel.classList.remove('open'); it.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { it.el.focus(); }, 400); };
+      d.querySelector('[data-a=undo]').onclick = function () { it.el.innerHTML = it.orig; persist(); refresh(); toast('되돌렸어요'); };
+      list.appendChild(d);
+    });
+  }
+
+  function setEdit(on) {
+    body.classList.toggle('editing', on);
+    items.forEach(function (it) { if (on) it.el.setAttribute('contenteditable', 'true'); else it.el.removeAttribute('contenteditable'); });
+    bEdit.setAttribute('aria-pressed', on ? 'true' : 'false');
+    bEdit.textContent = on ? '✓ 편집 모드 끄기' : '✎ 편집 모드 켜기';
+    bEdit.classList.toggle('dark', on);
+    hint.textContent = on ? '글자를 눌러 고치세요 · 고친 곳은 밑줄로 표시돼요 · 자동 저장' : '편집 모드를 켜면 화면 속 글자를 바로 고칠 수 있어요';
+  }
+  bEdit.onclick = function () { setEdit(!body.classList.contains('editing')); };
+
+  document.addEventListener('input', function (e) { if (e.target.closest && e.target.closest('[data-eid]')) { persist(); refresh(); } });
+  document.addEventListener('keydown', function (e) {
+    var el = e.target.closest && e.target.closest('[data-eid]');
+    if (el && e.key === 'Escape') el.blur();
+  });
+  document.addEventListener('paste', function (e) {
+    if (!(e.target.closest && e.target.closest('[data-eid]'))) return;
+    e.preventDefault();
+    var t = (e.clipboardData || window.clipboardData).getData('text');
+    document.execCommand('insertText', false, t);
+  });
+
+  document.addEventListener('click', function (e) {
+    if (body.classList.contains('editing')) return;
+    var g = e.target.closest && e.target.closest('[data-go]');
+    if (!g) return;
+    var s = document.getElementById(g.getAttribute('data-go'));
+    if (!s) return;
+    s.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'center' });
+    s.classList.add('flash'); setTimeout(function () { s.classList.remove('flash'); }, 900);
+  });
+
+  document.getElementById('bList').onclick = function () { refresh(); panel.classList.add('open'); };
+  document.getElementById('bClose').onclick = function () { panel.classList.remove('open'); };
+
+  var tEl = document.getElementById('toast'), tT;
+  function toast(m) { tEl.textContent = m; tEl.classList.add('show'); clearTimeout(tT); tT = setTimeout(function () { tEl.classList.remove('show'); }, 1800); }
+
+  function report() {
+    var c = changed();
+    var out = ['[제주열방대학 앱 와이어프레임 v3 수정 사항] 총 ' + c.length + '건', ''];
+    c.forEach(function (it, i) {
+      out.push('#' + (i + 1) + ' ' + it.screen);
+      out.push('   전: ' + (txt(it.orig) || '(비어 있음)'));
+      out.push('   후: ' + (txt(it.el.innerHTML) || '(지움)'));
+    });
+    return out.join('\n');
+  }
+  document.getElementById('bCopy').onclick = function () {
+    if (!changed().length) { toast('아직 고친 곳이 없어요'); return; }
+    var t = report();
+    function fallback() { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('복사했어요. Claude 대화창에 붙여넣으세요'); } catch (e) { toast('복사하지 못했어요'); } ta.remove(); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { toast('복사했어요. Claude 대화창에 붙여넣으세요'); }, fallback); else fallback();
+  };
+
+  document.getElementById('bSave').onclick = function () {
+    var root = document.documentElement.cloneNode(true);
+    root.querySelector('body').classList.remove('editing');
+    root.querySelectorAll('[data-eid]').forEach(function (el) { el.removeAttribute('data-eid'); el.removeAttribute('contenteditable'); el.classList.remove('changed'); if (!el.getAttribute('class')) el.removeAttribute('class'); });
+    root.querySelector('#panel').classList.remove('open');
+    root.querySelector('#list').innerHTML = '';
+    root.querySelector('#toast').classList.remove('show');
+    var cntN = root.querySelector('#cnt'); if (cntN) cntN.textContent = '0';
+    var bE = root.querySelector('#bEdit'); bE.textContent = '✎ 편집 모드 켜기'; bE.classList.remove('dark'); bE.setAttribute('aria-pressed', 'false');
+    var html = '<!doctype html>\n' + root.outerHTML.replace(/uofn-jeju-wireframe-edits-v3/, 'uofn-jeju-wireframe-edits-' + Date.now());
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    var name = '제주열방대학_흑백와이어프레임_수정본_' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes()) + '.html';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    toast('수정본을 내려받았어요');
+  };
+
+  document.getElementById('bReset').onclick = function () {
+    var c = changed(); if (!c.length) { toast('되돌릴 곳이 없어요'); return; }
+    if (!confirm('고친 ' + c.length + '곳을 모두 처음 글자로 되돌릴까요?')) return;
+    c.forEach(function (it) { it.el.innerHTML = it.orig; });
+    persist(); refresh(); toast('모두 되돌렸어요');
+  };
+
+  refresh();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시작 화면 후보 4가지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap">
+<style>
+:root{--bg:#F7F5EE;--ink:#26261F;--g2:#7A7C6C;--g3:#DEDACB;--cam:#EE6B4D;--tang:#F6BE6A;--tea:#BFCF9C;--sea:#A9D7D3;--lav:#CFC6EC;--serif:'Nanum Myeongjo',serif}
+*{box-sizing:border-box}body{margin:0;background:#E9E4D6;font:14px/1.5 Pretendard,system-ui,sans-serif;color:var(--ink);padding:28px}
+h1{margin:0 0 4px;font-family:var(--serif);font-size:26px}p.l{margin:0 0 24px;color:#55574A}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.col{width:300px}
+.ph{width:300px;height:640px;border:7px solid #1d1d19;border-radius:42px;overflow:hidden;position:relative;background:var(--bg);box-shadow:0 18px 40px rgba(60,50,20,.22)}
+.cap{margin:12px 4px 0}.cap b{font-size:15px;display:block}.cap span{font-size:12.5px;color:#55574A}.cap i{font-style:normal;display:inline-block;margin-top:6px;font-size:11.5px;padding:2px 9px;border-radius:12px;background:#fff;border:1px solid var(--g3)}
+img{display:block;object-fit:cover}
+.btn{height:46px;border-radius:23px;border:0;background:var(--cam);color:#fff;font:700 14px Pretendard;display:flex;align-items:center;justify-content:center;width:100%}
+.btn.w{background:#fff;color:var(--ink);border:1.5px solid var(--g3)}
+.emb{width:30px;height:30px;border-radius:50%;background:#fff url(images/uofn-logo.png) 0 50%/auto 100% no-repeat;flex:none}
+.serif{font-family:var(--serif);letter-spacing:-.01em}
+.xs{font-size:12px;color:var(--g2)}
+.chip{display:inline-flex;height:26px;align-items:center;padding:0 10px;border-radius:13px;background:#fff;border:1px solid var(--g3);font-size:11.5px;font-weight:600}
+.top{display:flex;align-items:center;justify-content:space-between;padding:34px 18px 8px}
+.notch{position:absolute;left:50%;top:8px;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#1d1d19;z-index:9}
+</style></head><body>
+<h1>시작 화면 후보 4가지</h1>
+<p class="l">전부 같은 사진·같은 색으로, 구성만 다르게 했어요. 사진은 화면 전체를 덮지 않고 "비율을 정해서" 넣었어요.</p>
+<div class="row">
+
+<!-- A 카드형 -->
+<div class="col"><div class="ph"><div class="notch"></div>
+  <div class="top"><div style="display:flex;align-items:center;gap:8px"><span class="emb"></span><b class="serif" style="font-size:16px">제주열방대학</b></div><span class="chip">로그인</span></div>
+  <div style="padding:6px 18px 0">
+    <img src="images/flag-plaza.jpg" alt="" style="width:100%;height:268px;border-radius:26px;object-position:50% 60%">
+    <div style="margin-top:16px"><span class="xs">제주 조천읍 · YWAM</span>
+    <h2 class="serif" style="margin:2px 0 6px;font-size:27px;line-height:1.25">열방을 향해<br>나아가는 캠퍼스</h2>
+    <span class="xs" style="font-size:13px">훈련, 방문, 예약 모두 여기서 시작해요</span></div>
+  </div>
+  <div style="position:absolute;left:18px;right:18px;bottom:26px;display:flex;flex-direction:column;gap:10px"><button class="btn">게스트로 둘러보기</button><button class="btn w">로그인</button></div>
+</div><div class="cap"><b>A. 카드형</b><span>사진은 둥근 카드(약 4:5)로, 글자는 사진 밖에. 사진과 글자가 안 겹쳐서 비율이 깨지지 않아요.</span><i>쌈마이함 줄이기 쉬움</i></div></div>
+
+<!-- B 바텀시트 -->
+<div class="col"><div class="ph" style="background:#000"><div class="notch"></div>
+  <img src="images/panorama.webp" alt="" style="position:absolute;inset:0;width:100%;height:62%;object-position:40% 50%">
+  <div style="position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%)"></div>
+  <span class="emb" style="position:absolute;left:18px;top:38px;width:38px;height:38px;box-shadow:0 0 0 3px rgba(255,255,255,.9)"></span>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:46%;background:var(--bg);border-radius:30px 30px 0 0;padding:26px 22px;display:flex;flex-direction:column;gap:10px">
+    <h2 class="serif" style="margin:0;font-size:28px">제주열방대학</h2>
+    <span class="xs" style="font-size:13px;margin-bottom:6px">하나님의 꿈과 비전을 따라 열방으로 나아갑니다</span>
+    <button class="btn">게스트로 입장하기</button><button class="btn w">로그인</button>
+  </div>
+</div><div class="cap"><b>B. 바텀시트형</b><span>사진 위쪽 60%, 아래에 시트가 올라오는 방식. Airbnb 로그인 화면과 같은 패턴이라 익숙해요.</span><i>구현 가장 쉬움</i></div></div>
+
+<!-- C 아치 -->
+<div class="col"><div class="ph"><div class="notch"></div>
+  <div style="padding:46px 22px 0;text-align:center">
+    <span class="emb" style="margin:0 auto 14px;width:42px;height:42px;display:block;box-shadow:0 0 0 1px var(--g3)"></span>
+    <div style="position:relative;width:220px;height:300px;margin:0 auto">
+      <img src="images/big-tree.webp" alt="" style="width:220px;height:300px;border-radius:110px 110px 20px 20px;object-position:50% 40%">
+      <img src="images/entrance-summer.webp" alt="" style="position:absolute;right:-22px;bottom:-14px;width:84px;height:84px;border-radius:50%;border:4px solid var(--bg)">
+      <span class="chip" style="position:absolute;left:-14px;top:40px;background:var(--tang);border-color:var(--tang)">DTS 2/23 시작</span>
+    </div>
+    <h2 class="serif" style="margin:26px 0 4px;font-size:26px">제주열방대학</h2>
+    <span class="xs" style="font-size:13px">방문도, 예약도, 캠퍼스 생활도 한 곳에서</span>
+  </div>
+  <div style="position:absolute;left:22px;right:22px;bottom:26px;display:flex;flex-direction:column;gap:10px"><button class="btn">게스트로 입장하기</button><button class="btn w">로그인</button></div>
+</div><div class="cap"><b>C. 아치 · 콜라주형</b><span>아치 모양 사진 한 장과 작은 동그란 사진, 귤색 칩. 감성 앱(카페·여행)에서 요즘 많이 써요.</span><i>가장 감성적</i></div></div>
+
+<!-- D 홈 바로 -->
+<div class="col"><div class="ph"><div class="notch"></div>
+  <div class="top"><div style="display:flex;align-items:center;gap:8px"><span class="emb"></span><b class="serif" style="font-size:16px">제주열방대학</b></div><span class="chip" style="background:var(--ink);color:#fff;border-color:var(--ink)">로그인</span></div>
+  <div style="padding:4px 18px;display:flex;flex-direction:column;gap:12px">
+    <div style="position:relative"><img src="images/flag-plaza.jpg" alt="" style="width:100%;height:170px;border-radius:22px;object-position:50% 62%"></div>
+    <div style="border-radius:22px;padding:12px;background:#E4F2F0;border:1.5px solid var(--sea)"><b>열방 도우미</b><div style="margin-top:8px;height:38px;border-radius:19px;background:#fff;color:var(--g2);display:flex;align-items:center;padding:0 14px;font-size:13px">무엇이든 물어보세요</div></div>
+    <b style="font-size:16px;margin-top:2px">방문 · 이용 신청</b>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div style="background:#FDE7DF;border-radius:18px;padding:12px"><b>단체 예약</b><div class="xs">강의실·식사·숙소</div></div><div style="background:#E4F2F0;border-radius:18px;padding:12px"><b>게스트룸</b><div class="xs">개인 숙박</div></div></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:1px solid #ECE8DC;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:var(--g2)"><span style="color:var(--cam);font-weight:800">홈</span><span>둘러보기</span><span>신청</span><span>로그인</span></div>
+</div><div class="cap"><b>D. 시작 화면 없이 바로 홈</b><span>앱을 열면 곧바로 게스트 홈. 로그인은 오른쪽 위 버튼. 사진은 작게, 기능이 먼저 보여요.</span><i>가장 실용적</i></div></div>
+
+</div></body></html>
