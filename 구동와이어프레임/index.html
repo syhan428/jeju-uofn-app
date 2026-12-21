@@ -9,13 +9,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap">
 <style>
 :root{color-scheme:light;
-  --bg:#F7F5EE;--ink:#26261F;--g1:#55574A;--g2:#7A7C6C;--g3:#DEDACB;--g4:#ECE8DC;--g5:#F3EFE4;
-  --tang:#F6BE6A;--tea:#BFCF9C;--sea:#A9D7D3;--lav:#CFC6EC;--cam:#EE6B4D;
-  --t-cam:#FDE7DF;--t-tea:#EEF2DF;--t-sea:#E4F2F0;--t-lav:#EDE9F8;--t-tang:#FBEFD9;
-  --serif:'Nanum Myeongjo',serif}
+  --bg:#F5F8FC;--ink:#172B4D;--g1:#4A5B78;--g2:#8492A6;--g3:#E6EBF2;--g4:#EEF2F7;--g5:#F5F8FC;--red:#E66B70;--ok:#38B58A;--warn:#F2B84B;--pl:#DBEAFE;
+  --tang:#F8DFA6;--tea:#CFEBDD;--sea:#CFE3FA;--lav:#DCE0F8;--cam:#2563EB;
+  --t-cam:#EAF1FE;--t-tea:#E8F6EF;--t-sea:#EAF3FC;--t-lav:#EFF0FB;--t-tang:#FEF4DE;
+  --serif:Pretendard,"Malgun Gothic",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
-body{background:#E9E4D6;color:var(--ink);font:15px/1.5 Pretendard,'Malgun Gothic',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+body{background:#E6EDF7;color:var(--ink);font:15px/1.5 Pretendard,'Malgun Gothic',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--cam);outline-offset:2px}
@@ -39,7 +39,7 @@ button{cursor:pointer}
 .aiinfo b{color:var(--ink)}
 .logos{display:flex;align-items:center;gap:14px;margin-top:auto;opacity:.75}
 .stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
-  background:radial-gradient(circle at 20% 20%,#FBEFD9 0,transparent 45%),radial-gradient(circle at 85% 80%,#E4F2F0 0,transparent 45%),#EFEADD}
+  background:radial-gradient(circle at 20% 20%,#DCEBFB 0,transparent 45%),radial-gradient(circle at 85% 80%,#E3F1E0 0,transparent 45%),#EAF1FA}
 .pwrap{position:relative;flex:none}
 .phone{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;background:var(--bg);border:9px solid #1d1d19;border-radius:52px;overflow:hidden;box-shadow:0 30px 70px rgba(60,50,20,.25)}
 .phone::before{content:"";position:absolute;left:50%;top:9px;width:96px;height:26px;margin-left:-48px;border-radius:14px;background:#1d1d19;z-index:60;pointer-events:none}
@@ -79,6 +79,9 @@ body.bleed #app{padding-top:0}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.g5 .qm span{width:52px;height:52px;border-radius:18px}
+.g5 .qm{font-size:11.5px}
 .h{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
 .serif{font-family:var(--serif);letter-spacing:-.01em}
 .h2{margin:0;font-size:17px;font-weight:800}
@@ -98,6 +101,7 @@ body.bleed #app{padding-top:0}
 .chip{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 12px;border-radius:15px;border:1.3px solid var(--g3);background:#fff;font-size:12px;font-weight:600;white-space:nowrap}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .chip.hot{background:var(--cam);border-color:var(--cam);color:#fff}
+.chip.urg{background:var(--red);border-color:var(--red);color:#fff}
 .chip.ok{background:var(--tea);border-color:var(--tea)}
 .chip.wait{background:var(--tang);border-color:var(--tang)}
 .chip.d{border-style:dashed}
@@ -157,16 +161,35 @@ label.chip{position:relative}
 /* 하단 탭 */
 .nav{flex:none;height:78px;padding-bottom:10px;border-top:1px solid var(--g4);background:#fff;display:flex;align-items:center;justify-content:space-around}
 .nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--g2);min-width:56px;height:52px;justify-content:center}
-.nav button::before{content:"";width:20px;height:20px;border:1.8px solid var(--g2);border-radius:7px}
 .nav button.on{color:var(--cam);font-weight:800}
-.nav button.on::before{background:var(--cam);border-color:var(--cam)}
-.nav .plus{width:58px;min-width:58px;height:58px;margin-top:-30px;border-radius:50%;background:var(--cam);color:#fff;font-size:30px;font-weight:300;border:5px solid var(--bg);gap:0;box-shadow:0 6px 14px rgba(238,107,77,.35)}
-.nav .plus::before{display:none}
+.nav .plus{width:58px;min-width:58px;height:58px;margin-top:-30px;border-radius:50%;background:var(--cam);color:#fff;font-size:30px;font-weight:300;border:5px solid var(--bg);gap:0;box-shadow:0 6px 14px rgba(42,98,176,.35)}
+.ico{display:block;flex:none}
+.nav button .ico{transition:transform .15s}
+.nav button.on .ico{fill:rgba(42,98,176,.14);transform:translateY(-1px)}
+.nav button span{font-size:10.5px}
+.nav .plus .ico{fill:none;color:#fff}
+.nav .plus{display:flex;align-items:center;justify-content:center}
+.serif{font-weight:800}
+.ib .ico{margin:auto}
+.ico.fl{fill:currentColor}
+.ib.ibsq{border-radius:14px}
+.qm span .ico{width:26px;height:26px}
+.qm span{color:var(--cam)}
+.qm span.tang,.qm span.tea,.qm span.sea,.qm span.cam{color:var(--cam)}
+.shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gcard{border:1px solid var(--g3);background:#fff;border-radius:18px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.gimg{height:128px;display:flex;align-items:center;justify-content:center;color:var(--cam)}
+.gimg .ico{width:56px;height:56px}
+.gcard .gt{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.cartb{position:relative}
+.cartb i{position:absolute;right:-2px;top:-2px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font:700 10px/18px Pretendard,sans-serif;text-align:center;padding:0 4px;font-style:normal}
+.cta>.col{flex:1;min-width:0}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.96);border-radius:14px;padding:8px 8px 8px 12px}
+.cta .go{display:flex;align-items:center;gap:4px;background:var(--cam);color:#fff;border-radius:99px;padding:6px 10px;font-size:11.5px;font-weight:700;white-space:nowrap}
 .nav.adm{background:var(--ink);border-top-color:var(--ink)}
-.nav.adm button{color:#a9a99a}
-.nav.adm button::before{border-color:#a9a99a}
-.nav.adm button.on{color:var(--tang)}
-.nav.adm button.on::before{background:var(--tang);border-color:var(--tang)}
+.nav.adm button{color:#8FA3C2}
+.nav.adm button.on{color:#fff}
+.nav.adm button.on svg{fill:rgba(255,255,255,.16)}
 
 /* 첫 화면 */
 .splash{position:absolute;inset:0;background:var(--bg);overflow:hidden}
@@ -179,6 +202,21 @@ label.chip{position:relative}
 .bars i.on{background:#fff}
 .spl-b{position:absolute;left:0;right:0;bottom:0;padding:22px 24px 30px;background:var(--bg);border-radius:30px 30px 0 0;display:flex;flex-direction:column;gap:10px;box-shadow:0 -10px 30px rgba(0,0,0,.12)}
 .spl-b .s{color:var(--g1)}
+.splash .scrim{background:linear-gradient(180deg,rgba(24,78,160,.82),rgba(60,130,210,.35) 45%,rgba(0,0,0,0) 72%)!important}
+.slg{position:absolute;left:26px;right:26px;top:96px;color:#fff;text-shadow:0 2px 14px rgba(10,50,120,.45);z-index:2}
+.langsel{appearance:none;-webkit-appearance:none;font:600 13px var(--serif),sans-serif;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%238492A6' stroke-width='1.6'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--g3);border-radius:999px;height:34px;padding:0 28px 0 12px;max-width:128px;cursor:pointer}
+.langpos{position:absolute;right:16px;top:48px;z-index:3}
+.langpos{display:flex;gap:6px;align-items:center}
+html[lang=en] .ensub{display:none}
+.protochip{height:34px;background:rgba(255,255,255,.92);border-color:transparent}
+body.bleed .protochip,body.bleed .protorow{display:none}
+.langpos .langsel{background-color:rgba(255,255,255,.92);border-color:transparent}
+.trl{display:block;margin-top:3px;font-size:11.5px;color:var(--cam);cursor:pointer;font-weight:600}
+.cmt .trl,.tmsg .trl{margin-top:2px}
+.slg .en{display:block;font-size:15px;line-height:1.5;font-weight:700;letter-spacing:.14em;opacity:.95}
+.slg b{display:block;font-size:34px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+.btn.soft{background:var(--g4);color:var(--ink);box-shadow:none}
+.lnk{display:flex;align-items:center;justify-content:center;gap:4px;border:0;background:none;color:var(--g1);font-size:13px;font-weight:600;padding:6px;text-align:center}
 
 /* 챗봇 */
 .botcard{border-radius:24px;padding:14px;background:var(--t-sea);display:flex;flex-direction:column;gap:10px;border:1.5px solid var(--sea)}
@@ -200,6 +238,40 @@ label.chip{position:relative}
 .post{border-bottom:1px solid var(--g4);padding:14px 0;display:flex;flex-direction:column;gap:10px}
 .like{border:0;background:none;padding:0;font-size:13px;color:var(--g1);display:inline-flex;gap:4px;align-items:center}
 .like.on{color:var(--cam);font-weight:800}
+b>.ico,.chip>.ico,.like>.ico,.note>.ico{display:inline-block;vertical-align:-3px}
+.chip{display:inline-flex;align-items:center;gap:4px}
+.like.on .ico{fill:currentColor}
+.chrow{display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:2px 20px;scrollbar-width:none}
+.chrow::-webkit-scrollbar{display:none}
+.chrow .chip{flex:none;height:32px}
+.srch{display:flex;gap:8px}
+.srch input{flex:1;height:42px;border:1.5px solid var(--g3);border-radius:21px;padding:0 16px;font-size:16px;background:#fff}
+.srch input:focus{border-color:var(--cam);outline:none}
+.pbtn{display:flex;flex-direction:column;gap:8px;border:0;background:none;padding:0;text-align:left;width:100%}
+.ptitle{margin:0;font-size:16px;font-weight:800;line-height:1.35;word-break:break-word}
+.pbody{margin:0;font-size:14px;color:var(--g1);white-space:pre-wrap;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pimgs{display:grid;gap:4px;border-radius:16px;overflow:hidden;grid-template-columns:1fr 1fr}
+.pimgs.n1{grid-template-columns:1fr}
+.pimgs img{width:100%;height:140px;object-fit:cover;display:block;background:var(--g4)}
+.pimgs.n1 img{height:200px}
+.pimgs.n3 img:last-child{grid-column:span 2}
+.pin{color:var(--cam);font-weight:800;font-size:12px;white-space:nowrap}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap}
+.thumb{position:relative;width:76px;height:76px}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
+.thumb button{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:12px;line-height:1;padding:0}
+.addimg{width:76px;height:76px;border-radius:14px;border:1.5px dashed var(--g2);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--g1);cursor:pointer}
+.cmt{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--g4)}
+.cnt{font-size:11px;color:var(--g2);text-align:right}
+.mgrid{display:grid;grid-template-columns:70px repeat(3,minmax(0,1fr));gap:6px;align-items:center}
+.mcell{height:44px;border-radius:14px;border:1.5px solid var(--g3);background:#fff;font-size:15px;font-weight:800;color:var(--ink)}
+.mcell.on{background:var(--tang);border-color:var(--tang)}
+.mcol{height:34px;border-radius:17px;border:1.5px solid var(--g3);background:#fff;font-size:12px;font-weight:700}
+.mgrid.off button{opacity:.55;pointer-events:none}
+.mday{font-size:13px;font-weight:800;line-height:1.25}
+.mday small{display:block;font-weight:500;color:var(--g2);font-size:11px}
+.ib{position:relative}
+.dotr{position:absolute;right:5px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--cam);border:2px solid #fff}
 .room{display:flex;gap:12px;align-items:center;padding:12px 0;border:0;border-bottom:1px solid var(--g4);width:100%;background:none;text-align:left}
 .badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--cam);color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 .tmsg{display:flex;gap:8px;align-items:flex-end}
@@ -228,6 +300,64 @@ body.editing #app .ed:focus{outline:2px solid var(--cam);background:#fff;color:v
 .pn-f{padding:14px 20px;border-top:1px solid var(--g4);display:flex;flex-direction:column;gap:8px}
 .pn-f textarea{width:100%;height:120px;font-size:12px;border:1.5px solid var(--g3);border-radius:10px;padding:8px;display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== 디자인 시스템 (제주열방대학 앱 · 블루/화이트) ===== */
+.h{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.serif{font-weight:700}
+.h2{font-size:17px;font-weight:700}
+.lbl{font-weight:600}
+.s{font-size:14px;color:var(--g1)}
+.btn{height:48px;border-radius:12px;font-size:15px;font-weight:600;box-shadow:none;gap:8px}
+.btn.w{background:#fff;color:var(--ink);border:1px solid var(--g3)}
+.btn.soft{background:var(--pl);color:#1D4ED8}
+.btn.sm{height:44px;font-size:14px}
+.card{border:1px solid var(--g3);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(23,43,77,.04)}
+.card.t{border-color:transparent;box-shadow:none}
+.card.k{border-color:var(--cam)}
+.chip{border-radius:999px;border:1px solid var(--g3);font-weight:600}
+.chip.on{background:var(--cam);border-color:var(--cam);color:#fff}
+.chip.ok{background:#E3F6EE;border-color:#E3F6EE;color:#1E8E68}
+.chip.wait{background:var(--pl);border-color:var(--pl);color:#1D4ED8}
+.chip.prog{background:#FEF1D6;border-color:#FEF1D6;color:#A8700F}
+.chip.off{background:var(--g4);border-color:var(--g4);color:var(--g2)}
+.chip.bad,.chip.urg{background:#FCE8E9;border-color:#FCE8E9;color:#C0474D}
+.av{background:var(--pl);color:#1D4ED8}
+.ib{width:44px;height:44px;border:1px solid var(--g3);color:var(--ink)}
+.fld span{font-size:13px;font-weight:500;color:var(--g1)}
+.fld input,.fld select{height:46px;padding:0 14px;border:1px solid var(--g3);border-radius:12px;font-size:16px}
+.fld textarea{padding:12px 14px;border:1px solid var(--g3);border-radius:12px;font-size:16px}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--cam);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.tile{border:1px solid var(--g3);border-radius:14px;min-height:76px}
+.tile:has(input:checked){border:1.5px solid var(--cam);background:var(--pl)}
+.tile i{border-color:var(--g2)}
+.tile:has(input:checked) i{background:var(--cam);border-color:var(--cam)}
+.pick:has(input:checked) img{border-color:var(--cam)}
+label.chip:has(input:checked){background:var(--cam);border-color:var(--cam);color:#fff}
+.seg{background:var(--g4);border-radius:12px}
+.seg button{border-radius:9px}
+.seg button.on{font-weight:700;color:var(--cam);box-shadow:0 1px 3px rgba(23,43,77,.1)}
+.prog i{background:var(--cam)}
+.note{border-left-color:var(--cam)}
+.dot{border-color:var(--cam)}
+.nav{height:74px;border-top:1px solid var(--g3)}
+.nav button{min-width:60px;height:56px;color:var(--g2)}
+.nav button.on{color:var(--cam);font-weight:700}
+.nav.adm{background:#fff;border-top-color:var(--g3)}
+.nav.adm button{color:var(--g2)}
+.nav.adm button.on{color:var(--cam)}
+.nav.adm button.on svg{fill:rgba(37,99,235,.12)}
+.admbar{background:var(--pl);color:#1D4ED8}
+.admbar .tag{color:#1D4ED8}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.qgrid .qt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px 12px;background:#fff;border:1px solid var(--g3);border-radius:16px;font-size:13px;font-weight:600;color:var(--ink);min-height:92px}
+.qgrid .qt i{width:44px;height:44px;border-radius:14px;background:var(--pl);color:var(--cam);display:flex;align-items:center;justify-content:center}
+.menu{padding:0;overflow:hidden}
+.menu .mi{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 16px;border:0;background:none;text-align:left;font-size:15px;color:var(--ink)}
+.menu .mi+.mi{border-top:1px solid var(--g4)}
+.menu .mi .ico:first-child{color:var(--g1)}
+.menu .mi .go{margin-left:auto;color:var(--g2)}
+.stat{background:#fff;border:1px solid var(--g3);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:26px;line-height:1.1}
+.stat .xs{font-weight:500}
 </style>
 </head>
 <body>
@@ -302,9 +432,9 @@ const ROOMS = [
 const STEPS = {repair:['접수','배정','처리 중','완료'], booking:['요청됨','확인 중','확정'], guest:['신청됨','확인 중','배정 완료']};
 const SCREENS = [
   ['out','splash','첫 화면 · 로그인 전'],['student','splash','첫 화면 · 로그인 상태'],['out','login','로그인'],
-  ['guest','gHome','게스트 홈'],['guest','explore','둘러보기'],['guest','apply','신청'],['guest','groupForm','단체 예약 신청'],['guest','applyDone','단체 예약 요청됨','R-2412-07'],['guest','guestForm','게스트룸 신청'],['guest','status','신청 진행 상황','G-2412-11'],['guest','chat','열방 도우미 (게스트)'],
-  ['student','rHome','거주자 홈'],['student','chat','열방 도우미 (거주자)'],['student','community','커뮤니티 · 소식'],['student','community:talk','커뮤니티 · 단체톡'],['student','roomChat','단체톡방'],['student','compose','새 글 쓰기'],['student','repair','수리 요청'],['student','repairDone','수리 접수 완료','2412-018'],['student','myReq','내 요청'],['student','reqDetail','수리 진행 상황','2412-018'],['student','me','내 정보'],
-  ['staff','adminHome','관리 홈'],['staff','adminRepairs','수리 접수함'],['staff','adminRepair','수리 처리','2412-018'],['staff','adminRepairDone','수리 완료 처리','2412-018'],['staff','adminBookings','단체 예약 목록'],['staff','adminBooking','단체 예약 처리','R-2412-07'],['staff','adminGuests','게스트룸 목록'],['staff','adminGuest','게스트룸 배정','G-2412-11']
+  ['guest','gHome','게스트 홈'],['guest','explore','둘러보기'],['guest','shop','굿즈샵'],['guest','shopItem','굿즈 상세','g1'],['guest','apply','신청'],['guest','groupForm','단체 예약 신청'],['guest','applyDone','단체 예약 요청됨','R-2412-07'],['guest','guestForm','게스트룸 신청'],['guest','status','신청 진행 상황','G-2412-11'],['guest','chat','열방 도우미 (게스트)'],
+  ['student','rHome','거주자 홈'],['student','shop','굿즈샵'],['student','explore','열방대학 둘러보기'],['student','chat','열방 도우미 (거주자)'],['student','community','커뮤니티 · 소식'],['student','community:talk','커뮤니티 · 단체톡'],['student','roomChat','단체톡방'],['student','compose','새 글 쓰기'],['student','post','글 상세','1'],['student','meal','식사 신청'],['student','noti','알림'],['student','repair','수리 요청'],['student','repairDone','수리 접수 완료','2412-018'],['student','myReq','내 요청'],['student','reqDetail','수리 진행 상황','2412-018'],['student','me','내 정보'],
+  ['staff','adminHome','관리 홈'],['staff','adminRepairs','수리 접수함'],['staff','adminRepair','수리 처리','2412-018'],['staff','adminRepairDone','수리 완료 처리','2412-018'],['staff','adminBookings','단체 예약 목록'],['staff','adminBooking','단체 예약 처리','R-2412-07'],['staff','adminGuests','게스트룸 목록'],['staff','adminGuest','게스트룸 배정','G-2412-11'],['staff','adminMeals','식사 신청 현황']
 ];
 
 /* ================= Supabase 연결 층 =================
@@ -364,10 +494,36 @@ const fromLookup = (x, tail) => x.kind === 'booking'
   ? {id:x.code, who:'other', team:x.title, name:'', phone:'', _tail:tail, from:x.date_from, to:x.date_to, people:x.people, needs:x.needs || [], note:'', status:x.status, hall:x.hall || '', meal:x.meal || '', lodge:x.lodge || ''}
   : {id:x.code, who:'other', name:x.title, type:x.guest_type, org:'', phone:'', _tail:tail, from:x.date_from, to:x.date_to, people:x.people, purpose:'', note:'', status:x.status, room:x.room || '', msg:x.adjust_msg || ''};
 async function loadPosts(){
-  const posts = await sb('/rest/v1/community_posts?select=*&order=created_at.desc&limit=50');
-  let likes = []; if (SES) { try { likes = await sb('/rest/v1/post_likes?select=*'); } catch (e) {} }
-  S.posts = posts.map(p => ({id:p.id, who:p.author_name, tag:p.tag, pub:p.is_public, time:relT(p.created_at), text:p.body, img:p.image_url || '',
-    likes:likes.filter(l => l.post_id === p.id).length, liked:!!SES && likes.some(l => l.post_id === p.id && l.user_id === SES.uid), cm:0}));
+  let posts;
+  try { posts = await sb('/rest/v1/community_posts?select=*&order=pinned.desc,created_at.desc&limit=60'); }
+  catch (e) { posts = await sb('/rest/v1/community_posts?select=*&order=created_at.desc&limit=60'); }
+  const soft = path => SES ? sb(path).catch(() => []) : Promise.resolve([]);
+  const [likes, cms, bms] = await Promise.all([soft('/rest/v1/post_likes?select=*'), soft('/rest/v1/post_comments?select=post_id&limit=3000'), soft('/rest/v1/post_bookmarks?select=post_id')]);
+  S.posts = posts.map(p => ({id:p.id, who:p.author_name, authorId:p.author, tag:p.tag, pub:p.is_public, time:relT(p.created_at), title:p.title || '', text:p.body,
+    imgs:(p.images && p.images.length ? p.images : (p.image_url ? [p.image_url] : [])), pinned:!!p.pinned,
+    likes:likes.filter(l => l.post_id === p.id).length, liked:!!SES && likes.some(l => l.post_id === p.id && l.user_id === SES.uid),
+    cm:cms.filter(c => c.post_id === p.id).length, saved:bms.some(b => b.post_id === p.id), mine:!!SES && p.author === SES.uid}));
+}
+async function loadComments(id){
+  const rows = await sb('/rest/v1/post_comments?post_id=eq.' + id + '&select=*&order=created_at.asc&limit=300');
+  S.comments[id] = rows.map(c => ({id:c.id, who:c.author_name, text:c.body, time:relT(c.created_at), mine:!!SES && c.user_id === SES.uid}));
+  const p = S.posts.find(x => String(x.id) === String(id)); if (p) p.cm = rows.length;
+}
+async function uploadImg(dataUrl){
+  if (SES.expires_at - 60 < Date.now() / 1000) await refreshSes();
+  const blob = await (await fetch(dataUrl)).blob();
+  const path = SES.uid + '/' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)) + '.jpg';
+  const r = await fetch(SB.url + '/storage/v1/object/post-images/' + path, {method:'POST', headers:{apikey:SB.key, Authorization:'Bearer ' + SES.access_token, 'Content-Type':'image/jpeg', 'x-upsert':'false'}, body:blob});
+  if (!r.ok) { let m = ''; try { m = (await r.json()).message || ''; } catch (e) {} throw new Error(m || '사진을 올리지 못했어요'); }
+  return SB.url + '/storage/v1/object/public/post-images/' + path;
+}
+function shrink(file, max = 1280, q = .82){
+  return new Promise((res, rej) => { const rd = new FileReader(); rd.onerror = rej;
+    rd.onload = () => { const im = new Image(); im.onerror = rej;
+      im.onload = () => { const s = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', q)); };
+      im.src = rd.result; };
+    rd.readAsDataURL(file); });
 }
 async function loadPublic(){
   const rooms = await sb('/rest/v1/guestrooms?select=*&order=id');
@@ -376,14 +532,20 @@ async function loadPublic(){
 }
 async function loadMine(){
   const adm = ME.admin;
-  const [rep, logs, bk, gs, rm, mem, msgs, prof] = await Promise.all([
+  const mc = mealCtx();
+  const [rep, logs, bk, gs, rm, mem, msgs, prof, meals] = await Promise.all([
     sb('/rest/v1/repair_requests?select=*&order=created_at.desc'), sb('/rest/v1/repair_logs?select=*&order=created_at.desc'),
     sb('/rest/v1/group_bookings?select=*&order=created_at.desc'), sb('/rest/v1/guestroom_requests?select=*&order=created_at.desc'),
     sb('/rest/v1/chat_rooms?select=*&order=created_at'), sb('/rest/v1/chat_members?select=*'),
     sb('/rest/v1/chat_messages?select=room_id,body,author_name,user_id&order=created_at.desc&limit=200'),
-    adm ? sb('/rest/v1/profiles?select=id,name') : Promise.resolve([])
+    adm ? sb('/rest/v1/profiles?select=id,name,role_title,tag,room') : Promise.resolve([]),
+    sb('/rest/v1/meal_signups?week_start=eq.' + mc.week + '&select=user_id,picks').catch(() => [])
   ]);
   prof.forEach(p => { NAMES[p.id] = p.name; });
+  S.people = prof.map(p => ({id:p.id, name:p.name, role:p.role_title, tag:p.tag, room:p.room}));
+  S.mealAll = meals;
+  const mine = meals.find(m => m.user_id === SES.uid);
+  S.meal = {week:mc.week, picks:mine ? mine.picks : [], saved:!!mine};
   S.repairs = rep.map(r => mapRepair(r, logs));
   S.bookings = bk.map(mapBooking);
   S.guests = gs.map(mapGuest);
@@ -395,8 +557,9 @@ async function loadMsgs(id){
 }
 async function afterAuth(){
   await loadMe(); await loadPublic(); await loadMine();
-  setRole(ME.admin ? 'staff' : 'student'); toast(ME.name + ' 님, 환영해요');
+  setRole(ME.admin ? 'staff' : 'student'); toast(ME.name + ' 님, 환영해요'); remindMeal(1800);
 }
+function remindMeal(delay){ setTimeout(() => { if (needMealRemind()) toast('다음 주 식사 신청이 아직이에요 · 화요일 낮 12시까지'); }, delay); }
 async function liveLogout(){
   try { await sb('/auth/v1/logout', {method:'POST'}); } catch (e) {}
   saveSes(null); ME = null; S = seed(); try { await loadPublic(); } catch (e) {}
@@ -443,8 +606,30 @@ async function boot(){
   setModeUi();
 }
 
+/* ---------- 식사 신청 (간사: 다음 주 것을 화요일 낮 12시까지) ---------- */
+const MEALS = [['B','아침'],['L','점심'],['D','저녁']];
+const kstNow = () => new Date(Date.now() + (new Date().getTimezoneOffset() + 540) * 60000);   // 한국 시간의 시계값
+const isoD = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+function mealCtx(){
+  const k = kstNow(), dow = (k.getDay() + 6) % 7;                                  // 월=0 … 일=6
+  const mon = new Date(k.getFullYear(), k.getMonth(), k.getDate() - dow + 7);       // 다음 주 월요일
+  const dl = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() - 6, 12, 0); // 그 전 주 화요일 낮 12시
+  const days = Array.from({length:7}, (_, i) => { const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i); return {iso:isoD(d), md:(d.getMonth() + 1) + '/' + d.getDate(), w:'월화수목금토일'[i]}; });
+  return {week:isoD(mon), days, open:k < dl, left:dl - k, dow, dlText:'화요일 낮 12시', remind:(dow === 0 || dow === 1) && k < dl};
+}
+const leftText = ms => { const h = Math.floor(ms / 3600000); return h >= 24 ? Math.floor(h / 24) + '일 ' + (h % 24) + '시간' : h >= 1 ? h + '시간' : Math.max(1, Math.floor(ms / 60000)) + '분'; };
+const mealEligible = () => { const u = me(); return !!u && inside() && (u.role === '간사' || !!u.admin); };
+const mealDone = () => !!(S.meal && S.meal.week === mealCtx().week && S.meal.saved);
+const needMealRemind = () => mealEligible() && mealCtx().remind && !mealDone();
+const seedPeople = () => [{id:'p1',name:'김은혜',role:'간사',tag:'운영처',room:'E1동 102호'},{id:'p2',name:'박요셉',role:'간사',tag:'운영처',room:'E1동 103호'},{id:'p3',name:'최다니엘',role:'간사',tag:'시설',room:'E2동 201호'},{id:'p4',name:'정사랑',role:'간사',tag:'DTS',room:'B1동 301호'},{id:'p5',name:'한소망',role:'간사',tag:'세미나',room:'B2동 105호'}];
+const seedMeals = () => { const d = mealCtx().days; return [{user_id:'p2', picks:d.slice(0,5).flatMap(x => [x.iso + ':L', x.iso + ':D'])}, {user_id:'p3', picks:d.slice(0,5).map(x => x.iso + ':L')}, {user_id:'p5', picks:[]}]; };
+const TAGS = ['공지','소식','나눔','기도 제목','질문','모임','분실물'];
+const TAGC = {'공지':'var(--t-cam)','소식':'var(--t-sea)','나눔':'var(--t-tea)','질문':'var(--t-tang)'};
+
 const seedDemo = () => ({
   role:'out', admin:false, view:'splash', hist:[], sel:null, seg:'news', room:'dts', lookupErr:'',
+  feed:{tag:'전체', q:''}, comments:{1:[{id:'c1', who:'박요셉 간사', text:'청소 도구는 각 동 1층에 준비해 둘게요!', time:'1시간 전', mine:false},{id:'c2', who:'정은', text:'B동은 제가 같이 정리할게요 🙌', time:'40분 전', mine:false}]},
+  people:seedPeople(), mealAll:seedMeals(), meal:null,
   repairs:[
     {id:'2412-018', who:'student', by:'이하늘', cat:'물 · 배관', bld:'B1동', place:'2층 공용 샤워실', detail:'배수구가 막혀서 물이 잘 안 빠져요', urgent:true, status:2, assignee:'박요셉', date:'12/16', log:[['12/17 14:10','부품을 주문했어요. 내일 오후에 고칠게요 · 박요셉'],['12/16 10:30','담당자가 정해졌어요']]},
     {id:'2412-021', who:'student', by:'이하늘', cat:'전기 · 조명', bld:'A동', place:'1층 복도', detail:'전등이 계속 깜빡여요', urgent:false, status:0, assignee:'', date:'12/17', log:[['12/17 09:12','요청이 접수됐어요']]},
@@ -459,10 +644,11 @@ const seedDemo = () => ({
     {id:'G-2412-09', who:'student', name:'이하늘 (부모님)', phone:'010-1111-2222', type:'가족·지인', org:'', from:'2026-12-26', to:'2026-12-27', people:2, purpose:'자녀 방문', note:'', status:2, room:'A3', msg:''}
   ],
   posts:[
-    {id:1, who:'운영처', tag:'공지', pub:true, time:'2시간 전', text:'12/26(토) 오전 10시 캠퍼스 대청소가 있어요. 각 동 앞에 모여 주세요!', img:IMG.court, likes:24, liked:false, cm:5},
-    {id:2, who:'CYP DTS 23기', tag:'소식', pub:true, time:'어제', text:'전도여행 파송 예배를 드렸어요. 기도해 주신 모든 분들 고맙습니다 🙏', img:IMG.comm, likes:58, liked:false, cm:12},
-    {id:3, who:'박요셉 간사', tag:'나눔', pub:false, time:'3일 전', text:'A동 앞 화단 정리했어요. 지나가다 동백 구경하세요.', img:IMG.a, likes:17, liked:false, cm:3},
-    {id:4, who:'열방대학', tag:'소식', pub:true, time:'1주 전', text:'올겨울 첫눈이 내린 정문. 2027년 1학기 DTS는 2월 23일에 시작해요.', img:IMG.snow, likes:91, liked:false, cm:8}
+    {id:1, who:'운영처', tag:'공지', pub:true, time:'2시간 전', title:'12/26 캠퍼스 대청소 안내', text:'12/26(토) 오전 10시 캠퍼스 대청소가 있어요. 각 동 앞에 모여 주세요!', imgs:[IMG.court], pinned:true, saved:false, mine:false, likes:24, liked:false, cm:2},
+    {id:2, who:'CYP DTS 23기', tag:'소식', pub:true, time:'어제', title:'전도여행 파송 예배를 드렸어요', text:'전도여행 파송 예배를 드렸어요. 기도해 주신 모든 분들 고맙습니다 🙏', imgs:[IMG.comm, IMG.flag], pinned:false, saved:false, mine:false, likes:58, liked:false, cm:12},
+    {id:3, who:'박요셉 간사', tag:'나눔', pub:false, time:'3일 전', title:'A동 앞 동백이 피었어요', text:'A동 앞 화단 정리했어요. 지나가다 동백 구경하세요.', imgs:[IMG.a], pinned:false, saved:false, mine:false, likes:17, liked:false, cm:3},
+    {id:5, who:'정사랑 간사', tag:'질문', pub:false, time:'4일 전', title:'세탁실 건조기 쓰는 시간 아시는 분?', text:'B1동 세탁실 건조기가 저녁에 자주 차 있는데, 한가한 시간대 아시는 분 계실까요?', imgs:[], pinned:false, saved:false, mine:false, likes:4, liked:false, cm:6},
+    {id:4, who:'열방대학', tag:'소식', pub:true, time:'1주 전', title:'올겨울 첫눈', text:'올겨울 첫눈이 내린 정문. 2027년 1학기 DTS는 2월 23일에 시작해요.', imgs:[IMG.snow], pinned:false, saved:false, mine:false, likes:91, liked:false, cm:8}
   ],
   rooms:[
     {id:'dts', name:'CYP DTS 23기', n:32, unread:3, msgs:[['정은','오늘 저녁 7시 강의실 바뀌었어요! A동 대강의실로 와 주세요',0],['민준','네 알겠습니다 👍',0],['서아','간식은 제가 챙겨갈게요',0]]},
@@ -472,7 +658,7 @@ const seedDemo = () => ({
   ],
   chat:[]
 });
-const seed = () => LIVE ? Object.assign(seedDemo(), {repairs:[], bookings:[], guests:[], posts:[], rooms:[]}) : seedDemo();
+const seed = () => LIVE ? Object.assign(seedDemo(), {repairs:[], bookings:[], guests:[], posts:[], rooms:[], comments:{}, people:[], mealAll:[], meal:null}) : seedDemo();
 let S = seed();
 const app = document.getElementById('app');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -487,33 +673,78 @@ function go(view, sel){ S.hist.push([S.view, S.sel]); S.view = view; if (sel !==
 function tab(view){ S.hist = []; S.view = view; render(true); }
 function back(){ const p = S.hist.pop(); if (p){ S.view = p[0]; S.sel = p[1]; } else S.view = homeView(); render(true); }
 function homeView(){ if (S.role === 'out') return 'splash'; if (S.admin) return 'adminHome'; return inside() ? 'rHome' : 'gHome'; }
-function setRole(r, view){ const keep = {repairs:S.repairs, bookings:S.bookings, guests:S.guests, posts:S.posts, rooms:S.rooms};
+function setRole(r, view){ const keep = {repairs:S.repairs, bookings:S.bookings, guests:S.guests, posts:S.posts, rooms:S.rooms, comments:S.comments, people:S.people, mealAll:S.mealAll, meal:S.meal};
   S = Object.assign(seed(), keep, {role:r, view: view || (r === 'out' ? 'splash' : (r === 'guest' ? 'gHome' : 'rHome'))}); render(true); }
 
 let tT;
 function toast(m){ const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('on'), 2200); }
 
 /* ---------- 조각 ---------- */
-const head = (title, right='') => `<div class="topbar"><button class="ib" data-a="back" aria-label="뒤로">‹</button><b style="font-size:15px">${title}</b><span style="width:40px;display:flex;justify-content:flex-end">${right}</span></div>`;
+/* 선 아이콘 세트: Lucide(outline) 기준, 24px · 같은 굵기 · 둥근 끝 */
+const ICN = {
+  home:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  cal:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
+  calcheck:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+  chat:'<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
+  msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  user:'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  bed:'<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
+  wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+  bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+  compass:'<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  settings:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  edit:'<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>',
+  heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  mark:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+  pin:'<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
+  flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  done:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  closed:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+  image:'<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+  close:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  back:'<path d="m15 18-6-6 6-6"/>',
+  next:'<path d="m9 18 6-6-6-6"/>',
+  send:'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+  meal:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  clip:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+  megaphone:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  tool:'<path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/>',
+  sparkle:'<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>',
+  shirt:'<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
+  mug:'<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
+  badge:'<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/>',
+  pen:'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+  cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+  map:'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  admin:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+};
+const ico = (n, s = 22, w = 1.75) => `<svg class="ico" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICN[n] || ''}</svg>`;
+const head = (title, right='') => `<div class="topbar"><button class="ib" data-a="back" aria-label="뒤로">${ico('back',20,2)}</button><b style="font-size:15px">${title}</b><span style="width:40px;display:flex;justify-content:flex-end">${right}</span></div>`;
 const admbar = () => `<div class="admbar"><span><span class="tag">●</span> 관리자 모드 · 운영처</span><button class="sw on" data-a="admin" aria-label="관리자 모드 끄기"></button></div>`;
 function nav(){
-  if (['chat','roomChat','splash','login'].includes(S.view)) return '';
-  const b = (v,l) => `<button data-tab="${v}" class="${S.view===v?'on':''}">${l}</button>`;
-  if (S.role === 'guest') return `<nav class="nav">${b('gHome','홈')}${b('explore','둘러보기')}${b('apply','신청')}${b('login','로그인')}</nav>`;
-  if (S.admin) return `<nav class="nav adm">${b('adminHome','관리 홈')}${b('adminRepairs','수리')}${b('adminBookings','예약')}${b('adminGuests','게스트룸')}</nav>`;
-  if (inside()) return `<nav class="nav">${b('rHome','홈')}${b('community','커뮤니티')}<button class="plus" data-tab="repair" aria-label="수리 요청">+</button>${b('myReq','내 요청')}${b('me','내 정보')}</nav>`;
+  if (['chat','roomChat','splash','login','compose','post','meal','noti','shopItem'].includes(S.view)) return '';
+  const b = (v,l,ic) => `<button data-tab="${v}" class="${S.view===v?'on':''}">${ico(ic,23)}<span>${l}</span></button>`;
+  if (S.role === 'guest') return `<nav class="nav">${b('gHome','홈','home')}${b('explore','둘러보기','compass')}${b('shop','굿즈샵','gift')}${b('apply','신청','clip')}${b('login','로그인','user')}</nav>`;
+  if (S.admin) return `<nav class="nav adm">${b('adminHome','관리 홈','admin')}${b('adminRepairs','수리','wrench')}${b('adminBookings','예약','cal')}${b('adminGuests','게스트룸','bed')}${b('adminMeals','식사','meal')}</nav>`;
+  if (inside()) return `<nav class="nav">${b('rHome','홈','home')}${b('community','커뮤니티','chat')}<button class="plus" data-v="compose" aria-label="글쓰기">${ico('edit',24,2)}</button>${b('myReq','내 요청','clip')}${b('me','내 정보','user')}</nav>`;
   return '';
 }
 function botCard(){
   const chips = inside() ? ['수리 요청하고 싶어요','이번 주 캠퍼스 일정','부모님 게스트룸 신청'] : ['게스트룸 신청하고 싶어요','수련회 단체 예약','오시는 길 알려 주세요'];
   return `<div class="botcard">
     <div class="row"><span class="botav">AI</span><div class="col" style="gap:0"><b>열방 도우미</b><span class="xs">예약 · 게스트룸 · ${inside()?'수리 요청 · ':''}캠퍼스 안내를 채팅으로</span></div></div>
-    <button class="botin" data-a="chat">무엇이든 물어보세요<b aria-hidden="true">↑</b></button>
+    <button class="botin" data-a="chat">무엇이든 물어보세요<b aria-hidden="true" style="display:flex">${ico('send',18,2.2)}</b></button>
     <div class="row wrap" style="gap:6px">${chips.map(c => `<button class="chip" data-ask="${esc(c)}">${esc(c)}</button>`).join('')}</div>
   </div>`;
 }
 const stepper = (kind, st) => { const s = STEPS[kind]; return `<div class="prog"><i style="width:${(st+1)/s.length*100}%"></i></div><div class="row sb xs">${s.map((x,i) => `<span class="${i===st?'b':''}" style="${i===st?'color:var(--cam)':''}">${x}</span>`).join('')}</div>`; };
-const stChip = (kind, st) => { const done = st === STEPS[kind].length - 1; return `<span class="chip sm ${done?'ok':(st===0?'wait':'')}">${STEPS[kind][st]}</span>`; };
+const stChip = (kind, st) => { const done = st === STEPS[kind].length - 1; return `<span class="chip sm ${done?'ok':(st===0?'wait':'prog')}">${STEPS[kind][st]}</span>`; };
 const reqRow = (img, title, sub, chipHtml, act, tint) => `<button class="card row" data-a="${act}" style="gap:12px;padding:10px">${img ? `<img class="ph" src="${img}" alt="" style="width:50px;height:50px;border-radius:14px;flex:none">` : `<span class="av ${tint||''}" style="width:50px;height:50px;border-radius:14px">${esc(sub[1])}</span>`}<span class="col" style="flex:1;gap:2px"><b>${esc(title)}</b><span class="xs">${esc(sub[0])}</span></span>${chipHtml}</button>`;
 
 /* ---------- 화면 ---------- */
@@ -523,13 +754,14 @@ V.splash = () => {
   const u = me();
   const slides = [IMG.flag, IMG.sign, IMG.tree, IMG.snow];
   return `<div class="splash">${slides.map((s,i) => `<img src="${s}" alt="" class="${i===0?'on':''}">`).join('')}<div class="scrim"></div>
-    <div class="bars">${slides.map((_,i) => `<i class="${i===0?'on':''}"></i>`).join('')}</div>
+    <div class="bars">${slides.map((_,i) => `<i class="${i===0?'on':''}"></i>`).join('')}</div><div class="langpos"><button class="chip sm protochip" data-protoset type="button">${protoOn()?'시안 끄기':'시안 켜기'}</button>${langSel()}</div>
+    <div class="slg"><span class="en">TO KNOW GOD<br>AND MAKE HIM KNOWN</span></div>
     <div class="spl-b">
       <span class="emb lg" role="img" aria-label="열방대학 로고" style="margin-top:-54px"></span>
-      ${u ? `<span class="s">제주열방대학</span><h1 class="h serif" style="font-size:27px">${esc(u.name)} 님,<br>다시 만나서 반가워요</h1><span class="chip wait" style="align-self:flex-start">${esc(u.tag)} · ${esc(u.role)}</span>
-        <button class="btn" data-a="enter" style="margin-top:10px">입장하기 →</button><button class="btn w" data-v="login">다른 계정으로 로그인</button>`
-      : `<h1 class="h serif" style="font-size:31px">제주열방대학</h1><span class="s" style="font-size:14px">하나님의 꿈과 비전을 따라 열방으로 나아갑니다</span>
-        <div class="col" style="gap:10px;margin-top:8px"><button class="btn" data-role-go="guest">게스트로 입장하기</button><button class="btn w" data-v="login">로그인</button></div>
+      <div class="col" style="gap:0"><h1 class="h" style="font-size:24px">제주열방대학</h1><span class="xs ensub" style="letter-spacing:.04em">University of the Nations Jeju</span></div>
+      ${u ? `<span class="s" style="font-size:14px">${esc(u.name)} 님, 다시 만나서 반가워요</span><span class="chip wait" style="align-self:flex-start">${esc(u.tag)} · ${esc(u.role)}</span>
+        <button class="btn" data-a="enter" style="margin-top:6px">입장하기</button><button class="btn w" data-v="login">다른 계정으로 로그인</button>`
+      : `<div class="col" style="gap:10px;margin-top:6px"><button class="btn" data-role-go="guest">게스트로 입장하기</button><button class="btn w" data-v="login">로그인</button></div>
         <span class="xs" style="text-align:center">외부 단체·손님은 게스트로 입장해 예약과 게스트룸을 신청할 수 있어요</span>`}
     </div></div>`;
 };
@@ -539,7 +771,7 @@ V.loginLive = () => { const up = S.authTab === 'up';
   const err = S.authErr ? `<span class="xs" style="color:var(--cam);font-weight:700">${esc(S.authErr)}</span>` : '';
   return `<div class="scroll" style="position:relative">
   <img class="ph" src="${IMG.swing}" alt="깃발 광장의 그네" style="height:${up?190:290}px">
-  <button class="ib" data-a="back" aria-label="뒤로" style="position:absolute;left:18px;top:44px">‹</button>
+  <button class="ib" data-a="back" aria-label="뒤로" style="position:absolute;left:18px;top:44px">${ico('back',20,2)}</button>
   <form id="${up?'signupF':'loginF'}" class="col" style="position:relative;margin-top:-34px;background:var(--bg);border-radius:30px 30px 0 0;padding:22px 24px 30px;gap:12px">
     <div class="row" style="gap:10px"><span class="emb"></span><div class="col" style="gap:0"><h2 class="h serif">${up?'처음 오셨나요?':'다시 만나서 반가워요'}</h2><span class="s">${up?'아이디와 비밀번호로 가입해요':'아이디와 비밀번호로 로그인해요'}</span></div></div>
     <div class="seg"><button type="button" class="${up?'':'on'}" data-atab="in">로그인</button><button type="button" class="${up?'on':''}" data-atab="up">가입</button></div>
@@ -551,11 +783,12 @@ V.loginLive = () => { const up = S.authTab === 'up';
     ${err}
     <button class="btn" type="submit">${up?'가입하고 시작하기':'로그인'}</button>
     <button type="button" class="btn w" data-role-go="guest">로그인 없이 둘러보기</button>
+    <button type="button" class="btn w" data-demomode="1">시연 모드로 보기 (학생·간사 바로 입장)</button>
     <span class="xs" style="text-align:center">비밀번호는 암호화되어 저장돼요. 비밀번호 찾기는 아직 없어서, 잊으면 운영처에 문의해 주세요.</span>
   </form></div>`; };
 V.loginDemo = () => `<div class="scroll" style="position:relative">
   <img class="ph" src="${IMG.swing}" alt="깃발 광장의 그네" style="height:330px">
-  <button class="ib" data-a="back" aria-label="뒤로" style="position:absolute;left:18px;top:44px">‹</button>
+  <button class="ib" data-a="back" aria-label="뒤로" style="position:absolute;left:18px;top:44px">${ico('back',20,2)}</button>
   <form id="loginF" class="col" style="position:relative;margin-top:-34px;background:var(--bg);border-radius:30px 30px 0 0;padding:26px 24px 30px;gap:14px">
     <div class="row" style="gap:10px"><span class="emb"></span><div class="col" style="gap:0"><h2 class="h serif">다시 만나서 반가워요</h2><span class="s">학생·간사 모두 같은 화면에서 로그인해요</span></div></div>
     <label class="fld"><span>이메일</span><input id="lEmail" type="email" placeholder="name@uofnjeju.org" autocomplete="off"></label>
@@ -564,10 +797,11 @@ V.loginDemo = () => `<div class="scroll" style="position:relative">
     <div class="row" style="justify-content:center;gap:18px"><span class="xs">비밀번호 찾기</span><span class="xs">계정 문의</span></div>
     <div class="card t tang"><div class="xs b" style="margin-bottom:8px">시안 보기용 (실제 앱에는 없어요)</div>
       <div class="g2"><button type="button" class="btn w sm" data-role-go="student">학생으로 보기</button><button type="button" class="btn w sm" data-role-go="staff">관리 간사로 보기</button></div></div>
+    <button type="button" class="btn w sm" data-demomode="0">실제 연결로 보기</button>
   </form></div>`;
 
 V.gHome = () => `<div class="scroll"><div class="pad col" style="gap:16px">
-  <div class="row sb"><div class="row"><span class="emb" style="box-shadow:0 0 0 1px var(--g3)"></span><b class="serif" style="font-size:18px">제주열방대학</b></div><button class="chip" data-v="login">로그인</button></div>
+  <div class="row sb"><div class="row"><span class="emb" style="box-shadow:0 0 0 1px var(--g3)"></span><b class="serif" style="font-size:18px">제주열방대학</b></div><span class="row" style="gap:8px">${langSel()}<button class="chip" data-v="login">로그인</button></span></div>
   <div style="position:relative"><img class="ph r20" src="${IMG.flag}" alt="깃발 광장과 B1동" style="height:200px">
     <div style="position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);border-radius:14px;padding:8px 12px"><div class="xs">성령의 대학</div><b>열방을 향해 나아가는 캠퍼스</b></div></div>
   ${botCard()}
@@ -576,10 +810,11 @@ V.gHome = () => `<div class="scroll"><div class="pad col" style="gap:16px">
   <div class="card t tea row" style="gap:12px;padding:12px"><span class="av" style="border-radius:14px;width:48px;height:48px;background:var(--tea)">2단계</span><div class="col" style="flex:1;gap:2px"><b>DTS 이후 과정</b><span class="xs">성경 · 선교 · 상담 등 · 2027년 2/23 · 5/25 시작</span></div></div>
   <div class="card t lav row" style="gap:12px;padding:12px"><span class="av" style="border-radius:14px;width:48px;height:48px;background:var(--lav)">세미나</span><div class="col" style="flex:1;gap:2px"><b>세미나</b><span class="xs">짧은 기간 집중 훈련</span></div></div>
   <div class="row sb"><h2 class="h2">열방대학 소식</h2><span class="xs">공개 소식</span></div>
-  <div class="hs">${S.posts.filter(p => p.pub).map(p => `<div class="card" style="width:230px;padding:0;overflow:hidden"><img class="ph" src="${p.img}" alt="" style="height:120px"><div class="col" style="padding:12px;gap:4px"><span class="xs">${esc(p.who)} · ${esc(p.time)}</span><span class="s" style="color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(p.text)}</span></div></div>`).join('')}</div>
+  <div class="hs">${S.posts.filter(p => p.pub).map(p => `<div class="card" style="width:230px;padding:0;overflow:hidden">${imgsOf(p)[0] ? `<img class="ph" src="${esc(imgsOf(p)[0])}" alt="" style="height:120px">` : `<div class="ph" style="height:120px;display:flex;align-items:center;justify-content:center;background:var(--g4)">${ico('megaphone',28)}</div>`}<div class="col" style="padding:12px;gap:4px"><span class="xs">${esc(p.who)} · ${esc(p.time)}</span><span class="s" style="color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(p.text)}</span></div></div>`).join('')}</div>
+  <button class="card t tang" data-tab="shop" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="col" style="gap:2px"><b>굿즈샵</b><span class="xs">후드티 · 머그컵 · 에코백 · 문구</span></span><span style="color:var(--cam)">${ico('gift',32,1.6)}</span></button>
   <span class="note">단체톡과 글쓰기는 로그인한 학생·간사만 쓸 수 있어요</span>
   <h2 class="h2">방문 · 이용 신청</h2>
-  <div class="g2"><button class="card t cam col" data-v="groupForm" style="gap:4px"><b>단체 시설 예약</b><span class="xs">강의실 · 식사 · 숙소</span></button><button class="card t sea col" data-v="guestForm" style="gap:4px"><b>게스트룸 신청</b><span class="xs">간사 · 선교사 · 수료생 · 공무</span></button></div>
+  <div class="qgrid">${[['data-v="groupForm"','단체 시설 예약','calcheck'],['data-v="guestForm"','게스트룸 신청','bed'],['data-tab="apply"','신청 현황','clip'],['data-tab="explore"','둘러보기','compass'],['data-tab="shop"','굿즈샵','bag'],['data-a="chat"','열방 도우미','chat']].map(([a,l,ic]) => `<button class="qt" ${a}><i>${ico(ic,24)}</i>${l}</button>`).join('')}</div>
   <div class="row" style="justify-content:center;gap:16px;padding:10px 0 4px;opacity:.7"><img src="images/uofn-logo.png" alt="University of the Nations" style="height:34px"><img src="images/ywam-logo.png" alt="YWAM" style="height:28px"></div>
 </div></div>`;
 
@@ -587,7 +822,7 @@ V.explore = () => {
   const blds = [[IMG.a,'A동','본관 · 강의실'],[IMG.b1,'B1동','숙소 · 그네 쉼터'],[IMG.court,'B1 중정','큰 나무와 피크닉 테이블'],[IMG.flag,'깃발 광장','여러 나라 국기가 걸린 곳'],[IMG.a2,'게스트룸 A2','숲속 독채']];
   const hist = [['1989.02','한국예수전도단 간사총회에서 한국에 열방대학을 세우기로 결정',1],['1994.02','제주도 대학 부지를 받음',0],['1996.09','제주 DTS 1기 시작 (제주 곽지)',1],['1996.11','로렌 커닝햄과 함께 북촌 캠퍼스 기공 예배',0],['1997.07','A, B1, B2동 완공',0],['1997.09','제주 DTS 3기, 북촌 캠퍼스에서 시작',1],['1998.09','D동 완공',0],['2001~','2001년 이후 연혁은 채워 넣을 예정이에요',0]];
   const mapBox = [['① 정문',14,196,70,38,'var(--t-tang)',0],['② 깃발 광장',110,146,110,70,'var(--t-tea)',1],['③ A동',240,150,110,54,'var(--t-cam)',0],['④ B1·B2동',150,30,90,90,'var(--t-cam)',0],['⑤ E동',262,36,90,70,'var(--t-sea)',0],['⑥ 게스트룸',22,40,90,62,'var(--t-lav)',0]];
-  return `<div class="scroll">
+  return `${inside() ? head('열방대학 둘러보기') : ''}<div class="scroll">
   <div style="position:relative"><img class="ph" src="${IMG.pano}" alt="캠퍼스 파노라마" style="height:300px"><span class="chip" style="position:absolute;left:18px;top:18px;border:0">CAMPUS TOUR</span></div>
   <div class="card col" style="position:relative;margin:-50px 12px 0;gap:8px;padding:20px;border:0;box-shadow:0 10px 30px rgba(60,50,20,.12)"><h2 class="h serif" style="font-size:26px">열방대학 둘러보기</h2><span class="s">YWAM 소속의 기독교 대학으로, 동아시아 선교의 허브로 자리매김하고 있어요. 제주의 자연과 다양한 문화 속에서 신앙과 삶을 함께 배워요.</span></div>
   <div class="pad col" style="gap:30px;padding-top:26px">
@@ -614,8 +849,8 @@ V.explore = () => {
 
 V.apply = () => `<div class="scroll"><div class="pad col" style="gap:14px">
   <h1 class="h serif">무엇을 신청할까요?</h1>
-  <button class="card t cam col" data-v="groupForm" style="gap:6px;padding:18px"><span class="row sb"><b class="h2">단체 시설 예약</b><span>›</span></span><span class="s">하루~며칠 단위로 강의실, 식사, 숙소를 함께 신청해요</span></button>
-  <button class="card t sea" data-v="guestForm" style="padding:0;overflow:hidden"><img class="ph" src="${IMG.a2}" alt="게스트룸 A2" style="height:110px"><span class="col" style="gap:6px;padding:14px 18px"><span class="row sb"><b class="h2">게스트룸 신청</b><span>›</span></span><span class="s">간사, 선교사, 수료생, 공무 방문 등 개인 숙박. 방은 운영처가 배정해요</span></span></button>
+  <button class="card t cam col" data-v="groupForm" style="gap:6px;padding:18px"><span class="row sb"><b class="h2">단체 시설 예약</b><span style="color:var(--g2);display:flex">${ico('next',18)}</span></span><span class="s">하루~며칠 단위로 강의실, 식사, 숙소를 함께 신청해요</span></button>
+  <button class="card t sea" data-v="guestForm" style="padding:0;overflow:hidden"><img class="ph" src="${IMG.a2}" alt="게스트룸 A2" style="height:110px"><span class="col" style="gap:6px;padding:14px 18px"><span class="row sb"><b class="h2">게스트룸 신청</b><span style="color:var(--g2);display:flex">${ico('next',18)}</span></span><span class="s">간사, 선교사, 수료생, 공무 방문 등 개인 숙박. 방은 운영처가 배정해요</span></span></button>
   <button class="card col" data-v="login" style="gap:6px;padding:18px;border-style:dashed;opacity:.65"><span class="row sb"><b class="h2">시설 수리 요청</b><span class="chip sm">로그인 필요</span></span><span class="s">캠퍼스에 사는 학생·간사만 쓸 수 있어요</span></button>
   <h2 class="h2" style="margin-top:8px">이미 신청하셨나요?</h2>
   <form id="lookupF" class="col" style="gap:10px"><div class="g2"><label class="fld"><span>신청 번호</span><input id="lkId" placeholder="G-2412-11" autocomplete="off"></label><label class="fld"><span>연락처 뒷자리</span><input id="lkTel" inputmode="numeric" placeholder="4321" autocomplete="off"></label></div>
@@ -651,7 +886,7 @@ V.applyDone = () => {
   const b = S.bookings.find(x => x.id === S.sel), g = S.guests.find(x => x.id === S.sel), r = b || g;
   if (!r) return V.apply();
   return `<div class="scroll"><div class="pad col" style="gap:16px;padding-top:40px">
-    <span class="av" style="width:76px;height:76px;align-self:center;background:var(--tea);font-size:30px">✓</span>
+    <span class="av" style="width:76px;height:76px;align-self:center;background:#E3F6EE;color:var(--ok)">${ico('check',38,2.4)}</span>
     <div class="col" style="gap:4px;align-items:center;text-align:center"><h1 class="h serif">${b?'예약 요청이 접수됐어요':'게스트룸 신청이 접수됐어요'}</h1><span class="s">운영처가 확인하고 ${b?'확정되면':'방이 배정되면'} 문자로 알려 드려요.<br>필요하면 담당 간사가 전화드릴게요.</span></div>
     <div class="card" style="padding:0"><div class="row sb tang" style="padding:14px 16px;border-radius:18px 18px 0 0"><span class="col" style="gap:0"><span class="xs b">신청 번호 ${esc(r.id)}</span><b>${esc(b?b.team:g.name+' · '+g.type)}</b></span><span class="chip wait">${b?'요청됨':'신청됨'}</span></div>
       <div class="g3" style="padding:14px 16px"><span class="col" style="gap:0"><span class="xs">기간</span><b style="font-size:13px">${md(r.from)}~${md(r.to)}</b></span><span class="col" style="gap:0"><span class="xs">인원</span><b style="font-size:13px">${esc(r.people)}명</b></span><span class="col" style="gap:0"><span class="xs">${b?'필요':'숙박'}</span><b style="font-size:13px">${b?esc(b.needs.join('·')):nights(g.from,g.to)+'박'}</b></span></div></div>
@@ -679,17 +914,48 @@ V.status = () => {
 V.rHome = () => {
   const u = me(); const act = S.repairs.filter(r => r.who === 'student' && r.status < 3)[0];
   return `<div class="scroll"><div class="pad col" style="gap:16px">
-    ${u.admin ? `<div class="card row sb" style="padding:12px 14px;background:var(--ink);color:#fff;border:0"><span class="col" style="gap:0"><b style="font-size:14px">관리자 모드</b><span class="xs" style="color:#d9d6c8">새 수리 ${S.repairs.filter(r=>r.status===0).length} · 예약 ${S.bookings.filter(b=>b.status<2).length} · 게스트룸 ${S.guests.filter(g=>g.status<2).length}</span></span><button class="sw" data-a="admin" aria-label="관리자 모드 켜기"></button></div>` : ''}
-    <div class="row sb"><div class="col" style="gap:0"><span class="s">${u.admin?'운영처':'좋은 아침이에요'}</span><b class="serif" style="font-size:24px">${esc(u.name)} ${u.admin?'간사님':'님'}</b></div><div class="row"><button class="ib" style="font-size:14px" data-a="noti" aria-label="알림">🔔</button><span class="av" style="background:var(--lav)">${esc(u.name[0])}</span></div></div>
-    <button data-v="explore" style="position:relative;padding:0;border:0;background:none;text-align:left"><img class="ph r20" src="${IMG.tree}" alt="B동 중정의 큰 나무" style="height:200px"><span class="chip wait" style="position:absolute;left:12px;top:12px">오늘의 캠퍼스</span><span style="position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);border-radius:14px;padding:6px 12px"><b style="display:block">큰 나무 그늘</b><span class="xs">B동 중정 · 쉬어 가기 좋은 곳</span></span></button>
+    <div class="row sb"><div class="row" style="gap:10px"><span class="emb" style="box-shadow:0 0 0 1px var(--g3)"></span><b style="font-size:17px">제주열방대학</b></div><button class="ib" data-a="noti" aria-label="알림${needMealRemind()?' (새 알림 있음)':''}">${ico('bell',20)}${needMealRemind()?'<i class="dotr"></i>':''}</button></div>
+    ${u.admin ? `<div class="card row sb" style="padding:12px 14px;background:var(--pl);border-color:var(--pl)"><span class="row" style="gap:10px;color:#1D4ED8">${ico('admin',22)}<span class="col" style="gap:0"><b style="font-size:14px">관리자 모드</b><span class="xs" style="color:#3B63B8">새 수리 ${S.repairs.filter(r=>r.status===0).length} · 예약 ${S.bookings.filter(b=>b.status<2).length} · 게스트룸 ${S.guests.filter(g=>g.status<2).length}</span></span></span><button class="sw" data-a="admin" aria-label="관리자 모드 켜기"></button></div>` : ''}
+    <div class="col" style="gap:2px"><span class="s">${u.admin?'운영처':'좋은 아침이에요'}</span><b style="font-size:22px;font-weight:700">${esc(u.name)} ${u.admin?'간사님':'님'}</b></div>
+    ${mealCard()}
+    <button data-v="explore" style="position:relative;padding:0;border:0;background:none;text-align:left"><img class="ph r20" src="${IMG.tree}" alt="B동 중정의 큰 나무" style="height:200px"><span class="chip wait" style="position:absolute;left:12px;top:12px">오늘의 캠퍼스</span><span class="cta" style="position:absolute;left:12px;right:12px;bottom:12px"><span class="col" style="gap:0"><b>큰 나무 그늘</b><span class="xs">B동 중정 · 쉬어 가기 좋은 곳</span></span><span class="go">${ico('compass',14,2)} 열방대학 둘러보기</span></span></button>
     ${botCard()}
     <h2 class="h2">무엇이 필요하세요?</h2>
-    <div class="g4">${[['repair','수리 요청','🔧','cam'],['groupForm','단체 예약','📅','tang'],['guestForm','게스트룸','🛏️','sea'],['explore','둘러보기','🌿','tea']].map(([v,l,ic,c]) => `<button class="qm" data-v="${v}"><span class="${c}">${ic}</span>${l}</button>`).join('')}</div>
+    <div class="qgrid">${[['repair','수리 요청','wrench'],['groupForm','단체 예약','calcheck'],['guestForm','게스트룸','bed'],['myReq','내 요청','clip'],['meal','식사 신청','meal'],['explore','둘러보기','compass']].map(([v,l,ic]) => `<button class="qt" data-v="${v}"><i>${ico(ic,24)}</i>${l}</button>`).join('')}</div>
+    <button class="card t tang" data-tab="shop" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="col" style="gap:2px"><b>굿즈샵</b><span class="xs">후드티 · 머그컵 · 에코백 · 문구</span></span><span style="color:var(--cam)">${ico('gift',32,1.6)}</span></button>
     <div class="row sb"><h2 class="h2">이번 주 캠퍼스</h2><span class="xs">12/21 ~ 12/26</span></div>
     <div class="hs">${[['12/24 목','성탄 예배','대강당 · 저녁 7시','cam'],['12/26 토','캠퍼스 대청소','운영처 · 오전 10시','tea'],['1/12 화','외부 단체 방문','제주한빛교회 · 25명','lav']].map(([d,t,s,c]) => `<div class="card t ${c} col" style="width:150px;height:104px;justify-content:space-between;padding:12px"><span class="chip sm" style="align-self:flex-start;border:0">${d}</span><span class="col" style="gap:0"><b>${t}</b><span class="xs">${s}</span></span></div>`).join('')}</div>
     ${act ? reqRow(null, act.detail.length>14?act.detail.slice(0,14)+'…':act.detail, [STEPS.repair[act.status]+(act.assignee?' · '+act.assignee+' 담당':''),'수리'], `<span class="chip sm">${act.status+1}/4단계</span>`, 'myReq', 'cam') : ''}
   </div></div>`;
 };
+
+/* ---------- 굿즈샵 (시안: 상품·가격은 예시) ---------- */
+const GOODS = [
+  {id:'g1', cat:'의류', name:'열방대학 후드티', price:32000, ic:'shirt', tint:'sea', sizes:['S','M','L','XL'], d:'도톰한 기모 후드. 가슴에 작은 로고 자수.'},
+  {id:'g2', cat:'잡화', name:'로고 머그컵', price:12000, ic:'mug', tint:'tang', d:'캠퍼스 로고가 들어간 세라믹 머그.'},
+  {id:'g3', cat:'잡화', name:'에코백', price:9000, ic:'bag', tint:'tea', d:'가볍고 튼튼한 캔버스 가방.'},
+  {id:'g4', cat:'문구', name:'뱃지 세트', price:5000, ic:'badge', tint:'lav', d:'캠퍼스 풍경 뱃지 3종 세트.'},
+  {id:'g5', cat:'의류', name:'기념 티셔츠', price:18000, ic:'shirt', tint:'tea', sizes:['S','M','L','XL'], d:'면 100% 반팔 티셔츠.'},
+  {id:'g6', cat:'문구', name:'노트·펜 세트', price:7000, ic:'pen', tint:'cam', d:'기도 제목과 말씀을 적는 작은 노트.'},
+];
+const won = n => n.toLocaleString('ko-KR') + '원';
+V.shop = () => { const cat = S.shopCat || '전체', list = GOODS.filter(g => cat === '전체' || g.cat === cat);
+  return `<div class="scroll"><div class="pad col" style="gap:14px">
+  <div class="row sb"><div class="col" style="gap:0"><span class="s">열방대학</span><h1 class="h serif">굿즈샵</h1></div><button class="ib cartb" data-a="cart" aria-label="장바구니">${ico('cart',20)}${S.cart ? `<i>${S.cart}</i>` : ''}</button></div>
+  <div class="cta" style="background:var(--t-cam);border-radius:18px;padding:14px 16px"><span class="col" style="gap:2px"><b>열방대학 굿즈 만나보세요</b><span class="xs">후드티 · 머그컵 · 에코백 · 문구</span></span><span style="color:var(--cam)">${ico('gift',34,1.6)}</span></div>
+  <div class="chrow">${['전체','의류','잡화','문구'].map(c => `<button type="button" class="chip ${cat===c?'on':''}" data-gcat="${c}">${c}</button>`).join('')}</div>
+  <div class="shopgrid">${list.map(g => `<button class="gcard" data-good="${g.id}"><span class="gimg" style="background:var(--t-${g.tint})">${ico(g.ic,56,1.5)}</span><span class="gt"><b style="font-size:14px">${esc(g.name)}</b><span class="b" style="color:var(--cam);font-weight:800">${won(g.price)}</span></span></button>`).join('')}</div>
+  <span class="note">시안이에요 · 상품과 가격은 예시이고, 실제 판매 방식은 운영처와 정해요</span>
+  </div></div>`; };
+V.shopItem = () => { const g = GOODS.find(x => x.id === S.sel) || GOODS[0], opt = S.gopt && g.sizes && g.sizes.includes(S.gopt) ? S.gopt : (g.sizes ? g.sizes[1] : '');
+  return `${head('굿즈')}<div class="scroll"><div class="pad col" style="gap:14px;padding-top:6px">
+  <div class="gimg" style="height:240px;border-radius:22px;background:var(--t-${g.tint})">${ico(g.ic,110,1.3)}</div>
+  <div class="col" style="gap:4px"><span class="xs">${esc(g.cat)}</span><h1 class="h serif">${esc(g.name)}</h1><b style="color:var(--cam);font-size:20px">${won(g.price)}</b><span class="s">${esc(g.d)}</span></div>
+  ${g.sizes ? `<div class="col" style="gap:8px"><span class="lbl">사이즈</span><div class="row wrap" style="gap:8px">${g.sizes.map(z => `<button type="button" class="chip ${opt===z?'on':''}" data-gopt="${z}" style="min-width:52px;justify-content:center;height:38px">${z}</button>`).join('')}</div></div>` : ''}
+  <button class="btn" data-a="cartAdd">${ico('cart',18,2)} 장바구니 담기</button>
+  <button class="btn w" data-a="goodAsk">운영처에 구매 문의</button>
+  <span class="note">시안이에요 · 결제와 배송은 아직 연결되지 않았어요</span>
+  </div></div>`; };
 
 V.repair = () => `${head('수리 요청')}<div class="scroll"><form id="repairF" class="pad col" style="gap:14px">
   <div class="col" style="gap:2px"><h1 class="h serif">어디가 불편하세요?</h1><span class="s">운영처가 확인하고 담당자를 정해 드려요</span></div>
@@ -698,16 +964,16 @@ V.repair = () => `${head('수리 요청')}<div class="scroll"><form id="repairF"
   <div class="g4">${[['A동',IMG.a],['B1동',IMG.b1],['E동',IMG.swing],['게스트룸',IMG.a2]].map(([n,i],k) => `<label class="pick"><input type="radio" name="bld" value="${n}" ${k===1?'checked':''}><img src="${i}" alt="">${n}</label>`).join('')}</div>
   <label class="fld"><span>정확한 위치</span><input id="rpPlace" required placeholder="예: 2층 공용 샤워실"></label>
   <label class="fld"><span>무슨 일인지 알려 주세요</span><textarea id="rpDetail" required placeholder="예: 배수구가 막혀서 물이 잘 안 빠져요"></textarea></label>
-  <div class="row" style="gap:10px"><label class="btn w sm" style="width:auto;cursor:pointer">＋ 사진<input id="rpPhoto" type="file" accept="image/*" hidden></label><img id="rpPrev" alt="" style="width:52px;height:52px;border-radius:12px;object-fit:cover;display:none"><span class="xs">사진이 있으면 더 빨리 고칠 수 있어요</span></div>
-  <label class="row card t cam" style="gap:10px;cursor:pointer;padding:12px"><input id="rpUrgent" type="checkbox" style="width:20px;height:20px;accent-color:#EE6B4D"><b>급해요</b><span class="xs">물이 새거나 전기가 위험할 때</span></label>
+  <div class="row" style="gap:10px"><label class="btn w sm" style="width:auto;cursor:pointer">${ico('image',16)} 사진<input id="rpPhoto" type="file" accept="image/*" hidden></label><img id="rpPrev" alt="" style="width:52px;height:52px;border-radius:12px;object-fit:cover;display:none"><span class="xs">사진이 있으면 더 빨리 고칠 수 있어요</span></div>
+  <label class="row card t cam" style="gap:10px;cursor:pointer;padding:12px"><input id="rpUrgent" type="checkbox" style="width:20px;height:20px;accent-color:#2A62B0"><b>급해요</b><span class="xs">물이 새거나 전기가 위험할 때</span></label>
   <button class="btn" type="submit">요청 보내기</button>
 </form></div>`;
 
 V.repairDone = () => { const r = S.repairs.find(x => x.id === S.sel); if (!r) return V.rHome();
   return `<div class="scroll" style="position:relative"><img class="ph" src="${IMG.care}" alt="정원을 가꾸는 운영처 간사" style="height:320px;margin:12px;width:calc(100% - 24px);border-radius:30px;object-position:50% 40%">
-  <span class="av" style="position:absolute;left:50%;top:296px;transform:translateX(-50%);width:72px;height:72px;border:6px solid var(--bg);background:var(--tea);font-size:24px">✓</span>
+  <span class="av" style="position:absolute;left:50%;top:296px;transform:translateX(-50%);width:72px;height:72px;border:6px solid var(--bg);background:#E3F6EE;color:var(--ok)">${ico('check',34,2.4)}</span>
   <div class="pad col" style="gap:16px;padding-top:44px;text-align:center"><div class="col" style="gap:4px;align-items:center"><h1 class="h serif">요청이 잘 접수됐어요</h1><span class="s">담당 간사님이 정해지면 알림으로 알려 드릴게요</span></div>
-  <div class="card" style="padding:0;text-align:left"><div class="row sb tang" style="padding:14px 16px;border-radius:18px 18px 0 0"><span class="col" style="gap:0"><span class="xs b">접수 번호 #${esc(r.id)}</span><b>${esc(r.detail.length>18?r.detail.slice(0,18)+'…':r.detail)}</b></span>${r.urgent?'<span class="chip hot">급해요</span>':''}</div>
+  <div class="card" style="padding:0;text-align:left"><div class="row sb tang" style="padding:14px 16px;border-radius:18px 18px 0 0"><span class="col" style="gap:0"><span class="xs b">접수 번호 #${esc(r.id)}</span><b>${esc(r.detail.length>18?r.detail.slice(0,18)+'…':r.detail)}</b></span>${r.urgent?'<span class="chip urg">급해요</span>':''}</div>
   <div class="g3" style="padding:14px 16px"><span class="col" style="gap:0"><span class="xs">종류</span><b style="font-size:13px">${esc(r.cat)}</b></span><span class="col" style="gap:0"><span class="xs">위치</span><b style="font-size:13px">${esc(r.bld)}</b></span><span class="col" style="gap:0"><span class="xs">예상</span><b style="font-size:13px">1~2일</b></span></div></div>
   <div class="g2"><button class="btn w" data-a="home">홈으로</button><button class="btn" data-tab="myReq">진행 상황 보기</button></div></div></div>`; };
 
@@ -716,7 +982,7 @@ V.myReq = () => {
   return `<div class="scroll"><div class="pad col" style="gap:12px">
   <div class="row sb"><h1 class="h serif">내 요청</h1><button class="chip hot" data-v="repair">+ 수리 요청</button></div>
   <span class="xs">수리 요청과 예약·게스트룸 신청이 한곳에 모여요</span>
-  ${reps.map(r => `<button class="card col" data-v="reqDetail" data-sel="${r.id}" style="gap:10px;${r.status===3?'opacity:.6':''}">${r.photo?`<img class="ph r16" src="${r.photo}" alt="" style="height:90px">`:''}<span class="row sb"><span class="col" style="gap:0"><b>${esc(r.detail)}</b><span class="xs">수리 · ${esc(r.bld)} ${esc(r.place)} · ${esc(r.date)}</span></span>${r.urgent?'<span class="chip sm hot">급해요</span>':''}</span>${stepper('repair', r.status)}</button>`).join('')}
+  ${reps.map(r => `<button class="card col" data-v="reqDetail" data-sel="${r.id}" style="gap:10px;${r.status===3?'opacity:.6':''}">${r.photo?`<img class="ph r16" src="${r.photo}" alt="" style="height:90px">`:''}<span class="row sb"><span class="col" style="gap:0"><b>${esc(r.detail)}</b><span class="xs">수리 · ${esc(r.bld)} ${esc(r.place)} · ${esc(r.date)}</span></span>${r.urgent?'<span class="chip sm urg">급해요</span>':''}</span>${stepper('repair', r.status)}</button>`).join('')}
   ${gs.map(g => reqRow(IMG.a2, '게스트룸 · '+g.name, [md(g.from)+'~'+md(g.to)+' · '+g.people+'명'+(g.room?' · '+g.room:''),'숙소'], stChip('guest', g.status), 'stat:'+g.id)).join('')}
   ${bs.map(b => reqRow(null, b.team, [md(b.from)+'~'+md(b.to)+' · '+b.people+'명','예약'], stChip('booking', b.status), 'stat:'+b.id, 'tang')).join('')}
   ${!reps.length && !gs.length && !bs.length ? '<div class="empty">아직 요청이 없어요</div>' : ''}
@@ -727,43 +993,170 @@ V.reqDetail = () => { const r = S.repairs.find(x => x.id === S.sel); if (!r) ret
   return `${head('요청 진행 상황')}<div class="scroll"><div class="pad col" style="gap:14px">
   ${r.photo?`<img class="ph r20" src="${r.photo}" alt="" style="height:180px">`:''}
   <span class="xs b">접수 번호 #${esc(r.id)} · ${esc(r.date)}</span><h1 class="h serif" style="font-size:22px">${esc(r.detail)}</h1>
-  <div class="row wrap" style="gap:6px"><span class="chip">${esc(r.cat)}</span><span class="chip">${esc(r.bld)} ${esc(r.place)}</span>${r.urgent?'<span class="chip hot">급해요</span>':''}</div>
+  <div class="row wrap" style="gap:6px"><span class="chip">${esc(r.cat)}</span><span class="chip">${esc(r.bld)} ${esc(r.place)}</span>${r.urgent?'<span class="chip urg">급해요</span>':''}</div>
   <div class="card col" style="gap:10px">${stepper('repair', r.status)}${r.assignee?`<span class="xs">담당 ${esc(r.assignee)}</span>`:''}</div>
   <div class="col" style="gap:12px">${r.log.map(([t,m],i) => `<div class="row" style="align-items:flex-start;gap:12px"><span class="dot ${i===0?'f':''}"></span><span class="col" style="gap:0"><span class="s" style="color:var(--ink);${i===0?'font-weight:700':''}">${esc(m)}</span><span class="xs">${esc(t)}</span></span></div>`).join('')}</div>
   ${r.after?`<span class="lbl">고친 뒤 사진</span><img class="ph r16" src="${r.after}" alt="" style="height:160px">`:''}
   </div></div>`; };
 
-V.community = () => `<div class="scroll"><div class="pad col" style="gap:12px">
-  <div class="row sb"><h1 class="h serif">커뮤니티</h1>${S.seg==='news'?'<button class="chip hot" data-v="compose">✎ 글쓰기</button>':''}</div>
+const imgsOf = p => p.imgs && p.imgs.length ? p.imgs : (p.img ? [p.img] : []);
+const pimgs = p => { const a = imgsOf(p).slice(0, 4); return a.length ? `<div class="pimgs n${a.length}">${a.map(u => `<img src="${esc(u)}" alt="" loading="lazy">`).join('')}</div>` : ''; };
+function feedList(){
+  const f = S.feed || {tag:'전체', q:''}; let a = S.posts.slice();
+  if (f.tag === '저장') a = a.filter(p => p.saved);
+  else if (f.tag !== '전체' && f.tag !== '인기') a = a.filter(p => p.tag === f.tag);
+  if (f.q) { const q = f.q.toLowerCase(); a = a.filter(p => ((p.title || '') + ' ' + p.text + ' ' + p.who).toLowerCase().includes(q)); }
+  if (f.tag === '인기') a.sort((x, y) => (y.likes + y.cm * 2) - (x.likes + x.cm * 2));
+  else a.sort((x, y) => (!!y.pinned) - (!!x.pinned));
+  return a;
+}
+const postHead = p => `<div class="row"><span class="av" style="width:36px;height:36px;background:${TAGC[p.tag]||'var(--t-lav)'}">${esc((p.who || '?')[0])}</span><span class="col" style="gap:0;flex:1"><b style="font-size:14px">${esc(p.who)}</b><span class="xs">${esc(p.time)}${p.pub?' · 공개':' · 내부'}</span></span>${p.pinned?`<span class="pin">${ico('pin',12,2)} 고정</span>`:''}<span class="chip sm ${p.tag==='공지'?'hot':''}">${esc(p.tag)}</span></div>`;
+const postActs = p => `<div class="row" style="gap:16px"><button class="like ${p.liked?'on':''}" data-like="${p.id}">${ico('heart',17)}${p.likes}</button><button class="like" data-post="${p.id}">${ico('msg',17)}${p.cm}</button><button class="like ${p.saved?'on':''}" data-save="${p.id}" style="margin-left:auto">${ico('mark',17)}${p.saved?'저장됨':'저장'}</button></div>`;
+const postCard = p => `<article class="post">${postHead(p)}
+  <button class="pbtn" data-post="${p.id}">${p.title?`<h3 class="ptitle" ${p.mine?"":"data-tr"}>${esc(p.title)}</h3>`:''}<span class="pbody" ${p.mine?"":"data-tr"}>${esc(p.text)}</span>${pimgs(p)}</button>${postActs(p)}</article>`;
+
+V.community = () => { const f = S.feed || (S.feed = {tag:'전체', q:''}), list = S.seg === 'news' ? feedList() : [];
+  const chips = ['전체', '인기'].concat(TAGS, ['저장']);
+  return `<div class="scroll"><div class="pad col" style="gap:12px">
+  <div class="row sb"><h1 class="h serif">커뮤니티</h1>${S.seg==='news'?`<button class="chip hot" data-v="compose">${ico('edit',15)} 글쓰기</button>`:''}</div>
   <div class="seg"><button class="${S.seg==='news'?'on':''}" data-seg="news">소식</button><button class="${S.seg==='talk'?'on':''}" data-seg="talk">단체톡</button></div>
-  ${S.seg==='news' ? `<div class="row wrap" style="gap:6px"><span class="chip sm on">전체</span><span class="chip sm">공지</span><span class="chip sm">소식</span><span class="chip sm">나눔</span></div>
-    <div>${S.posts.map(p => `<article class="post"><div class="row"><span class="av" style="width:36px;height:36px;background:${{공지:'var(--t-cam)',소식:'var(--t-sea)',나눔:'var(--t-tea)'}[p.tag]||'var(--t-lav)'}">${esc(p.who[0])}</span><span class="col" style="gap:0;flex:1"><b style="font-size:14px">${esc(p.who)}</b><span class="xs">${esc(p.time)}${p.pub?' · 공개':' · 내부'}</span></span><span class="chip sm ${p.tag==='공지'?'hot':''}">${esc(p.tag)}</span></div>
-      <p style="margin:0;font-size:14px;white-space:pre-wrap">${esc(p.text)}</p>${p.img?`<img class="ph r16" src="${p.img}" alt="" style="height:190px">`:''}
-      <div class="row" style="gap:16px"><button class="like ${p.liked?'on':''}" data-like="${p.id}">${p.liked?'♥':'♡'} ${p.likes}</button><span class="xs">댓글 ${p.cm}</span></div></article>`).join('')}</div>`
+  ${S.seg==='news' ? `<form id="srchF" class="srch"><input id="qIn" type="search" value="${esc(f.q)}" placeholder="글 검색 (제목·내용·이름)" aria-label="글 검색"><button class="chip" type="submit" style="height:42px">검색</button></form>
+    <div class="chrow">${chips.map(c => `<button type="button" class="chip ${f.tag===c?'on':''}" data-ftag="${c}">${c==='저장'?ico('mark',15)+' 저장':c==='인기'?ico('flame',15)+' 인기':c}</button>`).join('')}</div>
+    ${f.q?`<div class="row sb"><span class="xs">「${esc(f.q)}」 검색 결과 ${list.length}건</span><button type="button" class="like" data-a="srchClear" style="font-size:12px">지우기</button></div>`:''}
+    <div>${list.length ? list.map(postCard).join('') : `<div class="empty">${f.tag==='저장'?'저장한 글이 아직 없어요':'글이 없어요. 첫 글을 남겨 보세요'}</div>`}</div>`
   : `<div>${S.rooms.map((r,i) => `<button class="room" data-room="${r.id}"><span class="av ${['tang','sea','cam','lav'][i%4]}" style="border-radius:16px;width:50px;height:50px">${esc(r.name.slice(0,2))}</span><span class="col" style="gap:0;flex:1"><span class="row sb"><b>${esc(r.name)}</b><span class="xs">${r.n?r.n+'명':''}</span></span><span class="xs" style="display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc((r.msgs[r.msgs.length-1]||['','아직 메시지가 없어요'])[1])}</span></span>${r.unread?`<span class="badge">${r.unread}</span>`:''}</button>`).join('')}</div>
     <span class="note">단체톡방은 학교·건물·사역 단위로 운영처가 만들어요</span>`}
-  </div></div>`;
+  </div></div>`; };
 
-V.compose = () => `${head('새 글')}<div class="scroll"><form id="postF" class="pad col" style="gap:14px">
+/* ----- 글쓰기 · 글 상세 ----- */
+const loadDraft = () => { let d = {}; try { d = JSON.parse(localStorage.getItem('uofn-draft') || '{}'); } catch (e) {} return {tag:TAGS.includes(d.tag) ? d.tag : '소식', title:d.title || '', text:d.text || '', pub:!!d.pub, imgs:[], restored:!!(d.title || d.text)}; };
+function syncDraft(){ const d = S.draft; if (!d || S.view !== 'compose') return; const g = id => document.getElementById(id);
+  if (g('ptTitle')) d.title = g('ptTitle').value; if (g('ptText')) d.text = g('ptText').value; if (g('ptPub')) d.pub = g('ptPub').checked;
+  const r = document.querySelector('[name=ptag]:checked'); if (r) d.tag = r.value; }
+function saveDraft(){ const d = S.draft; if (!d) return; try { localStorage.setItem('uofn-draft', JSON.stringify({tag:d.tag, title:d.title, text:d.text, pub:d.pub})); } catch (e) {} }
+const clearDraft = () => { S.draft = null; try { localStorage.removeItem('uofn-draft'); } catch (e) {} };
+
+V.compose = () => { const dr = S.draft || (S.draft = loadDraft()), u = me(); const tags = TAGS.filter(t => t !== '공지' || (u && u.admin));
+  if (!tags.includes(dr.tag)) dr.tag = '소식';
+  return `<div class="topbar"><button class="ib" data-a="composeClose" aria-label="닫기">${ico('close',20,2)}</button><b style="font-size:15px">글쓰기</b><button class="chip hot" form="postF" type="submit" style="height:36px;padding:0 18px;font-size:13px">올리기</button></div>
+  <div class="scroll"><form id="postF" class="pad col" style="gap:14px;padding-top:6px">
   <span class="lbl">어떤 글인가요?</span>
-  <div class="row wrap" style="gap:6px">${['소식','나눔','기도 제목','공지'].map((t,i) => `<label class="chip" style="cursor:pointer"><input type="radio" name="ptag" value="${t}" ${i===0?'checked':''}>${t}</label>`).join('')}</div>
-  <label class="fld"><span>내용</span><textarea id="ptText" required style="min-height:160px" placeholder="캠퍼스 사람들과 나누고 싶은 이야기"></textarea></label>
-  <label class="row" style="gap:10px;cursor:pointer"><input id="ptPub" type="checkbox" style="width:20px;height:20px;accent-color:#EE6B4D"><span class="s">게스트에게도 공개 (공지·소식만)</span></label>
-  <button class="btn" type="submit">올리기</button></form></div>`;
+  <div class="row wrap" style="gap:6px">${tags.map(t => `<label class="chip" style="cursor:pointer"><input type="radio" name="ptag" value="${t}" ${dr.tag===t?'checked':''}>${t}</label>`).join('')}</div>
+  <label class="fld"><span>제목</span><input id="ptTitle" required maxlength="60" value="${esc(dr.title)}" placeholder="제목을 입력하세요" autocomplete="off"></label>
+  <label class="fld"><span>내용</span><textarea id="ptText" required maxlength="2000" style="min-height:190px" placeholder="캠퍼스 사람들과 나누고 싶은 이야기를 적어 주세요">${esc(dr.text)}</textarea></label>
+  <div class="cnt" id="ptCnt">${dr.text.length} / 2000</div>
+  <span class="lbl">사진 ${dr.imgs.length} / 4</span>
+  <div class="thumbs">${dr.imgs.map((u,i) => `<div class="thumb"><img src="${esc(u)}" alt="첨부 사진 ${i+1}"><button type="button" data-imgdel="${i}" aria-label="사진 ${i+1} 빼기">✕</button></div>`).join('')}${dr.imgs.length<4?`<label class="addimg">${ico('image',22)}<span>사진</span><input id="ptFile" type="file" accept="image/*" multiple hidden></label>`:''}</div>
+  <label class="row" style="gap:10px;cursor:pointer"><input id="ptPub" type="checkbox" ${dr.pub?'checked':''} style="width:20px;height:20px;accent-color:#2A62B0"><span class="s">게스트에게도 공개 (공지·소식만)</span></label>
+  <span class="xs">쓰는 글은 이 기기에 자동으로 임시 저장돼요${dr.restored?' · 지난번에 쓰던 글을 불러왔어요':''}</span>
+  </form></div>`; };
+
+V.post = () => { const p = S.posts.find(x => String(x.id) === String(S.sel)); if (!p) return V.community();
+  const u = me(), cm = (S.comments && S.comments[p.id]) || [], can = !!u && (p.mine || u.admin), sure = S.confirm === 'del' + p.id;
+  return `${head('게시글')}<div class="scroll"><div class="pad col" style="gap:12px;padding-top:6px">
+  ${postHead(p)}
+  ${p.title?`<h1 class="h" style="font-size:21px" ${p.mine?"":"data-tr"}>${esc(p.title)}</h1>`:''}
+  <p style="margin:0;white-space:pre-wrap;word-break:break-word;font-size:15px" ${p.mine?"":"data-tr"}>${esc(p.text)}</p>
+  ${imgsOf(p).map(x => `<img class="ph r16" src="${esc(x)}" alt="" style="height:auto;max-height:440px">`).join('')}
+  ${postActs(p).replace(`data-post="${p.id}"`, 'data-a="focusCm"')}
+  ${can || (u && u.admin) ? `<div class="row wrap" style="gap:8px">${u && u.admin ? `<button class="chip" data-a="postPin">${p.pinned?ico('pin',16)+' 고정 풀기':ico('pin',16)+' 상단 고정'}</button>` : ''}${can?`<button class="chip ${sure?'hot':''}" data-a="postDel">${sure?'한 번 더 누르면 삭제돼요':ico('trash',16)+' 삭제'}</button>`:''}</div>` : ''}
+  <h2 class="h2" style="margin-top:6px">댓글 ${cm.length}</h2>
+  <div>${cm.length ? cm.map(c => `<div class="cmt"><span class="av" style="width:32px;height:32px;font-size:11px">${esc((c.who || '?')[0])}</span><div class="col" style="gap:2px;flex:1"><span class="row sb"><b style="font-size:13px">${esc(c.who)}</b><span class="xs">${esc(c.time)}</span></span><span style="font-size:14px;white-space:pre-wrap;word-break:break-word" ${c.mine?"":"data-tr"}>${esc(c.text)}</span>${(c.mine || (u && u.admin))?`<button class="like" data-cdel="${c.id}" style="font-size:11px;color:var(--g2)">삭제</button>`:''}</div></div>`).join('') : '<div class="empty">첫 댓글을 남겨 보세요</div>'}</div>
+  </div></div><form id="cmF" class="chatin"><textarea id="cmIn" rows="1" placeholder="댓글 달기" aria-label="댓글"></textarea><button type="submit" aria-label="댓글 등록">${ico('send',18,2.2)}</button></form>`; };
+
+/* ----- 식사 신청 ----- */
+function mealCard(){
+  if (!mealEligible()) return '';
+  const c = mealCtx(), done = mealDone(), flex = 'display:flex;align-items:center;justify-content:space-between;gap:10px';
+  if (done) return `<button class="card t tea" data-v="meal" style="${flex}"><span class="col" style="gap:0"><b>${ico('meal',17)} 다음 주 식사 신청 완료</b><span class="xs">${S.meal.picks.length ? S.meal.picks.length + '끼' : '식사 안 함'} · ${c.open ? '마감 전까지 고칠 수 있어요' : '마감됐어요'}</span></span><span class="chip sm ok">${c.open ? '고치기' : '보기'}</span></button>`;
+  if (!c.open) return `<div class="card t lav col" style="gap:2px"><b>${ico('meal',17)} 다음 주 식사 신청이 마감됐어요</b><span class="xs">신청하지 못했다면 운영처에 문의해 주세요 · 070-4272-5620</span></div>`;
+  return `<button class="card t ${c.remind?'cam':'tang'}" data-v="meal" style="${flex};${c.remind?'border:1.5px solid var(--cam)':''}"><span class="col" style="gap:0"><b>${ico('meal',17)} ${c.remind?'다음 주 식사 신청이 아직이에요':'다음 주 식사 신청'}</b><span class="xs">${c.dlText}까지 · ${leftText(c.left)} 남았어요</span></span><span class="chip sm hot">신청하기</span></button>`;
+}
+V.meal = () => { const c = mealCtx(), m = S.meal && S.meal.week === c.week ? S.meal : {week:c.week, picks:[], saved:false};
+  if (!S.mealDraft || S.mealDraft.week !== c.week) S.mealDraft = {week:c.week, picks:m.picks.slice()};
+  const pk = S.mealDraft.picks, has = k => pk.includes(k), lock = !c.open;
+  return `${head('식사 신청')}<div class="scroll"><div class="pad col" style="gap:14px;padding-top:6px">
+  <div class="col" style="gap:2px"><h1 class="h serif">다음 주 식사</h1><span class="s">${c.days[0].md} (월) ~ ${c.days[6].md} (일)</span></div>
+  <div class="card t ${lock?'lav':(c.remind&&!m.saved?'cam':'tang')} col" style="gap:2px"><b>${lock ? '신청이 마감됐어요' : '마감 ' + c.dlText + ' · ' + leftText(c.left) + ' 남았어요'}</b><span class="xs">${m.saved ? '신청 완료 · ' + (lock ? '고칠 수 없어요' : '마감 전까지 고칠 수 있어요') : '아직 신청하지 않았어요'}</span></div>
+  <div class="mgrid ${lock?'off':''}">
+    <span></span>${MEALS.map(([k,l]) => `<button type="button" class="mcol" data-mealcol="${k}" aria-label="${l} 전체 선택">${l}</button>`).join('')}
+    ${c.days.map(d => `<span class="mday">${d.w}요일<small>${d.md}</small></span>${MEALS.map(([k,l]) => { const on = has(d.iso + ':' + k); return `<button type="button" class="mcell ${on?'on':''}" data-meal="${d.iso}:${k}" aria-pressed="${on}" aria-label="${d.md} ${l}">${on?ico('check',16,2.4):''}</button>`; }).join('')}`).join('')}
+  </div>
+  <div class="row sb"><span class="s">선택한 식사 <b>${pk.length}</b>끼</span><span class="row" style="gap:6px"><button type="button" class="chip" data-a="mealAll" ${lock?'disabled':''}>전체 선택</button><button type="button" class="chip" data-a="mealClear" ${lock?'disabled':''}>모두 해제</button></span></div>
+  <button class="btn" data-a="mealSave" ${lock?'disabled':''}>${m.saved ? '수정 저장' : '신청하기'}</button>
+  <button class="btn w" data-a="mealSkip" ${lock?'disabled':''}>다음 주는 식사 안 해요</button>
+  <span class="note">매주 ${c.dlText}까지 다음 주 식사를 미리 신청해요. 월요일·화요일에 신청하지 않은 분께는 앱에서 알려 드려요. 마감 뒤 변경은 운영처에 문의해 주세요.</span>
+  </div></div>`; };
+async function saveMeal(picks){
+  const c = mealCtx(); if (!c.open) { toast('신청이 마감됐어요'); return; }
+  if (LIVE) { const had = S.meal && S.meal.week === c.week && S.meal.saved;
+    const ok = await run(() => had ? sb('/rest/v1/meal_signups?user_id=eq.' + SES.uid + '&week_start=eq.' + c.week, {method:'PATCH', body:{picks}}) : sb('/rest/v1/meal_signups', {method:'POST', body:{week_start:c.week, picks}}));
+    if (!ok) return; }
+  const sorted = picks.slice().sort();
+  S.meal = {week:c.week, picks:sorted, saved:true}; S.mealDraft = {week:c.week, picks:sorted.slice()};
+  const me0 = me(); if (me0 && S.mealAll) { const id = LIVE ? SES.uid : 'p1'; S.mealAll = S.mealAll.filter(r => r.user_id !== id).concat([{user_id:id, picks:sorted}]); }
+  toast(sorted.length ? '식사 신청을 저장했어요 · ' + sorted.length + '끼' : '다음 주는 식사 안 하는 것으로 저장했어요'); S.hist = []; tab(homeView());
+}
+V.adminMeals = () => { const c = mealCtx(), rows = S.mealAll || [], people = (S.people || []).filter(p => p.role === '간사');
+  const got = new Set(rows.map(r => r.user_id)), todo = people.filter(p => !got.has(p.id)), done = people.filter(p => got.has(p.id));
+  const cnt = (iso, k) => rows.filter(r => r.picks.includes(iso + ':' + k)).length, total = rows.reduce((a, r) => a + r.picks.length, 0);
+  return `${admbar()}<div class="scroll"><div class="pad col" style="gap:12px">
+  <div class="col" style="gap:0"><span class="s">${c.days[0].md} (월) ~ ${c.days[6].md} (일)</span><h1 class="h serif">식사 신청 현황</h1></div>
+  <div class="card t ${c.open?'tang':'lav'} col" style="gap:2px"><b>${c.open ? '마감 ' + c.dlText + ' · ' + leftText(c.left) + ' 남았어요' : '신청이 마감됐어요'}</b><span class="xs">신청 ${done.length}명 · 미신청 ${todo.length}명 · 총 ${total}끼</span></div>
+  <div class="g3"><div class="card t tea col sb" style="height:84px;padding:12px"><span style="font-size:12px;font-weight:600">신청</span><b style="font-size:28px">${done.length}</b></div><div class="card t cam col sb" style="height:84px;padding:12px"><span style="font-size:12px;font-weight:600">미신청</span><b style="font-size:28px">${todo.length}</b></div><div class="card t tang col sb" style="height:84px;padding:12px"><span style="font-size:12px;font-weight:600">총 끼니</span><b style="font-size:28px">${total}</b></div></div>
+  <h2 class="h2">날짜별 인원</h2>
+  <div class="card mgrid" style="gap:8px 6px"><span></span>${MEALS.map(([k,l]) => `<span class="xs" style="text-align:center;font-weight:700">${l}</span>`).join('')}${c.days.map(d => `<span class="mday">${d.w}<small>${d.md}</small></span>${MEALS.map(([k]) => `<b style="text-align:center">${cnt(d.iso, k)}</b>`).join('')}`).join('')}</div>
+  <div class="row sb"><h2 class="h2">미신청 ${todo.length}명</h2>${todo.length ? '<button class="chip hot" data-a="mealCopy">안내 문구 복사</button>' : ''}</div>
+  ${todo.length ? `<div class="card col" style="gap:0;padding:4px 14px">${todo.map((p,i) => `<div class="row sb" style="min-height:48px;${i?'border-top:1px solid var(--g4)':''}"><b style="font-size:14px">${esc(p.name)}</b><span class="xs">${esc([p.tag, p.room].filter(Boolean).join(' · '))}</span></div>`).join('')}</div>` : '<div class="empty">모두 신청했어요 🎉</div>'}
+  ${done.length ? `<h2 class="h2">신청 완료 ${done.length}명</h2><div class="card col" style="gap:0;padding:4px 14px">${done.map((p,i) => { const r = rows.find(x => x.user_id === p.id); return `<div class="row sb" style="min-height:44px;${i?'border-top:1px solid var(--g4)':''}"><span style="font-size:14px">${esc(p.name)}</span><span class="xs">${r.picks.length ? r.picks.length + '끼' : '식사 안 함'}</span></div>`; }).join('')}</div>` : ''}
+  <span class="note">미신청자는 월요일·화요일에 앱을 열면 알림을 보게 돼요. 단체톡방에도 안내하려면 위 「안내 문구 복사」를 쓰세요.</span>
+  </div></div>`; };
+
+/* ----- 알림 ----- */
+function notiItems(){
+  const it = [], c = mealCtx(), u = me();
+  if (mealEligible()) {
+    if (mealDone()) it.push({ic:'meal', t:'다음 주 식사 신청 완료', s:(S.meal.picks.length || '0') + '끼 · ' + (c.open ? '마감 전까지 고칠 수 있어요' : '마감됐어요'), v:'meal'});
+    else if (c.open) it.push({ic:'meal', t:c.remind ? '다음 주 식사 신청이 아직이에요' : '다음 주 식사 신청 안내', s:c.dlText + '까지 · ' + leftText(c.left) + ' 남았어요', v:'meal', hot:c.remind});
+    else it.push({ic:'meal', t:'다음 주 식사 신청이 마감됐어요', s:'신청하지 못했다면 운영처에 문의해 주세요'});
+  }
+  S.repairs.filter(r => r.who === 'student' && r.status < 3).forEach(r => it.push({ic:'🔧', t:r.detail.length > 20 ? r.detail.slice(0, 20) + '…' : r.detail, s:STEPS.repair[r.status] + ' 단계' + (r.assignee ? ' · ' + r.assignee + ' 담당' : ''), v:'myReq'}));
+  const n = S.posts.find(p => p.tag === '공지'); if (n) it.push({ic:'megaphone', t:n.title || n.text.slice(0, 22), s:'공지 · ' + n.time, post:n.id});
+  if (u && u.admin) it.push({ic:'tool', t:'관리자 할 일', s:'새 수리 ' + S.repairs.filter(r => r.status === 0).length + ' · 예약 ' + S.bookings.filter(b => b.status < 2).length + ' · 게스트룸 ' + S.guests.filter(g => g.status < 2).length, tab:'adminHome'});
+  return it;
+}
+V.noti = () => { const it = notiItems();
+  return `${head('알림')}<div class="scroll"><div class="pad col" style="gap:10px;padding-top:6px">
+  ${it.length ? it.map(x => `<button class="card" ${x.post?`data-post="${x.post}"`:x.tab?`data-tab="${x.tab}"`:x.v?`data-v="${x.v}"`:'disabled'} style="display:flex;align-items:center;gap:12px;${x.hot?'border:1.5px solid var(--cam);background:var(--t-cam)':''}"><span style="color:var(--cam);display:flex">${ico(x.ic,24)}</span><span class="col" style="gap:0;flex:1"><b style="font-size:14px">${esc(x.t)}</b><span class="xs">${esc(x.s)}</span></span>${x.hot?'<span class="badge">new</span>':''}</button>`).join('') : '<div class="empty">새 알림이 없어요</div>'}
+  <span class="note">지금은 앱을 열었을 때 알림을 보여 줘요. 문자·푸시 알림은 아직 가지 않아요.</span>
+  </div></div>`; };
 
 V.roomChat = () => { const r = S.rooms.find(x => x.id === S.room) || S.rooms[0];
   return `${head(esc(r.name), `<span class="xs">${r.n}</span>`)}<div class="scroll" id="tlog" style="background:var(--t-sea)"><div class="chatlog">
   <span class="xs" style="align-self:center">12월 18일 금요일</span>
-  ${r.msgs.map(([w,t,mine]) => `<div class="tmsg ${mine?'me':''}">${mine?'':`<span class="av" style="width:32px;height:32px;font-size:11px">${esc(w[0])}</span>`}<div class="col" style="gap:2px;${mine?'align-items:flex-end':''}">${mine?'':`<span class="xs">${esc(w)}</span>`}<div class="bub ${mine?'me':'bot'}">${esc(t)}</div></div></div>`).join('')}
-  </div></div><form id="tF" class="chatin"><textarea id="tIn" rows="1" placeholder="메시지 보내기" aria-label="메시지"></textarea><button type="submit" aria-label="보내기">↑</button></form>`; };
+  ${r.msgs.map(([w,t,mine]) => `<div class="tmsg ${mine?'me':''}">${mine?'':`<span class="av" style="width:32px;height:32px;font-size:11px">${esc(w[0])}</span>`}<div class="col" style="gap:2px;${mine?'align-items:flex-end':''}">${mine?'':`<span class="xs">${esc(w)}</span>`}<div class="bub ${mine?'me':'bot'}" ${mine?"":"data-tr"}>${esc(t)}</div></div></div>`).join('')}
+  </div></div><form id="tF" class="chatin"><textarea id="tIn" rows="1" placeholder="메시지 보내기" aria-label="메시지"></textarea><button type="submit" aria-label="보내기">${ico('send',18,2.2)}</button></form>`; };
 
 V.me = () => { const u = me();
-  return `<div class="scroll"><div class="pad col" style="gap:14px">
-  <h1 class="h serif">내 정보</h1>
-  <div class="card t lav row" style="gap:12px"><span class="av" style="width:56px;height:56px;font-size:16px;background:#fff">${esc(u.name[0])}</span><span class="col" style="gap:4px;flex:1"><b style="font-size:17px">${esc(u.name)}</b><span class="xs">${esc(u.email)}</span><span class="row wrap" style="gap:4px"><span class="chip sm on">${esc(u.role)}</span><span class="chip sm">${esc(u.tag)}</span><span class="chip sm">${esc(u.room)}</span></span></span></div>
-  <div class="card" style="padding:4px 14px">${[['앱 알림',1],['문자로도 받기',0]].map(([l,on],i) => `<div class="row sb" style="height:54px;${i?'border-top:1px solid var(--g4)':''}"><b style="font-size:14px">${l}</b><button class="sw ${on?'on':''}" data-a="toggle" aria-label="${l}"></button></div>`).join('')}<div class="row sb" style="height:54px;border-top:1px solid var(--g4)"><b style="font-size:14px">언어</b><span class="xs">한국어 ›</span></div></div>
-  ${u.admin ? `<div class="card row sb" style="background:var(--ink);color:#fff;border:0"><span class="col" style="gap:0"><b style="font-size:14px">관리자 모드</b><span class="xs" style="color:#d9d6c8">관리 권한이 있는 간사에게만 보여요</span></span><button class="sw" data-a="admin" aria-label="관리자 모드 켜기"></button></div>` : ''}
-  <div class="card" style="padding:4px 14px"><div class="row sb" style="height:54px"><span>운영처 문의</span><span class="xs">070-4272-5620</span></div><button class="row sb" data-a="logout" style="height:54px;width:100%;border:0;border-top:1px solid var(--g4);background:none;padding:0"><span>로그아웃</span><span class="xs">›</span></button></div>
+  const mi = (ic, label, attr, right = '') => `<button class="mi" ${attr}>${ico(ic,20)}<span>${label}</span>${right || `<span class="go">${ico('next',18)}</span>`}</button>`;
+  return `<div class="scroll"><div class="pad col" style="gap:16px">
+  <h1 class="h">마이페이지</h1>
+  <div class="card row" style="gap:14px"><span class="av" style="width:60px;height:60px;font-size:20px">${esc(u.name[0])}</span><span class="col" style="gap:4px;flex:1"><b style="font-size:18px">${esc(u.name)}</b><span class="xs">${esc(u.email)}</span><span class="row wrap" style="gap:4px"><span class="chip sm wait">${esc(u.role)}</span><span class="chip sm">${esc(u.tag)}</span><span class="chip sm">${esc(u.room)}</span></span></span></div>
+  <div class="card menu">
+    ${mi('clip','내 요청 · 수리','data-v="myReq"')}
+    ${mi('meal','다음 주 식사 신청','data-v="meal"')}
+    ${mi('bell','알림','data-a="noti"')}
+    ${mi('bag','굿즈샵','data-tab="shop"')}
+    ${mi('compass','열방대학 둘러보기','data-v="explore"')}
+  </div>
+  <h2 class="h2">알림 설정</h2>
+  <div class="card" style="padding:4px 16px">${[['앱 알림',1],['문자로도 받기',0]].map(([l,on],i) => `<div class="row sb" style="min-height:54px;${i?'border-top:1px solid var(--g4)':''}"><span class="row" style="gap:10px">${ico('bell',18)}<b style="font-size:14px;font-weight:500">${l}</b></span><button class="sw ${on?'on':''}" data-a="toggle" aria-label="${l}"></button></div>`).join('')}<div class="row sb" style="min-height:54px;border-top:1px solid var(--g4)"><span class="row" style="gap:10px">${ico('settings',18)}<b style="font-size:14px;font-weight:500">언어</b></span>${langSel()}</div></div>
+  <div class="card row sb protorow"><span class="row" style="gap:10px">${ico('settings',20)}<span class="col" style="gap:0"><b style="font-size:14px">시안 모드</b><span class="xs">큰 화면에서 왼쪽에 시안 조작 막대를 보여 줘요</span></span></span><button class="sw ${protoOn()?'on':''}" data-protoset aria-label="시안 모드"></button></div>
+  ${u.admin ? `<div class="card row sb" style="background:var(--pl);border-color:var(--pl)"><span class="row" style="gap:10px;color:#1D4ED8">${ico('admin',22)}<span class="col" style="gap:0"><b style="font-size:14px">관리자 모드</b><span class="xs" style="color:#3B63B8">관리 권한이 있는 간사에게만 보여요</span></span></span><button class="sw" data-a="admin" aria-label="관리자 모드 켜기"></button></div>` : ''}
+  <div class="card menu">
+    <div class="mi">${ico('megaphone',20)}<span>운영처 문의</span><span class="go xs">070-4272-5620</span></div>
+    ${mi('close','로그아웃','data-a="logout"')}
+  </div>
   </div></div>`; };
 
 /* 관리자 */
@@ -771,10 +1164,12 @@ V.adminHome = () => {
   const nr = S.repairs.filter(r => r.status === 0), nb = S.bookings.filter(b => b.status < 2), ng = S.guests.filter(g => g.status < 2);
   return `${admbar()}<div class="scroll"><div class="pad col" style="gap:14px">
   <div class="col" style="gap:0"><span class="s">운영처 · ${md(TODAY)}</span><h1 class="h serif">오늘 할 일</h1></div>
-  <div class="g3">${[['adminRepairs','새 수리 요청',nr.length,'cam'],['adminBookings','예약 요청',nb.length,'tang'],['adminGuests','게스트룸 대기',ng.length,'sea']].map(([v,l,n,c]) => `<button class="card t ${c} col sb" data-tab="${v}" style="height:96px;padding:12px"><span style="font-size:12px;font-weight:600">${l}</span><b style="font-size:30px">${n}</b></button>`).join('')}</div>
+  <div class="g3">${[['adminRepairs','새 수리 요청',nr.length,'wrench'],['adminBookings','예약 요청',nb.length,'calcheck'],['adminGuests','게스트룸 대기',ng.length,'bed']].map(([v,l,n,ic]) => `<button class="stat" data-tab="${v}" style="text-align:left"><span style="color:var(--cam);display:flex;margin-bottom:6px">${ico(ic,22)}</span><b>${n}</b><span class="xs">${l}</span></button>`).join('')}</div>
+  ${(() => { const c = mealCtx(), pp = (S.people || []).filter(p => p.role === '간사'), got = new Set((S.mealAll || []).map(r => r.user_id)), n = pp.filter(p => !got.has(p.id)).length;
+    return `<button class="card t ${c.open && n ? 'tang' : 'tea'}" data-tab="adminMeals" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="col" style="gap:0"><b>${ico('meal',17)} 다음 주 식사 · 미신청 ${n}명</b><span class="xs">${c.open ? c.dlText + ' 마감 · ' + leftText(c.left) + ' 남았어요' : '신청이 마감됐어요'}</span></span><span class="xs">현황 ›</span></button>`; })()}
   <div class="card row sb"><span class="col" style="gap:0"><b>오늘 체크인 1 · 체크아웃 0</b><span class="xs">다음 체크인 12/22 (화) Daniel Park</span></span></div>
   <h2 class="h2">처리할 일</h2>
-  ${S.repairs.filter(r => r.status < 3).sort((a,b) => b.urgent - a.urgent || a.status - b.status).slice(0,3).map(r => reqRow(r.photo||null, r.detail, ['수리 · '+r.bld+' '+r.place+' · '+(r.assignee||'담당 없음'),'수리'], r.urgent?'<span class="chip sm hot">급해요</span>':stChip('repair', r.status), 'adm:repair:'+r.id, 'cam')).join('')}
+  ${S.repairs.filter(r => r.status < 3).sort((a,b) => b.urgent - a.urgent || a.status - b.status).slice(0,3).map(r => reqRow(r.photo||null, r.detail, ['수리 · '+r.bld+' '+r.place+' · '+(r.assignee||'담당 없음'),'수리'], r.urgent?'<span class="chip sm urg">급해요</span>':stChip('repair', r.status), 'adm:repair:'+r.id, 'cam')).join('')}
   ${nb.map(b => reqRow(null, b.team, ['단체 예약 · '+md(b.from)+'~'+md(b.to)+' · '+b.people+'명','예약'], stChip('booking', b.status), 'adm:booking:'+b.id, 'tang')).join('')}
   ${ng.map(g => reqRow(IMG.a2, g.name+' · '+g.type, ['게스트룸 · '+md(g.from)+'~'+md(g.to)+' · '+g.people+'명','숙소'], `<span class="chip sm wait">${g.msg?'조정 중':'배정 대기'}</span>`, 'adm:guest:'+g.id)).join('')}
   </div></div>`;
@@ -782,12 +1177,12 @@ V.adminHome = () => {
 V.adminRepairs = () => `${admbar()}<div class="scroll"><div class="pad col" style="gap:12px">
   <h1 class="h serif">수리 접수함</h1>
   <div class="row wrap" style="gap:6px"><span class="chip on">전체 ${S.repairs.length}</span><span class="chip">새 요청 ${S.repairs.filter(r=>r.status===0).length}</span><span class="chip">처리 중 ${S.repairs.filter(r=>r.status===1||r.status===2).length}</span><span class="chip">완료 ${S.repairs.filter(r=>r.status===3).length}</span></div>
-  ${S.repairs.slice().sort((a,b) => (a.status===3)-(b.status===3) || b.urgent-a.urgent).map(r => `<button class="card row" data-a="adm:repair:${r.id}" style="gap:12px;align-items:flex-start;${r.status===3?'opacity:.55':''}">${r.photo?`<img class="ph" src="${r.photo}" alt="" style="width:60px;height:60px;border-radius:16px;flex:none">`:`<span class="av cam" style="width:60px;height:60px;border-radius:16px">${esc(r.cat.slice(0,2))}</span>`}<span class="col" style="flex:1;gap:4px"><span class="row" style="gap:4px">${r.urgent?'<span class="chip sm hot">급해요</span>':''}${stChip('repair', r.status)}</span><b>${esc(r.detail)}</b><span class="xs">${esc(r.bld)} ${esc(r.place)} · ${esc(r.by)} · ${esc(r.date)}</span></span></button>`).join('')}
+  ${S.repairs.slice().sort((a,b) => (a.status===3)-(b.status===3) || b.urgent-a.urgent).map(r => `<button class="card row" data-a="adm:repair:${r.id}" style="gap:12px;align-items:flex-start;${r.status===3?'opacity:.55':''}">${r.photo?`<img class="ph" src="${r.photo}" alt="" style="width:60px;height:60px;border-radius:16px;flex:none">`:`<span class="av cam" style="width:60px;height:60px;border-radius:16px">${esc(r.cat.slice(0,2))}</span>`}<span class="col" style="flex:1;gap:4px"><span class="row" style="gap:4px">${r.urgent?'<span class="chip sm urg">급해요</span>':''}${stChip('repair', r.status)}</span><b>${esc(r.detail)}</b><span class="xs">${esc(r.bld)} ${esc(r.place)} · ${esc(r.by)} · ${esc(r.date)}</span></span></button>`).join('')}
   </div></div>`;
 V.adminRepair = () => { const r = S.repairs.find(x => x.id === S.sel); if (!r) return V.adminRepairs();
   return `${admbar()}${head('수리 처리')}<div class="scroll"><div class="pad col" style="gap:14px;padding-top:6px">
   ${r.photo?`<img class="ph r20" src="${r.photo}" alt="요청자가 올린 사진" style="height:170px">`:'<div class="card xs" style="text-align:center;border-style:dashed">요청자가 올린 사진이 없어요</div>'}
-  <div class="row wrap" style="gap:6px">${r.urgent?'<span class="chip hot">급해요</span>':''}<span class="chip">${esc(r.cat)}</span><span class="chip">#${esc(r.id)}</span></div>
+  <div class="row wrap" style="gap:6px">${r.urgent?'<span class="chip urg">급해요</span>':''}<span class="chip">${esc(r.cat)}</span><span class="chip">#${esc(r.id)}</span></div>
   <h1 class="h serif" style="font-size:22px">${esc(r.detail)}</h1><span class="s">${esc(r.by)} · ${esc(r.bld)} ${esc(r.place)} · ${esc(r.date)}</span>
   <span class="lbl">담당자</span>
   <div class="row wrap" style="gap:6px">${STAFF.map(n => `<button class="chip ${r.assignee===n?'on':''}" data-assign="${esc(n)}">${esc(n)}</button>`).join('')}</div>
@@ -798,12 +1193,12 @@ V.adminRepair = () => { const r = S.repairs.find(x => x.id === S.sel); if (!r) r
   </div></div>`; };
 V.adminRepairDone = () => { const r = S.repairs.find(x => x.id === S.sel); if (!r) return V.adminRepairs();
   return `${admbar()}${head('완료 처리')}<form id="rDoneF" class="scroll"><div class="pad col" style="gap:14px">
-  <div class="row" style="gap:12px"><span class="av" style="width:48px;height:48px;background:var(--tea);font-size:18px">✓</span><span class="col" style="gap:0"><h1 class="h serif" style="font-size:21px">완료 처리</h1><span class="xs">${esc(r.detail)}</span></span></div>
+  <div class="row" style="gap:12px"><span class="av" style="width:48px;height:48px;background:#E3F6EE;color:var(--ok)">${ico('check',24,2.4)}</span><span class="col" style="gap:0"><h1 class="h serif" style="font-size:21px">완료 처리</h1><span class="xs">${esc(r.detail)}</span></span></div>
   <div class="row sb"><span class="lbl">고친 뒤 사진</span><span class="xs">요청자에게 함께 보내요</span></div>
-  <div class="row" style="gap:10px"><label class="btn w sm" style="width:auto;cursor:pointer">＋ 사진<input id="rdPhoto" type="file" accept="image/*" hidden></label><img id="rdPrev" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover;display:none"></div>
+  <div class="row" style="gap:10px"><label class="btn w sm" style="width:auto;cursor:pointer">${ico('image',16)} 사진<input id="rdPhoto" type="file" accept="image/*" hidden></label><img id="rdPrev" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover;display:none"></div>
   <label class="fld"><span>완료 메모</span><textarea id="rdMemo" required placeholder="예: 배수구 트랩을 새것으로 바꿨어요. 이제 물이 잘 빠져요!"></textarea></label>
   <div class="card t tang col" style="gap:8px"><div class="row sb"><span class="lbl">사용 자재 · 비용</span><span class="chip sm">운영처 내부용</span></div><div class="g2"><label class="fld"><span>자재</span><input id="rdMat" placeholder="배수구 트랩 1개"></label><label class="fld"><span>비용 (원)</span><input id="rdCost" inputmode="numeric" placeholder="12000"></label></div></div>
-  <button class="btn" type="submit">완료하고 요청자에게 알리기 ✓</button></div></form>`; };
+  <button class="btn" type="submit">${ico('check',18,2.2)} 완료하고 요청자에게 알리기</button></div></form>`; };
 V.adminBookings = () => `${admbar()}<div class="scroll"><div class="pad col" style="gap:12px"><h1 class="h serif">단체 예약</h1>
   ${S.bookings.map(b => `<button class="card col" data-a="adm:booking:${b.id}" style="gap:6px"><span class="row sb"><b>${esc(b.team)}</b>${stChip('booking', b.status)}</span><span class="xs">${md(b.from)}~${md(b.to)} · ${b.people}명 · ${esc(b.needs.join('·'))} · ${esc(b.id)}</span></button>`).join('') || '<div class="empty">예약 요청이 없어요</div>'}</div></div>`;
 V.adminBooking = () => { const b = S.bookings.find(x => x.id === S.sel); if (!b) return V.adminBookings();
@@ -832,7 +1227,7 @@ V.adminGuest = () => { const g = S.guests.find(x => x.id === S.sel); if (!g) ret
     <div class="g3"><span class="col" style="gap:0"><span class="xs">들어오는 날</span><b style="font-size:13px">${md(g.from)}</b></span><span class="col" style="gap:0"><span class="xs">나가는 날</span><b style="font-size:13px">${md(g.to)}</b></span><span class="col" style="gap:0"><span class="xs">인원</span><b style="font-size:13px">${g.people}명 · ${nights(g.from,g.to)}박</b></span></div>
     ${g.note?`<span class="xs">요청: "${esc(g.note)}"</span>`:''}</div>
   <span class="lbl">방 고르기 · ${md(g.from)}~${md(g.to)}</span>
-  <div class="g2">${GROOMS.map(r => `<button class="card col" data-groom="${r.id}" ${r.busy?'disabled':''} style="gap:2px;padding:${r.img?'0':'12px'};overflow:hidden;${g.room===r.id?'border:2.5px solid var(--cam)':''};${r.busy?'opacity:.45':''}">${r.img?`<img class="ph" src="${r.img}" alt="" style="height:64px">`:''}<span class="col" style="gap:2px;${r.img?'padding:8px 12px 10px':''}"><span class="row sb"><b>${r.id}</b>${g.room===r.id?'<span class="chip sm hot">✓ 선택</span>':(r.busy?'<span class="chip sm d">사용 중</span>':'<span class="chip sm ok">빈 방</span>')}</span><span class="xs">${r.busy||r.d}</span></span></button>`).join('')}</div>
+  <div class="g2">${GROOMS.map(r => `<button class="card col" data-groom="${r.id}" ${r.busy?'disabled':''} style="gap:2px;padding:${r.img?'0':'12px'};overflow:hidden;${g.room===r.id?'border:2.5px solid var(--cam)':''};${r.busy?'opacity:.45':''}">${r.img?`<img class="ph" src="${r.img}" alt="" style="height:64px">`:''}<span class="col" style="gap:2px;${r.img?'padding:8px 12px 10px':''}"><span class="row sb"><b>${r.id}</b>${g.room===r.id?'<span class="chip sm hot">'+ico('check',12,2.6)+' 선택</span>':(r.busy?'<span class="chip sm d">사용 중</span>':'<span class="chip sm ok">빈 방</span>')}</span><span class="xs">${r.busy||r.d}</span></span></button>`).join('')}</div>
   ${g.room ? `<span class="xs b">신청자에게 갈 문자</span><div class="msg">[제주열방대학] ${md(g.from)}~${md(g.to)} 게스트룸 ${esc(g.room)}가 배정되었습니다. 15시부터 체크인, 도착 시 운영처에 들러 주세요.</div>` : ''}
   <label class="fld"><span>배정이 어려우면 보낼 말</span><input id="gAdj" placeholder="예: 요청하신 날짜엔 빈 방이 없어요. 12/23~12/25는 가능해요"></label>
   <div class="g2"><button class="btn w" data-a="gAdjust">조정 필요 보내기</button><button class="btn" data-a="gAssign" ${g.room?'':'disabled'}>배정 확정</button></div>
@@ -840,15 +1235,364 @@ V.adminGuest = () => { const g = S.guests.find(x => x.id === S.sel); if (!g) ret
 
 /* 챗봇 */
 V.chat = () => `${head('열방 도우미', '<span class="chip sm" style="background:var(--t-sea);border:0">AI</span>')}<div class="scroll" id="clog" style="background:var(--t-sea)"><div class="chatlog" id="clist">
-  <div class="bub bot">안녕하세요, 제주열방대학 열방 도우미예요. ${inside() ? '수리 요청, 단체 예약, 게스트룸 신청, 캠퍼스 일정' : '단체 시설 예약, 게스트룸 신청, 훈련 과정, 오시는 길'}을 채팅으로 도와드려요. 무엇이 필요하세요?</div>
+  <div class="bub bot" data-tr>안녕하세요, 제주열방대학 열방 도우미예요. ${inside() ? '수리 요청, 단체 예약, 게스트룸 신청, 캠퍼스 일정' : '단체 시설 예약, 게스트룸 신청, 훈련 과정, 오시는 길'}을 채팅으로 도와드려요. 무엇이 필요하세요?</div>
   ${S.chat.map(chatItem).join('')}
   </div></div>
   <div class="row" style="gap:6px;padding:8px 12px;overflow-x:auto;flex:none;background:var(--t-sea)">${(inside()?['수리 요청하고 싶어요','내 요청 어디까지 됐어?','이번 주 일정']:['게스트룸 신청하고 싶어요','수련회 단체 예약','DTS는 언제 시작해요?']).map(c => `<button class="chip" data-ask="${esc(c)}" style="border:0">${esc(c)}</button>`).join('')}</div>
-  <form id="cF" class="chatin"><textarea id="cIn" rows="1" placeholder="메시지를 입력하세요" aria-label="도우미에게 보낼 메시지"></textarea><button type="submit" aria-label="보내기">↑</button></form>`;
+  <form id="cF" class="chatin"><textarea id="cIn" rows="1" placeholder="메시지를 입력하세요" aria-label="도우미에게 보낼 메시지"></textarea><button type="submit" aria-label="보내기">${ico('send',18,2.2)}</button></form>`;
 function chatItem(m){
   if (m.role === 'card') return `<div class="bub card col" style="gap:6px"><span class="row sb"><b>${esc(m.title)}</b><span class="chip sm wait">${esc(m.chip)}</span></span><span class="xs">${esc(m.sub)}</span><button class="btn sm" data-v="${esc(m.view)}" data-sel="${esc(m.sel)}">${esc(m.btn)}</button></div>`;
-  return `<div class="bub ${m.role==='user'?'me':'bot'} ${m.wait?'wait':''}">${esc(m.text)}</div>`;
+  return `<div class="bub ${m.role==='user'?'me':'bot'} ${m.wait?'wait':''}" ${m.role==='user'||m.wait?"":"data-tr"}>${esc(m.text)}</div>`;
 }
+
+/* ---------- 언어 · 자동 번역 ---------- */
+const LANGS = [{c:'ko', n:'한국어', en:'Korean', tg:'ko'}, {c:'en', n:'English', en:'English', tg:'en'}, {c:'zh', n:'中文', en:'Chinese', tg:'zh-CN'}, {c:'ja', n:'日本語', en:'Japanese', tg:'ja'}, {c:'es', n:'Español', en:'Spanish', tg:'es'}];
+let LANG = 'ko'; try { const l = localStorage.getItem('uofn-lang'); if (LANGS.some(x => x.c === l)) LANG = l; } catch (e) {}
+const LI = {en:1, zh:2, ja:3, es:4};
+const D = new Map(`제주열방대학|University of the Nations Jeju|济州万国大学|済州ユニバーシティ・オブ・ザ・ネイションズ|Universidad de las Naciones Jeju
+게스트로 입장하기|Enter as guest|以访客身份进入|ゲストとして入る|Entrar como invitado
+로그인|Log in|登录|ログイン|Iniciar sesión
+성령의 대학|University of the Spirit|圣灵的大学|聖霊の大学|Universidad del Espíritu
+열방을 향해 나아가는 캠퍼스|A campus reaching out to the nations|走向万国的校园|諸国民へ向かうキャンパス|Un campus que avanza hacia las naciones
+열방 도우미|Nations Assistant|万国小助手|ネイションズ・アシスタント|Asistente de las Naciones
+무엇이든 물어보세요|Ask anything|有问必答|何でも聞いてください|Pregunta lo que quieras
+예약 · 게스트룸 · 캠퍼스 안내를 채팅으로|Bookings, guest rooms and campus info by chat|通过聊天了解预约、客房和校园信息|予約・ゲストルーム・キャンパス案内をチャットで|Reservas, habitaciones y guía del campus por chat
+게스트룸 신청하고 싶어요|I'd like to request a guest room|我想申请客房|ゲストルームを申し込みたいです|Quiero solicitar una habitación de invitados
+수련회 단체 예약|Group booking for a retreat|修养会团体预约|修養会の団体予約|Reserva grupal para retiro
+오시는 길 알려 주세요|How do I get there?|请告诉我怎么来|行き方を教えてください|¿Cómo llego?
+어떤 훈련이 있나요?|What trainings are there?|有哪些培训?|どんな訓練がありますか?|¿Qué entrenamientos hay?
+1년 4학기|4 terms a year|一年四个学期|1年4学期|4 trimestres al año
+예수제자훈련학교 (DTS)|Discipleship Training School (DTS)|耶稣门徒训练学校 (DTS)|イエス弟子訓練学校 (DTS)|Escuela de Discipulado (DTS)
+DTS 이후 과정|Courses after DTS|DTS 之后的课程|DTS後のコース|Cursos después de DTS
+세미나|Seminars|研讨会|セミナー|Seminarios
+짧은 기간 집중 훈련|Short intensive training|短期集中培训|短期集中トレーニング|Entrenamiento intensivo corto
+열방대학 소식|University news|万国大学消息|大学のお知らせ|Noticias de la universidad
+공개 소식|Public news|公开消息|公開のお知らせ|Noticias públicas
+굿즈샵|Goods shop|周边商店|グッズショップ|Tienda de merchandising
+후드티 · 머그컵 · 에코백 · 문구|Hoodies · mugs · tote bags · stationery|卫衣 · 马克杯 · 环保袋 · 文具|パーカー・マグカップ・エコバッグ・文具|Sudaderas · tazas · bolsas · papelería
+방문 · 이용 신청|Visit & request|访问 · 使用申请|訪問・利用申請|Visitas y solicitudes
+단체 시설 예약|Group facility booking|团体设施预约|団体施設の予約|Reserva de instalaciones
+게스트룸 신청|Guest room request|客房申请|ゲストルーム申込|Solicitud de habitación
+신청 현황|Request status|申请状态|申込状況|Estado de solicitudes
+둘러보기|Explore|浏览|見てみる|Explorar
+홈|Home|首页|ホーム|Inicio
+관리 홈|Admin home|管理首页|管理ホーム|Inicio admin
+신청|Requests|申请|申込|Solicitar
+단체 시설 예약 신청|Group facility booking request|团体设施预约申请|団体施設予約の申込|Solicitud de reserva grupal
+단체(팀) 이름|Group (team) name|团体(团队)名称|団体(チーム)名|Nombre del grupo (equipo)
+담당자 이름|Contact person|负责人姓名|担当者名|Persona de contacto
+연락처|Phone|联系方式|連絡先|Teléfono
+오는 날|Arrival date|到达日期|来る日|Llegada
+가는 날|Departure date|离开日期|帰る日|Salida
+인원|Number of people|人数|人数|Personas
+필요한 것 (여러 개 고를 수 있어요)|What you need (choose several)|所需项目(可多选)|必要なもの(複数選択可)|Lo que necesitas (varias opciones)
+강의실|Classroom|教室|教室|Aula
+식사|Meals|餐食|食事|Comidas
+숙소|Lodging|住宿|宿泊|Alojamiento
+요청 사항|Notes|备注|ご要望|Notas
+예약 요청하기|Request booking|提交预约|予約を申し込む|Solicitar reserva
+뒤로|Back|返回|戻る|Atrás
+예: 제주한빛교회 청년부 수련회|e.g. Jeju Hanbit Church youth retreat|例:济州韩光教会青年部修养会|例:済州ハンビッ教会青年部修養会|Ej.: retiro de jóvenes de la iglesia Hanbit de Jeju
+식사 시작·끝 시간, 필요한 장비 등|Meal times, equipment needed, etc.|用餐起止时间、所需设备等|食事の開始・終了時間、必要な機材など|Horarios de comida, equipos necesarios, etc.
+어떤 분이신가요?|Who are you?|您是哪一位?|どなたですか?|¿Quién eres?
+간사|Staff|干事|スタッフ|Personal
+선교사|Missionary|宣教士|宣教師|Misionero/a
+수료생|Alumni|毕业生|修了生|Egresado/a
+공무|Official business|公务|公務|Asuntos oficiales
+가족·지인|Family · friends|家人 · 朋友|家族・知人|Familia · amigos
+기타|Other|其他|その他|Otro
+이름|Name|姓名|名前|Nombre
+소속 (선교단체 · 교회 · 베이스)|Affiliation (mission · church · base)|所属(宣教团体 · 教会 · 基地)|所属(宣教団体・教会・ベース)|Afiliación (misión · iglesia · base)
+들어오는 날|Check-in date|入住日期|入る日|Fecha de entrada
+나가는 날|Check-out date|退房日期|出る日|Fecha de salida
+방문 목적|Purpose of visit|访问目的|訪問目的|Motivo de la visita
+신청하기|Submit|提交申请|申し込む|Enviar solicitud
+강의, 방문 등|Teaching, visit, etc.|授课、访问等|講義、訪問など|Enseñanza, visita, etc.
+아이 동반, 1층 희망 등|Traveling with a child, prefer ground floor, etc.|带孩子、希望住一楼等|子連れ、1階希望など|Con niños, planta baja, etc.
+다시 만나서 반가워요|Good to see you again|很高兴再次见到你|またお会いできて嬉しいです|Qué gusto verte de nuevo
+학생·간사 모두 같은 화면에서 로그인해요|Students and staff log in on the same screen|学生和干事在同一界面登录|学生もスタッフも同じ画面でログインします|Estudiantes y personal inician sesión aquí
+이메일|Email|电子邮件|メール|Correo electrónico
+비밀번호|Password|密码|パスワード|Contraseña
+비밀번호 찾기|Forgot password|找回密码|パスワードを忘れた方|Olvidé mi contraseña
+계정 문의|Account help|账号咨询|アカウントのお問い合わせ|Ayuda con la cuenta
+좋은 아침이에요|Good morning|早上好|おはようございます|Buenos días
+오늘의 캠퍼스|Today's campus|今日的校园|今日のキャンパス|El campus de hoy
+열방대학 둘러보기|Explore the university|参观万国大学|大学を見てみる|Explorar la universidad
+수리 요청하고 싶어요|I'd like to request a repair|我想申请维修|修理を依頼したいです|Quiero pedir una reparación
+이번 주 캠퍼스 일정|This week's campus schedule|本周校园日程|今週のキャンパス予定|Agenda del campus esta semana
+무엇이 필요하세요?|What do you need?|您需要什么?|何が必要ですか?|¿Qué necesitas?
+수리 요청|Repair request|维修申请|修理依頼|Solicitud de reparación
+단체 예약|Group booking|团体预约|団体予約|Reserva grupal
+게스트룸|Guest room|客房|ゲストルーム|Habitación de invitados
+내 요청|My requests|我的申请|私の申込|Mis solicitudes
+식사 신청|Meal signup|餐食申请|食事申込|Inscripción de comidas
+이번 주 캠퍼스|This week at campus|本周校园|今週のキャンパス|Esta semana en el campus
+수리|Repairs|维修|修理|Reparaciones
+커뮤니티|Community|社区|コミュニティ|Comunidad
+내 정보|My info|我的信息|マイ情報|Mi perfil
+알림|Notifications|通知|通知|Notificaciones
+글쓰기|Write|发帖|投稿する|Escribir
+어디가 불편하세요?|What's the problem?|哪里不方便?|どこが不便ですか?|¿Qué problema hay?
+운영처가 확인하고 담당자를 정해 드려요|The office will check and assign someone|运营处确认后会安排负责人|運営部が確認して担当者を決めます|La oficina lo revisará y asignará a alguien
+물 · 배관|Water · plumbing|水 · 管道|水・配管|Agua · tuberías
+전기 · 조명|Electric · lighting|电 · 照明|電気・照明|Electricidad · luces
+문 · 창문|Doors · windows|门 · 窗|ドア・窓|Puertas · ventanas
+냉난방|Heating · cooling|冷暖气|冷暖房|Calefacción · aire
+가구 · 비품|Furniture · supplies|家具 · 用品|家具・備品|Muebles · material
+어느 건물인가요?|Which building?|哪栋楼?|どの建物ですか?|¿Qué edificio?
+A동|Building A|A栋|A棟|Edificio A
+B1동|Building B1|B1栋|B1棟|Edificio B1
+E동|Building E|E栋|E棟|Edificio E
+정확한 위치|Exact location|具体位置|正確な場所|Ubicación exacta
+무슨 일인지 알려 주세요|Tell us what happened|请说明情况|内容を教えてください|Cuéntanos qué pasó
+사진|Photo|照片|写真|Foto
+사진이 있으면 더 빨리 고칠 수 있어요|A photo helps us fix it faster|有照片能更快修好|写真があるとより早く直せます|Con una foto lo arreglamos más rápido
+급해요|Urgent|紧急|急ぎです|Urgente
+물이 새거나 전기가 위험할 때|For leaks or electrical danger|漏水或用电危险时|水漏れや電気の危険があるとき|Fugas o peligro eléctrico
+요청 보내기|Send request|发送申请|依頼を送る|Enviar solicitud
+예: 2층 공용 샤워실|e.g. 2nd-floor shared shower|例:2楼公用淋浴间|例:2階の共用シャワー室|Ej.: ducha común del 2.º piso
+예: 배수구가 막혀서 물이 잘 안 빠져요|e.g. The drain is clogged and water won't go down|例:排水口堵了,水排不出去|例:排水口が詰まって水が流れません|Ej.: el desagüe está atascado
+접수|Received|已受理|受付|Recibido
+배정|Assigned|已分配|割り当て|Asignado
+처리 중|In progress|处理中|対応中|En curso
+완료|Done|完成|完了|Completado
+배정 완료|Assigned|分配完成|割り当て完了|Asignación completa
+다음 주 식사|Next week's meals|下周餐食|来週の食事|Comidas de la próxima semana
+아직 신청하지 않았어요|Not signed up yet|尚未申请|まだ申し込んでいません|Aún no te has inscrito
+아침|Breakfast|早餐|朝食|Desayuno
+점심|Lunch|午餐|昼食|Almuerzo
+저녁|Dinner|晚餐|夕食|Cena
+월요일|Monday|星期一|月曜日|Lunes
+화요일|Tuesday|星期二|火曜日|Martes
+수요일|Wednesday|星期三|水曜日|Miércoles
+목요일|Thursday|星期四|木曜日|Jueves
+금요일|Friday|星期五|金曜日|Viernes
+토요일|Saturday|星期六|土曜日|Sábado
+일요일|Sunday|星期日|日曜日|Domingo
+선택한 식사|Meals selected|已选餐食|選んだ食事|Comidas elegidas
+끼|meals|餐|食|comidas
+전체 선택|Select all|全选|すべて選択|Seleccionar todo
+모두 해제|Clear all|全部取消|すべて解除|Quitar todo
+다음 주는 식사 안 해요|No meals next week|下周不用餐|来週は食事しません|No comeré la próxima semana
+올리기|Post|发布|投稿|Publicar
+어떤 글인가요?|What kind of post?|是哪类帖子?|どんな投稿ですか?|¿Qué tipo de publicación?
+소식|News|消息|お知らせ|Noticias
+나눔|Sharing|分享|シェア|Compartir
+기도 제목|Prayer requests|祷告事项|祈りのリクエスト|Peticiones de oración
+질문|Questions|提问|質問|Preguntas
+모임|Meetups|聚会|集まり|Reuniones
+분실물|Lost & found|失物招领|落とし物|Objetos perdidos
+제목|Title|标题|タイトル|Título
+내용|Content|内容|内容|Contenido
+게스트에게도 공개 (공지·소식만)|Visible to guests too (notices/news only)|也向访客公开(仅限公告/消息)|ゲストにも公開(お知らせのみ)|Visible para invitados (solo avisos/noticias)
+쓰는 글은 이 기기에 자동으로 임시 저장돼요|Your draft is saved automatically on this device|正在撰写的内容会自动暂存在此设备|書いた内容はこの端末に自動で一時保存されます|El borrador se guarda automáticamente en este dispositivo
+닫기|Close|关闭|閉じる|Cerrar
+제목을 입력하세요|Enter a title|请输入标题|タイトルを入力|Escribe un título
+내 요청 어디까지 됐어?|Where is my request now?|我的申请处理到哪了?|私の依頼は今どこ?|¿En qué estado está mi solicitud?
+이번 주 일정|This week's schedule|本周日程|今週の予定|Agenda de esta semana
+메시지를 입력하세요|Type a message|输入消息|メッセージを入力|Escribe un mensaje
+도우미에게 보낼 메시지|Message to the assistant|发给小助手的消息|アシスタントへのメッセージ|Mensaje al asistente
+보내기|Send|发送|送信|Enviar
+마이페이지|My page|我的主页|マイページ|Mi página
+내 요청 · 수리|My requests · repairs|我的申请 · 维修|私の依頼・修理|Mis solicitudes · reparaciones
+다음 주 식사 신청|Next week's meal signup|下周餐食申请|来週の食事申込|Inscripción de comidas próxima semana
+알림 설정|Notification settings|通知设置|通知設定|Ajustes de notificaciones
+앱 알림|App notifications|应用通知|アプリ通知|Notificaciones de la app
+문자로도 받기|Also get text messages|同时接收短信|SMSでも受け取る|Recibir también por SMS
+언어|Language|语言|言語|Idioma
+운영처 문의|Contact the office|联系运营处|運営部に問い合わせ|Contactar a la oficina
+로그아웃|Log out|退出登录|ログアウト|Cerrar sesión
+지금의 열방대학|The university today|现在的万国大学|今の大学|La universidad hoy
+1년 훈련 일정|One-year training schedule|一年培训日程|1年間の訓練日程|Calendario de un año
+건물 둘러보기|Tour the buildings|参观建筑|建物を見る|Recorrer los edificios
+옆으로 넘겨 보세요|Swipe sideways|向旁边滑动|横にスワイプ|Desliza hacia el lado
+캠퍼스 지도|Campus map|校园地图|キャンパスマップ|Mapa del campus
+열방대학의 역사|History of the university|万国大学的历史|大学の歴史|Historia de la universidad
+함께 사는 공동체|Living in community|共同生活的团体|共に暮らす共同体|Una comunidad que vive junta
+사계절 캠퍼스|Campus in four seasons|四季校园|四季のキャンパス|Campus en las cuatro estaciones
+오시는 길|Directions|交通指南|アクセス|Cómo llegar
+지도에서 보기|View on map|在地图上查看|地図で見る|Ver en el mapa
+열방대학 굿즈 만나보세요|Meet our university goods|来看看万国大学周边|大学グッズをご覧ください|Descubre el merchandising
+전체|All|全部|すべて|Todo
+의류|Clothing|服饰|衣類|Ropa
+잡화|Accessories|杂货|雑貨|Accesorios
+문구|Stationery|文具|文具|Papelería
+장바구니|Cart|购物车|カート|Carrito
+단체톡|Group chats|团体聊天|グループトーク|Chats grupales
+검색|Search|搜索|検索|Buscar
+인기|Popular|热门|人気|Popular
+공지|Notices|公告|お知らせ|Avisos
+저장|Saved|收藏|保存|Guardado
+고정|Pinned|置顶|固定|Fijado
+글 검색 (제목·내용·이름)|Search posts (title · content · name)|搜索帖子(标题 · 内容 · 姓名)|投稿を検索(タイトル・内容・名前)|Buscar publicaciones (título · contenido · nombre)
+글 검색|Search posts|搜索帖子|投稿を検索|Buscar publicaciones
+게시글|Post|帖子|投稿|Publicación
+댓글 달기|Add a comment|发表评论|コメントする|Añadir comentario
+댓글|Comments|评论|コメント|Comentarios
+댓글 등록|Post comment|提交评论|コメントを送信|Publicar comentario
+메시지 보내기|Send a message|发送消息|メッセージを送る|Enviar mensaje
+메시지|Message|消息|メッセージ|Mensaje
+관리자 모드 · 운영처|Admin mode · Operations|管理员模式 · 运营处|管理者モード・運営部|Modo admin · Operaciones
+오늘 할 일|To do today|今日待办|今日のやること|Tareas de hoy
+새 수리 요청|New repair requests|新的维修申请|新しい修理依頼|Nuevas reparaciones
+예약 요청|Booking requests|预约申请|予約依頼|Solicitudes de reserva
+게스트룸 대기|Guest rooms waiting|客房待处理|ゲストルーム待ち|Habitaciones en espera
+처리할 일|Tasks to handle|待处理事项|対応すること|Pendientes
+예약|Bookings|预约|予約|Reservas
+요청됨|Requested|已申请|申込済み|Solicitado
+배정 대기|Awaiting assignment|等待分配|割り当て待ち|Pendiente de asignar
+외부 단체·손님은 게스트로 입장해 예약과 게스트룸을 신청할 수 있어요|Outside groups and visitors can enter as guests to book and request guest rooms|外部团体和访客可以以访客身份进入,预约并申请客房|外部団体・ご来訪の方はゲストとして入り、予約とゲストルーム申込ができます|Los grupos externos y visitantes pueden entrar como invitados para reservar y pedir habitación
+로그인 없이 신청해요. 운영처가 확인 후 문자 또는 전화로 확정을 알려 드려요.|No login needed. The office will confirm by text or phone after checking.|无需登录即可申请。运营处确认后会通过短信或电话通知。|ログイン不要です。運営部が確認後、SMSまたはお電話で確定をお知らせします。|No necesitas iniciar sesión. La oficina confirmará por SMS o teléfono.
+누구인지와 머무는 기간만 알려 주세요. 방은 운영처가 배정해요.|Just tell us who you are and how long you'll stay. The office assigns the room.|只需告知您的身份和停留时间,房间由运营处分配。|お名前と滞在期間だけお知らせください。部屋は運営部が割り当てます。|Dinos quién eres y cuánto te quedas. La oficina asigna la habitación.
+단체톡과 글쓰기는 로그인한 학생·간사만 쓸 수 있어요|Group chats and posting are for logged-in students and staff only|团体聊天和发帖仅限已登录的学生和干事|グループトークと投稿はログインした学生・スタッフのみ利用できます|Los chats grupales y publicar son solo para estudiantes y personal con sesión iniciada
+예약 · 게스트룸 · 수리 요청 · 캠퍼스 안내를 채팅으로|Bookings, guest rooms, repairs and campus info by chat|通过聊天处理预约、客房、维修和校园信息|予約・ゲストルーム・修理依頼・キャンパス案内をチャットで|Reservas, habitaciones, reparaciones y guía del campus por chat
++ 수리 요청|+ Repair request|+ 维修申请|+ 修理依頼|+ Solicitud de reparación
+수리 요청과 예약·게스트룸 신청이 한곳에 모여요|Repair, booking and guest room requests in one place|维修、预约和客房申请集中在这里|修理依頼・予約・ゲストルーム申込がひとつにまとまります|Reparaciones, reservas y habitaciones en un solo lugar
+지금은 앱을 열었을 때 알림을 보여 줘요. 문자·푸시 알림은 아직 가지 않아요.|For now, alerts appear when you open the app. Text and push alerts aren't sent yet.|目前打开应用时才会显示通知,暂不发送短信和推送通知。|現在はアプリを開いたときに通知を表示します。SMS・プッシュ通知はまだ送られません。|Por ahora las alertas aparecen al abrir la app. Aún no se envían SMS ni notificaciones push.
+캠퍼스 사람들과 나누고 싶은 이야기를 적어 주세요|Share something with the campus community|写下想和校园里的人分享的故事|キャンパスの皆さんと分かち合いたい話を書いてください|Escribe algo que quieras compartir con el campus
+시안이에요 · 상품과 가격은 예시이고, 실제 판매 방식은 운영처와 정해요|This is a mock-up · products and prices are examples; the real sales method will be set with the office|这是示意稿 · 商品和价格仅为示例,实际销售方式与运营处商定|試作版です・商品と価格は例で、実際の販売方法は運営部と決めます|Es una maqueta · productos y precios son ejemplos; la forma de venta se definirá con la oficina
+단체톡방은 학교·건물·사역 단위로 운영처가 만들어요|The office creates group chats by school, building or ministry|团体聊天室由运营处按学校、楼栋、事工创建|グループトークは学校・建物・働き単位で運営部が作ります|La oficina crea los chats por escuela, edificio o ministerio
+실제 배치도로 교체 예정|To be replaced with the real layout|将替换为实际布局图|実際の配置図に差し替え予定|Se reemplazará por el plano real
+2001년 이후 연혁은 채워 넣을 예정이에요|History after 2001 will be added|2001年以后的沿革将会补充|2001年以降の沿革は今後追加します|Se añadirá la historia posterior a 2001
+여러 나라에서 온 사람들이 함께 살아요|People from many countries live together|来自各国的人们共同生活|さまざまな国から来た人たちが共に暮らします|Personas de muchos países viven juntas
+① 정문|① Main gate|① 正门|① 正門|① Entrada principal
+② 깃발 광장|② Flag plaza|② 旗帜广场|② 旗の広場|② Plaza de las banderas
+③ A동|③ Building A|③ A栋|③ A棟|③ Edificio A
+④ B1·B2동|④ Buildings B1·B2|④ B1·B2栋|④ B1・B2棟|④ Edificios B1·B2
+⑤ E동|⑤ Building E|⑤ E栋|⑤ E棟|⑤ Edificio E
+⑥ 게스트룸|⑥ Guest rooms|⑥ 客房|⑥ ゲストルーム|⑥ Habitaciones
+깃발 광장|Flag plaza|旗帜广场|旗の広場|Plaza de las banderas
+열방대학|University of the Nations|万国大学|ユニバーシティ・オブ・ザ・ネイションズ|Universidad de las Naciones
+현황 ›|Overview ›|概况 ›|状況 ›|Resumen ›
+시안 모드|Mockup mode|示意模式|試作モード|Modo maqueta
+큰 화면에서 왼쪽에 시안 조작 막대를 보여 줘요|Shows the mockup control bar on the left on large screens|在大屏幕左侧显示示意操作栏|大きな画面で左側に試作の操作バーを表示します|Muestra la barra de la maqueta a la izquierda en pantallas grandes
+시안 켜기|Mockup on|开启示意|試作オン|Activar maqueta
+시안 끄기|Mockup off|关闭示意|試作オフ|Desactivar maqueta
+12주 강의 + 전도여행 · 모든 과정의 첫걸음|12 weeks of lectures + outreach · The first step of every course|12周授课 + 外展 · 所有课程的第一步|12週間の講義+アウトリーチ・すべての課程の第一歩|12 semanas de clases + viaje misionero · El primer paso de todos los cursos
+2027년 2/23 · 8/31 시작|Starts Feb 23 · Aug 31, 2027|2027年2月23日 · 8月31日开始|2027年2/23・8/31開始|Inicia el 23 feb · 31 ago de 2027
+2단계|Stage 2|第2阶段|ステップ2|Etapa 2
+성경 · 선교 · 상담 등 · 2027년 2/23 · 5/25 시작|Bible · missions · counseling, etc. · Starts Feb 23 · May 25, 2027|圣经 · 宣教 · 辅导等 · 2027年2月23日 · 5月25日开始|聖書・宣教・カウンセリングなど・2027年2/23・5/25開始|Biblia · misiones · consejería, etc. · Inicia el 23 feb · 25 may de 2027
+시연 모드로 보기 (학생·간사 바로 입장)|Demo mode (jump in as student or staff)|演示模式(直接以学生/干事进入)|デモモード(学生・スタッフですぐ入る)|Modo demo (entrar como estudiante o personal)
+실제 연결로 보기|Use the real connection|使用真实连接|実際の接続で見る|Usar la conexión real
+시안 보기용 (실제 앱에는 없어요)|For previewing (not in the real app)|仅供预览(正式应用中没有)|プレビュー用(実際のアプリにはありません)|Solo para vista previa (no está en la app real)
+학생으로 보기|View as student|以学生身份查看|学生として見る|Ver como estudiante
+관리 간사로 보기|View as admin staff|以管理干事身份查看|管理スタッフとして見る|Ver como personal admin
+로그인 없이 둘러보기|Browse without logging in|不登录先看看|ログインせずに見る|Explorar sin iniciar sesión
+관리자 모드 끄기|Turn off admin mode|关闭管理员模式|管理者モードをオフ|Desactivar modo admin`.split('\n').map(l => { const a = l.split('|'); return [a[0], a]; }));
+const DPAT = [
+  [/^댓글 (\d+)$/, ['Comments $1', '评论 $1', 'コメント $1', 'Comentarios $1']],
+  [/^(\d+)명$/, ['$1 people', '$1人', '$1人', '$1 personas']],
+  [/^(\d+)건$/, ['$1', '$1件', '$1件', '$1']],
+  [/^([\d,]+)원$/, ['₩$1', '$1韩元', '$1ウォン', '$1 KRW']],
+  [/^(\d)\/(\d)단계$/, ['Step $1/$2', '第$1/$2步', 'ステップ $1/$2', 'Paso $1/$2']],
+  [/^사진 (\d+) \/ (\d+)$/, ['Photos $1 / $2', '照片 $1 / $2', '写真 $1 / $2', 'Fotos $1 / $2']]
+];
+const TRLAB = {ko:['번역됨 · 원문 보기', '번역 보기'], en:['Translated · show original', 'Show translation'], zh:['已翻译 · 查看原文', '查看译文'], ja:['翻訳済み · 原文を見る', '翻訳を見る'], es:['Traducido · ver original', 'Ver traducción']};
+const langSel = () => `<select class="langsel" data-lang-sel aria-label="Language">${LANGS.map(l => `<option value="${l.c}" ${l.c === LANG ? 'selected' : ''}>${l.n}</option>`).join('')}</select>`;
+/* 시안 모드를 앱 안에서 켜고 끄기 (주소에 ?proto=1 을 붙이지 않아도 돼요) */
+const protoOn = () => !document.body.classList.contains('noproto');
+function setProto(on){ try { on ? localStorage.setItem('uofn-proto', '1') : localStorage.removeItem('uofn-proto'); } catch (e) {} document.body.classList.toggle('noproto', !on); render(); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-protoset]'); if (b) { e.stopPropagation(); e.preventDefault(); setProto(!protoOn()); } }, true);
+/* 로그인 화면의 「시연 모드」 버튼: 켜면 가짜 데이터로 학생·간사 화면을 바로 볼 수 있어요 */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-demomode]'); if (!b) return;
+  e.stopPropagation(); e.preventDefault();
+  try { localStorage.setItem('uofn-demo', b.dataset.demomode === '1' ? '1' : '0'); sessionStorage.setItem('uofn-goto', 'login'); } catch (er) {}
+  location.reload();
+}, true);
+function setLang(c){ if (!LANGS.some(x => x.c === c)) return; LANG = c; try { localStorage.setItem('uofn-lang', c); } catch (e) {} render(); }
+document.addEventListener('change', e => { if (e.target.matches && e.target.matches('[data-lang-sel]')) setLang(e.target.value); });
+
+/* "2시간 전 · 공개", "어제 · 내부" 같은 시각 표시 */
+function relTime(t, L){
+  const m = t.match(/^(?:(\d+)(시간|분|일|주) 전|어제)(?: · (공개|내부))?$/); if (!m) return null;
+  const n = m[1], u = m[2], pub = m[3];
+  const F = {
+    en: {시간:n+'h ago', 분:n+' min ago', 일:n+'d ago', 주:n+'w ago', y:'Yesterday', 공개:'Public', 내부:'Internal'},
+    zh: {시간:n+'小时前', 분:n+'分钟前', 일:n+'天前', 주:n+'周前', y:'昨天', 공개:'公开', 내부:'内部'},
+    ja: {시간:n+'時間前', 분:n+'分前', 일:n+'日前', 주:n+'週間前', y:'昨日', 공개:'公開', 내부:'内部'},
+    es: {시간:'hace '+n+' h', 분:'hace '+n+' min', 일:'hace '+n+' d', 주:'hace '+n+' sem', y:'Ayer', 공개:'Público', 내부:'Interno'}
+  }[L];
+  if (!F) return null;
+  return (u ? F[u] : F.y) + (pub ? ' · ' + F[pub] : '');
+}
+function applyLang(){
+  document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
+  if (LANG === 'ko') return;
+  const i = LI[LANG], tr = t => { const r = D.get(t); if (r && r[i]) return r[i]; const rt = relTime(t, LANG); if (rt) return rt; for (const [re, o] of DPAT) if (re.test(t)) return t.replace(re, o[i - 1]); return null; };
+  const w = document.createTreeWalker(app, NodeFilter.SHOW_TEXT), nodes = [];
+  while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n => {
+    const p = n.parentElement; if (!p || p.closest('[data-tr],textarea,script,style')) return;
+    const raw = n.nodeValue, t = raw.trim(); if (!t) return;
+    const r = tr(t); if (r) n.nodeValue = raw.replace(t, r);
+  });
+  app.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(el => ['placeholder', 'aria-label', 'title', 'alt'].forEach(a => {
+    const v = el.getAttribute(a); if (v) { const r = tr(v.trim()); if (r) el.setAttribute(a, r); }
+  }));
+}
+
+/* 커뮤니티 · 채팅 자동 번역 (무료 공개 번역 주소 사용. 글이 외부로 전송돼요) */
+let TRC = {}; try { TRC = JSON.parse(localStorage.getItem('uofn-trc') || '{}') || {}; } catch (e) { TRC = {}; }
+let trBad = 0, trActive = 0; const trWait = [];     /* 번역은 동시에 3개까지 */
+const trAcquire = () => new Promise(res => { if (trActive < 3) { trActive++; res(); } else trWait.push(res); });
+const trRelease = () => { const n = trWait.shift(); if (n) n(); else trActive--; };
+const HG = /[\uAC00-\uD7AF]/, KANA = /[\u3040-\u30FF]/, HAN = /[\u4E00-\u9FFF]/, LAT = /[A-Za-z\u00C0-\u00FF]/;
+function trNeeds(t){
+  if (!/\p{L}/u.test(t)) return false;
+  if (LANG === 'ko') return !HG.test(t) || (t.replace(/[^\uAC00-\uD7AF]/g, '').length / t.length < 0.2);
+  if (LANG === 'en') return HG.test(t) || KANA.test(t) || HAN.test(t);
+  if (LANG === 'zh') return HG.test(t) || KANA.test(t) || (!HAN.test(t) && LAT.test(t));
+  if (LANG === 'ja') return HG.test(t) || (!KANA.test(t) && !HAN.test(t) && LAT.test(t)) || (HAN.test(t) && !KANA.test(t) && !HG.test(t));
+  return HG.test(t) || KANA.test(t) || HAN.test(t);          /* es */
+}
+const trKey = t => LANG + '|' + t;
+function trSave(){ const ks = Object.keys(TRC); if (ks.length > 400) ks.slice(0, ks.length - 400).forEach(k => delete TRC[k]); try { localStorage.setItem('uofn-trc', JSON.stringify(TRC)); } catch (e) {} }
+async function trCall(q){
+  const tg = LANGS.find(l => l.c === LANG).tg;
+  const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q) + '&langpair=Autodetect|' + tg);
+  const j = await r.json();
+  const out = j && j.responseData && j.responseData.translatedText;
+  if (!r.ok || !out || (j.responseStatus && Number(j.responseStatus) !== 200) || /MYMEMORY WARNING|INVALID|QUERY LENGTH/i.test(out)) throw new Error('tr');
+  return out;
+}
+function trTranslate(text){
+  const k = trKey(text); if (TRC[k]) return Promise.resolve(TRC[k]);
+  if (Date.now() < trBad) return Promise.resolve(null);
+  const job = trAcquire().then(async () => {
+    try {
+      const parts = text.match(/[^.!?。\n]+[.!?。]*\s*|\n/g) || [text], chunks = []; let acc = '';
+      parts.forEach(p => { if ((acc + p).length > 400) { if (acc) chunks.push(acc); acc = p; } else acc += p; }); if (acc) chunks.push(acc);
+      const outs = []; for (const c of chunks) outs.push(c.trim() ? await trCall(c) : c);
+      const out = outs.join(''); TRC[k] = out; trSave(); return out;
+    } catch (e) { trBad = Date.now() + 5 * 60 * 1000; return null; }
+    finally { trRelease(); }
+  });
+  return job;
+}
+function trShow(el, out, src, flag){
+  el.dataset.src = src; el.dataset.out = out; el.textContent = out; el.dataset.trs = 't';
+  if (flag && !el.closest('.pbtn') && !el.nextElementSibling?.classList.contains('trl')) {
+    el.insertAdjacentHTML('afterend', `<span class="trl" role="button" tabindex="0">${esc(TRLAB[LANG][0])}</span>`);
+  }
+}
+function trScan(root = app){
+  if (!root || !root.querySelectorAll) return;
+  root.querySelectorAll('[data-tr]:not([data-trd])').forEach(el => {
+    const src = el.textContent; if (!src.trim() || !trNeeds(src)) return;
+    el.dataset.trd = '1';
+    if (TRC[trKey(src)]) { trShow(el, TRC[trKey(src)], src, true); return; }
+    trTranslate(src).then(out => { if (out && el.isConnected && el.dataset.trs !== 'o') trShow(el, out, src, true); });
+  });
+}
+app.addEventListener('click', e => {
+  const b = e.target.closest('.trl'); if (!b) return;
+  e.stopPropagation(); e.preventDefault();
+  const el = b.previousElementSibling; if (!el || !el.dataset.src) return;
+  const showOrig = el.dataset.trs === 't';
+  el.textContent = showOrig ? el.dataset.src : el.dataset.out; el.dataset.trs = showOrig ? 'o' : 't';
+  b.textContent = TRLAB[LANG][showOrig ? 1 : 0];
+}, true);
 
 /* ---------- 수정 모드 ---------- */
 const EKEY = 'uofn-proto-edits-v1';
@@ -917,7 +1661,7 @@ function render(top){
   app.innerHTML = (V[v]() + nav());
   app.classList.toggle('nopad', v === 'splash');
   const sc = app.querySelector('.scroll'); if (sc) sc.scrollTop = keep;
-  applyEdits();
+  applyEdits(); applyLang(); trScan();
   document.querySelectorAll('#roles button').forEach(b => b.classList.toggle('on', b.dataset.role === S.role));
   if (v === 'splash' && !editing) startSlides();
   if (v === 'chat' || v === 'roomChat') { const l = app.querySelector('#clog,#tlog'); if (l) l.scrollTop = l.scrollHeight; }
@@ -934,7 +1678,7 @@ function syncSel(){ const v = S.view === 'community' && S.seg === 'talk' ? 'comm
 function jumpTo(i){
   if (LIVE) { toast('실제 연결 모드에서는 쓰지 않아요'); return; }
   const [r, v, , sel] = SCREENS[i]; const view = v.split(':')[0];
-  if (S.role !== r) { const keep = {repairs:S.repairs, bookings:S.bookings, guests:S.guests, posts:S.posts, rooms:S.rooms, chat:[]}; S = Object.assign(seed(), keep, {role:r}); }
+  if (S.role !== r) { const keep = {repairs:S.repairs, bookings:S.bookings, guests:S.guests, posts:S.posts, rooms:S.rooms, comments:S.comments, people:S.people, mealAll:S.mealAll, meal:S.meal, chat:[]}; S = Object.assign(seed(), keep, {role:r}); }
   S.admin = view.startsWith('admin'); S.hist = []; S.view = view; if (sel) S.sel = sel; if (view === 'community') S.seg = v.endsWith('talk') ? 'talk' : 'news';
   render(true);
 }
@@ -975,7 +1719,7 @@ let samplePromise = window.claude?.use ? window.claude.use('sample').catch(() =>
 let busy = false;
 function facts(){
   const u = me();
-  return `너는 제주열방대학(YWAM University of the Nations Jeju) 앱 안의 "열방 도우미"야. 한국어로, 짧고 따뜻하게(2~5문장) 답해. 마크다운 기호(#, **, 표)는 쓰지 마.
+  return `너는 제주열방대학(YWAM University of the Nations Jeju) 앱 안의 "열방 도우미"야. ${LANG === 'ko' ? '한국어' : LANGS.find(l => l.c === LANG).en}로, 짧고 따뜻하게(2~5문장) 답해. 마크다운 기호(#, **, 표)는 쓰지 마.
 오늘: 2026-12-18 (금).
 지금 사용자: ${u ? `${u.name} (${u.role}, ${u.tag}, ${u.room}) — 로그인한 캠퍼스 거주자` : '로그인하지 않은 게스트(외부 손님)'}.
 
@@ -1057,18 +1801,33 @@ async function ask(text){
   }
   finish(el, bot);
 }
-function finish(el, bot){ busy = false; if (el) { el.textContent = bot.text; el.classList.remove('wait'); el.removeAttribute('id'); } scrollChat(); }
+function finish(el, bot){ busy = false; if (el) { el.textContent = bot.text; el.classList.remove('wait'); el.removeAttribute('id'); el.setAttribute('data-tr', ); trScan(el.parentNode); } scrollChat(); }
 
 /* ---------- 이벤트 ---------- */
 app.addEventListener('click', async e => {
   const t = e.target.closest('button, [data-v], [data-tab]'); if (!t || t.disabled) return;
   const d = t.dataset;
   if (d.ask) { ask(d.ask); return; }
+  if (d.gcat) { S.shopCat = d.gcat; render(); return; }
+  if (d.good) { S.gopt = ''; go('shopItem', d.good); return; }
+  if (d.gopt) { S.gopt = d.gopt; render(); return; }
   if (d.tab) { if (d.tab === 'login' && S.role === 'guest') { go('login'); return; } tab(d.tab); return; }
   if (d.v) { go(d.v, d.sel); return; }
   if (d.roleGo) { setRole(d.roleGo); return; }
   if (d.seg) { S.seg = d.seg; render(); return; }
   if (d.atab) { S.authTab = d.atab; S.authErr = ''; render(); return; }
+  if (d.ftag) { S.feed.tag = d.ftag; render(); return; }
+  if (d.post) { if (LIVE && SES && !await run(() => loadComments(d.post))) return; S.confirm = null; go('post', String(d.post)); return; }
+  if (d.save) { const p = S.posts.find(x => String(x.id) === d.save); if (LIVE && !SES) { toast('로그인이 필요해요'); return; }
+    if (LIVE && !await run(() => p.saved ? sb('/rest/v1/post_bookmarks?post_id=eq.' + p.id + '&user_id=eq.' + SES.uid, {method:'DELETE'}) : sb('/rest/v1/post_bookmarks', {method:'POST', body:{post_id:p.id}}))) return;
+    p.saved = !p.saved; render(); toast(p.saved ? '저장했어요 · 커뮤니티의 「저장」에서 볼 수 있어요' : '저장을 풀었어요'); return; }
+  if (d.cdel) { const list = S.comments[S.sel] || [];
+    if (LIVE && !await run(() => sb('/rest/v1/post_comments?id=eq.' + d.cdel, {method:'DELETE'}))) return;
+    S.comments[S.sel] = list.filter(c => String(c.id) !== d.cdel); const p = S.posts.find(x => String(x.id) === String(S.sel)); if (p) p.cm = S.comments[S.sel].length; render(); return; }
+  if (d.imgdel !== undefined) { syncDraft(); S.draft.imgs.splice(+d.imgdel, 1); render(); return; }
+  if (d.meal) { const pk = S.mealDraft.picks, i = pk.indexOf(d.meal); if (i >= 0) pk.splice(i, 1); else pk.push(d.meal); render(); return; }
+  if (d.mealcol) { const c = mealCtx(), keys = c.days.map(x => x.iso + ':' + d.mealcol), pk = S.mealDraft.picks, all = keys.every(k => pk.includes(k));
+    S.mealDraft.picks = pk.filter(k => !keys.includes(k)).concat(all ? [] : keys); render(); return; }
   if (d.like) { const p = S.posts.find(x => x.id == d.like);
     if (LIVE && !await run(() => p.liked ? sb('/rest/v1/post_likes?post_id=eq.' + p.id + '&user_id=eq.' + SES.uid, {method:'DELETE'}) : sb('/rest/v1/post_likes', {method:'POST', body:{post_id:p.id}}))) return;
     p.liked = !p.liked; p.likes += p.liked ? 1 : -1; render(); return; }
@@ -1092,7 +1851,25 @@ app.addEventListener('click', async e => {
   else if (a === 'admin') { S.admin = !S.admin; tab(S.admin ? 'adminHome' : 'rHome'); toast(S.admin ? '관리자 모드를 켰어요' : '관리자 모드를 껐어요'); }
   else if (a === 'logout') { if (LIVE) await liveLogout(); S.role = 'out'; S.admin = false; tab('splash'); }
   else if (a === 'toggle') t.classList.toggle('on');
-  else if (a === 'noti') toast('새 알림: 샤워실 수리 담당자가 정해졌어요');
+  else if (a === 'noti') go('noti');
+  else if (a === 'srchClear') { S.feed.q = ''; render(); }
+  else if (a === 'cart') toast(S.cart ? '담은 상품 ' + S.cart + '개 · 주문 기능은 준비 중이에요' : '담은 상품이 없어요');
+  else if (a === 'cartAdd') { S.cart = (S.cart || 0) + 1; toast('장바구니에 담았어요'); render(); }
+  else if (a === 'goodAsk') toast('운영처 연락처: 070-4272-5620 (평일 10:00–17:00)');
+  else if (a === 'signup') { S.authTab = 'up'; S.authErr = ''; go('login'); }
+  else if (a === 'focusCm') { const el = document.getElementById('cmIn'); if (el) { el.scrollIntoView({block:'center'}); el.focus(); } }
+  else if (a === 'composeClose') { syncDraft(); saveDraft(); back(); }
+  else if (a === 'mealAll') { S.mealDraft.picks = mealCtx().days.flatMap(x => MEALS.map(([k]) => x.iso + ':' + k)); render(); }
+  else if (a === 'mealClear') { S.mealDraft.picks = []; render(); }
+  else if (a === 'mealSave') { if (!S.mealDraft.picks.length) { toast('먹을 끼니를 고르거나 「다음 주는 식사 안 해요」를 눌러 주세요'); return; } await saveMeal(S.mealDraft.picks); }
+  else if (a === 'mealSkip') { await saveMeal([]); }
+  else if (a === 'mealCopy') { const c = mealCtx(), got = new Set((S.mealAll || []).map(r => r.user_id)), names = (S.people || []).filter(p => p.role === '간사' && !got.has(p.id)).map(p => p.name);
+    const txt = '[식사 신청 안내] 다음 주(' + c.days[0].md + '~' + c.days[6].md + ') 식사 신청이 아직이에요. ' + c.dlText + '까지 앱에서 신청해 주세요.\n아직 안 하신 분: ' + names.join(', ');
+    try { await navigator.clipboard.writeText(txt); toast('안내 문구를 복사했어요. 단체톡방에 붙여넣으세요'); } catch (er) { toast('복사하지 못했어요. 직접 선택해 복사해 주세요'); } }
+  else if (a === 'postPin') { const p = S.posts.find(x => String(x.id) === String(S.sel)); if (LIVE && !await run(() => sb('/rest/v1/community_posts?id=eq.' + p.id, {method:'PATCH', body:{pinned:!p.pinned}}))) return; p.pinned = !p.pinned; render(); toast(p.pinned ? '상단에 고정했어요' : '고정을 풀었어요'); }
+  else if (a === 'postDel') { const p = S.posts.find(x => String(x.id) === String(S.sel)); if (S.confirm !== 'del' + p.id) { S.confirm = 'del' + p.id; render(); return; }
+    if (LIVE && !await run(() => sb('/rest/v1/community_posts?id=eq.' + p.id, {method:'DELETE'}))) return;
+    S.posts = S.posts.filter(x => x !== p); S.confirm = null; toast('글을 삭제했어요'); S.hist = []; S.seg = 'news'; tab('community'); }
   else if (a === 'callOps') toast('운영처 070-4272-5620 (시안이라 전화는 걸리지 않아요)');
   else if (a === 'myReq') tab('myReq');
   else if (a.startsWith('stat:')) go('status', a.slice(5));
@@ -1134,15 +1911,42 @@ async function onSubmit(e){
     if (val('rdMat') || val('rdCost')) await sb('/rest/v1/repair_costs', {method:'POST', prefer:'resolution=merge-duplicates', body:{repair_id:r._id, material:val('rdMat'), cost:val('rdCost')}});
   }
   r.status = 3; if (prev.style.display === 'block') r.after = prev.src; r.cost = val('rdCost'); r.mat = val('rdMat'); r.log.unshift([stamp(), '수리가 끝났어요 · ' + val('rdMemo')]); toast('완료했어요. 요청자에게 알림이 갔어요'); S.hist = []; tab('adminRepairs'); }
-  else if (f.id === 'postF') { const t = val('ptText'); const tag = f.querySelector('[name=ptag]:checked').value; if (LIVE) { await sb('/rest/v1/community_posts', {method:'POST', body:{tag, body:t, is_public:document.getElementById('ptPub').checked && (tag === '공지' || tag === '소식')}}); await loadPosts(); } else S.posts.unshift({id:Date.now(), who:me().name, tag, pub:document.getElementById('ptPub').checked && (tag==='공지'||tag==='소식'), time:'방금', text:t, img:'', likes:0, liked:false, cm:0}); S.seg = 'news'; back(); toast('글을 올렸어요'); }
+  else if (f.id === 'postF') { syncDraft(); const d = S.draft, title = d.title.trim(), text = d.text.trim(), tag = d.tag;
+    if (!title) { toast('제목을 입력해 주세요'); return; } if (!text) { toast('내용을 입력해 주세요'); return; }
+    if (S.posting) return; S.posting = true; const pub = d.pub && (tag === '공지' || tag === '소식');
+    try {
+      if (d.imgs.length && LIVE) toast('사진을 올리는 중이에요…');
+      if (LIVE) { const urls = []; for (const u of d.imgs) urls.push(await uploadImg(u));
+        await sb('/rest/v1/community_posts', {method:'POST', body:{title, tag, body:text, images:urls, is_public:pub}}); await loadPosts(); }
+      else S.posts.unshift({id:Date.now(), who:me().name, tag, pub, time:'방금', title, text, imgs:d.imgs.slice(), pinned:false, saved:false, mine:true, likes:0, liked:false, cm:0});
+    } finally { S.posting = false; }
+    clearDraft(); S.feed = {tag:'전체', q:''}; S.seg = 'news'; S.hist = []; tab('community'); toast('글을 올렸어요'); }
+  else if (f.id === 'cmF') { const el = document.getElementById('cmIn'), t = el.value.trim(); if (!t) return; if (LIVE && !SES) { toast('로그인이 필요해요'); return; }
+    const p = S.posts.find(x => String(x.id) === String(S.sel));
+    if (LIVE) { await sb('/rest/v1/post_comments', {method:'POST', body:{post_id:p.id, body:t}}); await loadComments(p.id); }
+    else { (S.comments[p.id] = S.comments[p.id] || []).push({id:'c' + Date.now(), who:me().name, text:t, time:'방금', mine:true}); p.cm = S.comments[p.id].length; }
+    render(); const sc = app.querySelector('.scroll'); if (sc) sc.scrollTop = sc.scrollHeight; }
+  else if (f.id === 'srchF') { S.feed.q = val('qIn'); render(); }
   else if (f.id === 'tF') { const t = val('tIn'); if (!t) return; if (LIVE) await sb('/rest/v1/chat_messages', {method:'POST', body:{room_id:S.room, body:t}}); (S.rooms.find(x => x.id === S.room) || S.rooms[0]).msgs.push([me().name, t, 1]); render(); }
   else if (f.id === 'cF') { const el = document.getElementById('cIn'); const t = el.value; el.value = ''; ask(t); }
 }
 app.addEventListener('submit', e => { onSubmit(e).catch(er => toast(errMsg(er))); });
 app.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && (e.target.id === 'cIn' || e.target.id === 'tIn')) { e.preventDefault(); e.target.form.requestSubmit(); }
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && (e.target.id === 'cIn' || e.target.id === 'tIn' || e.target.id === 'cmIn')) { e.preventDefault(); e.target.form.requestSubmit(); }
 });
-app.addEventListener('change', e => {
+app.addEventListener('input', e => {
+  if (S.view !== 'compose' || !S.draft) return; syncDraft(); saveDraft();
+  const c = document.getElementById('ptCnt'); if (c) c.textContent = S.draft.text.length + ' / 2000';
+});
+app.addEventListener('change', async e => {
+  if (S.view === 'compose' && S.draft) {
+    if (e.target.id === 'ptFile') {
+      syncDraft(); const files = [...e.target.files], room = 4 - S.draft.imgs.length;
+      if (files.length > room) toast('사진은 4장까지 붙일 수 있어요');
+      for (const f of files.slice(0, room)) { try { S.draft.imgs.push(await shrink(f)); } catch (er) { toast('사진을 읽지 못했어요'); } }
+      render(); return; }
+    if (e.target.name === 'ptag' || e.target.id === 'ptPub') { syncDraft(); saveDraft(); return; }
+  }
   const map = {rpPhoto:'rpPrev', rdPhoto:'rdPrev'}; const p = map[e.target.id]; if (!p) return;
   const file = e.target.files[0]; if (!file) return;
   const rd = new FileReader(); rd.onload = () => { const img = document.getElementById(p); img.src = rd.result; img.style.display = 'block'; }; rd.readAsDataURL(file);
@@ -1151,7 +1955,7 @@ app.addEventListener('change', e => {
 /* 새 버전이 올라와도 보던 화면을 이어서 */
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => JSON.parse(JSON.stringify({s:Object.assign({}, S, {chat:S.chat.filter(m => !m.wait)}), editing})));
-const start = async d => { fit(); refreshList(); await boot(); if (!LIVE && d && d.s && d.s.view) S = Object.assign(seed(), d.s); if (d && d.editing) setEditing(true); else render(true); };
+const start = async d => { fit(); refreshList(); await boot(); if (!LIVE && d && d.s && d.s.view) S = Object.assign(seed(), d.s); if (d && d.editing) setEditing(true); else render(true); try { const gt = sessionStorage.getItem('uofn-goto'); if (gt) { sessionStorage.removeItem('uofn-goto'); go(gt); } } catch (e) {} if (LIVE && ME) remindMeal(1500); };
 if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
 }
 </script>
