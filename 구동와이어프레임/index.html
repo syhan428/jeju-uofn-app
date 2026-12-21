@@ -63,6 +63,7 @@ body.bleed .phone::before{display:none}
 body.bleed .pwrap{width:100%!important;height:100%!important}
 body.bleed .stage{align-items:stretch}
 body.bleed .side{display:none} /* 휴대폰에서는 시안 조작 막대를 숨겨 앱만 보이게 */
+body.noproto .side{display:none} /* 기본은 시안 패널 숨김. 주소 끝에 ?proto=1 을 붙이면 보이고, ?proto=0 이면 다시 숨김 */
 
 /* ===== 앱 공통 ===== */
 #app{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:30px;background:var(--bg)}
@@ -269,6 +270,17 @@ body.editing #app .ed:focus{outline:2px solid var(--cam);background:#fff;color:v
 
 <script>
 {
+/* 시안 패널(왼쪽 조작 막대): 기본 숨김. ?proto=1 로 켜면 이 브라우저에 기억, ?proto=0 으로 끔 */
+(() => {
+  let on = false;
+  try {
+    const q = new URLSearchParams(location.search).get('proto');
+    if (q === '1') localStorage.setItem('uofn-proto', '1');
+    else if (q === '0') localStorage.removeItem('uofn-proto');
+    on = localStorage.getItem('uofn-proto') === '1';
+  } catch (e) { on = new URLSearchParams(location.search).get('proto') === '1'; }
+  document.body.classList.toggle('noproto', !on);
+})();
 const IMG = {
   flag:'images/flag-plaza.jpg', pano:'images/panorama.webp', sign:'images/entrance-sign.jpg', snow:'images/snow.webp',
   swing:'images/plaza-swing.webp', tree:'images/big-tree.webp', court:'images/b1-courtyard.jpg', b1:'images/b1-swing.jpg',
