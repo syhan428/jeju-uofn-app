@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>조감도 그리기 - 제주열방대학</title>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{--ink:#1f2a27;--sub:#5d6b66;--line:#d9e0dc;--bg:#fff;--soft:#eff4f1;--on:#17614b;--onbg:#dcefe6;--bad:#b3372b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:grid;grid-template:56px 1fr/92px 1fr 272px;font:15px/1.5 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;word-break:keep-all}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid #6fb79c;outline-offset:1px}
+header{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);overflow-x:auto}
+header h1{font-size:17px;margin:0 10px 0 0;white-space:nowrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 13px;white-space:nowrap;cursor:pointer}
+.btn:hover:not(:disabled){background:var(--soft)}.btn:disabled{color:#a9b3ae;cursor:default}
+.btn.main{background:var(--on);border-color:var(--on);color:#fff;font-weight:700}.btn.main:hover{background:#0f4d3a}
+.gap{flex:1}
+nav{border-right:1px solid var(--line);padding:8px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+nav button{border:0;background:none;border-radius:10px;padding:8px 2px 6px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button:hover{background:var(--soft)}nav button[aria-pressed=true]{background:var(--onbg);color:var(--on);font-weight:700}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#stage{position:relative;overflow:hidden;background:#e7ede9;min-width:0}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#three{position:absolute;inset:0;display:none}
+#tip{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#1f2a27;color:#fff;border-radius:10px;padding:8px 14px;max-width:94%;font-size:14px}
+#tip button{border:0;border-radius:7px;padding:4px 12px;background:#fff;color:var(--ink);white-space:nowrap}
+#zoom{position:absolute;right:12px;bottom:34px;display:flex;flex-direction:column;gap:4px}#zoom button{width:38px;height:38px;padding:0;font-size:20px}
+#credit{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.85);font-size:12px;padding:2px 8px}
+aside{border-left:1px solid var(--line);padding:16px;overflow-y:auto}
+aside h2{font-size:16px;margin:0 0 10px}aside section+section{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.f{display:block;margin:0 0 13px}.f>span{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
+.f input:not([type=range]),.f select{width:100%;border:1px solid #b9c5bf;border-radius:8px;padding:8px 10px;background:#fff}
+.f input[type=range]{width:100%;accent-color:var(--on)}
+.sw{display:flex;gap:7px;flex-wrap:wrap}.sw button{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #b9c5bf;padding:0}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--on)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.help{color:var(--sub);font-size:14px;margin:0 0 8px}.del{color:var(--bad)}
+.hide{display:none!important}
+@media(max-width:820px){body{grid-template:52px 1fr auto minmax(0,34vh)/1fr}nav{grid-row:3;flex-direction:row;border:0;border-top:1px solid var(--line);overflow-x:auto;padding:4px}nav button{min-width:62px}aside{grid-row:4;border:0;border-top:1px solid var(--line);padding:12px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>조감도 그리기</h1>
+  <button class="btn" id="undo">되돌리기</button><button class="btn" id="redo">다시 하기</button>
+  <span class="gap"></span>
+  <button class="btn" id="open">불러오기</button><button class="btn" id="save">작업 파일 저장</button><button class="btn" id="png">그림으로 저장</button>
+  <button class="btn main" id="mode">입체로 보기</button>
+  <input type="file" id="fileOpen" accept=".json" class="hide"><input type="file" id="filePhoto" accept="image/*" class="hide">
+</header>
+<nav id="tools" aria-label="그리기 도구"></nav>
+<div id="stage"><canvas id="cv" aria-label="조감도 그림판"></canvas><div id="three"></div>
+  <div id="tip" role="status"><span id="tipText"></span><button id="done" class="hide">완성</button><button id="cancel" class="hide">취소</button></div>
+  <div id="zoom"><button class="btn" id="zin" aria-label="크게 보기">+</button><button class="btn" id="zout" aria-label="작게 보기">−</button><button class="btn" id="home" aria-label="캠퍼스로 돌아가기" title="캠퍼스로 돌아가기">⌂</button></div>
+  <div id="credit"></div>
+</div>
+<aside><section id="props"></section>
+<section><h2>배경</h2>
+  <label class="f"><span>바탕 그림</span><select id="bgKind"><option value="air">항공사진</option><option value="photo">내 사진</option><option value="none">흰 종이</option></select></label>
+  <label class="f" id="fadeBox"><span>바탕 진하기</span><input type="range" id="fade" min="10" max="100"></label>
+  <div id="photoBox" class="hide"><label class="f"><span>사진 가로 길이 (m)</span><input type="number" id="photoW" min="5" max="5000"></label><button class="btn" id="photoPick">사진 바꾸기</button></div>
+</section>
+<section><button class="btn" id="sample" style="margin-bottom:8px">열방대학 기본 그림 불러오기</button><button class="btn del" id="clear">모두 지우고 새로 그리기</button></section></aside>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s), KEY='jogamdo-v1';
+// 좌표: 캠퍼스 가운데를 (0,0)으로 하는 미터 단위. x는 동쪽, y는 남쪽
+const LAT=33.53726, LON=126.70218, F=40075016.686*Math.cos(LAT*Math.PI/180);
+const OX=(LON+180)/360, OY=(1-Math.asinh(Math.tan(LAT*Math.PI/180))/Math.PI)/2;
+const TILE=(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
+const CREDIT='항공사진: Esri, Vantor, Earthstar Geographics, and the GIS User Community';
+const COLORS=['#d9673e','#74503f','#8b929a','#4d7cab','#5d8d63','#e4d3ae'];
+const ROOFN=['주황','갈색','회색','파랑','초록','크림색'], WALLS=['#f3ecdd','#f0a69c','#ffffff','#b5563a','#7fb09a','#a3b1b8'], WALLN=['크림색','분홍','흰색','벽돌색','초록','회색'];
+const ROOFS=[['gable','경사 지붕'],['hip','네 면 경사 지붕'],['flat','평평한 지붕']], WINS=[['normal','보통 창문'],['round','둥근 창문'],['glass','큰 유리'],['none','창문 없음']], PROPS=[['flag','깃발'],['bench','벤치'],['swing','그네'],['lamp','가로등'],['car','자동차']], PCOL=['#d43d3d','#2f62b5','#f1bf2c','#2f9a5b','#ffffff','#e57f2e'], CARC=['#f4f5f5','#c9cdd0','#3a4046','#f4f5f5','#2b3036','#b23a34'];
+const GROUND={grass:['잔디','#9cc873'],forest:['숲','#5f8f55'],plaza:['광장','#dccfb6'],parking:['주차장','#a4a9ae'],water:['물','#7dbbd9'],soil:['흙','#c39d74']};
+const TOOLS=[
+ ['select','고르기','<path d="M6 3l12 10-6 .8L9 20z"/>','그린 것을 누르면 고칠 수 있어요. 빈 곳을 끌면 화면이 움직여요.'],
+ ['rect','네모 건물','<path d="M4 7h16v11H4z"/>','한쪽 모서리에서 반대쪽 모서리까지 끌어 주세요.'],
+ ['poly','자유 건물','<path d="M4 5h8v6h8v9H4z"/>','건물 모서리를 차례로 누르고 완성을 누르세요.'],
+ ['road','길','<path d="M8 21C8 14 16 12 14 3M13 21c0-6 7-8 5-18"/>','길이 꺾이는 곳을 차례로 누르고 완성을 누르세요.'],
+ ['area','땅','<path d="M4 9c3-6 9-5 13-3s4 9 0 12-15 1-13-9z"/>','잔디나 광장의 둘레를 차례로 누르고 완성을 누르세요.'],
+ ['tree','나무','<path d="M12 21v-7M12 3a5.5 5.5 0 100 11 5.5 5.5 0 000-11z"/>','누르면 한 그루, 끌면 여러 그루를 심어요.'],
+ ['prop','소품','<path d="M6 21V3l11 4-11 4"/>','깃발, 벤치, 자동차 등을 놓을 곳을 누르세요.'],
+ ['label','글자','<path d="M5 6h14M12 6v13"/>','글자를 넣을 곳을 누르세요.']];
+const SAMPLE=/*SAMPLE*/[{"type":"area","kind":"parking","pts":[[-87.2,-7.0],[-70.8,-9.8],[-65.5,-2.3],[-65.2,14.5],[-80.1,15.5],[-88.0,10.8]]},
+{"type":"area","kind":"parking","pts":[[-76.8,22.0],[-68.5,22.0],[-68.5,63.5],[-76.8,63.5]]},
+{"type":"area","kind":"parking","pts":[[-117.5,71.6],[-93.2,70.7],[-89.5,72.9],[-71.7,69.7],[-72.3,88.4],[-113.8,87.5]]},
+{"type":"area","kind":"parking","pts":[[-89.5,-97.7],[-65.2,-82.7],[-74.5,-66.8],[-83.9,-79.0]]},
+{"type":"area","kind":"grass","pts":[[-3.5,-54.3],[10.4,-54.3],[10.4,-15.0],[-3.5,-15.0]]},
+{"type":"area","kind":"grass","pts":[[25.0,-39.7],[45.9,-39.7],[45.9,-21.4],[25.0,-21.4]]},
+{"type":"area","kind":"plaza","pts":[[25.0,-20.6],[56.4,-20.6],[55.4,-2.3],[44.2,-11.3],[26.5,-9.8]]},
+{"type":"area","kind":"plaza","pts":[[12.6,-9.0],[21.2,-9.0],[21.2,7.4],[12.6,7.4]]},
+{"type":"area","kind":"soil","pts":[[9.6,-69.6],[19.0,-69.6],[19.0,-61.2],[9.6,-61.2]]},
+{"type":"area","kind":"grass","pts":[[8.5,-80.3],[17.5,-80.3],[17.5,-70.2],[8.5,-70.2]]},
+{"type":"area","kind":"plaza","pts":[[9.6,-7.9],[9.4,-6.3],[8.8,-4.9],[7.9,-3.7],[6.6,-2.7],[5.2,-2.1],[3.6,-1.9],[2.1,-2.1],[0.7,-2.7],[-0.6,-3.7],[-1.5,-4.9],[-2.1,-6.3],[-2.3,-7.9],[-2.1,-9.4],[-1.5,-10.9],[-0.6,-12.1],[0.7,-13.1],[2.1,-13.7],[3.6,-13.9],[5.2,-13.7],[6.6,-13.1],[7.9,-12.1],[8.8,-10.9],[9.4,-9.4]]},
+{"type":"area","kind":"water","pts":[[7.8,-7.9],[7.6,-6.8],[7.2,-5.8],[6.6,-5.0],[5.7,-4.3],[4.7,-3.9],[3.6,-3.8],[2.6,-3.9],[1.6,-4.3],[0.7,-5.0],[0.1,-5.8],[-0.3,-6.8],[-0.5,-7.9],[-0.3,-9.0],[0.1,-9.9],[0.7,-10.8],[1.6,-11.5],[2.6,-11.9],[3.6,-12.0],[4.7,-11.9],[5.7,-11.5],[6.6,-10.8],[7.2,-9.9],[7.6,-9.0]]},
+{"type":"area","kind":"plaza","pts":[[6.1,-7.9],[6.0,-7.3],[5.8,-6.7],[5.4,-6.2],[4.9,-5.8],[4.3,-5.5],[3.6,-5.5],[3.0,-5.5],[2.4,-5.8],[1.9,-6.2],[1.5,-6.7],[1.3,-7.3],[1.2,-7.9],[1.3,-8.5],[1.5,-9.1],[1.9,-9.6],[2.4,-10.0],[3.0,-10.2],[3.6,-10.3],[4.3,-10.2],[4.9,-10.0],[5.4,-9.6],[5.8,-9.1],[6.0,-8.5]]},
+{"type":"area","kind":"forest","pts":[[-19.4,14.5],[9.6,13.6],[47.0,15.5],[54.5,35.1],[64.8,61.3],[71.3,87.5],[5.9,87.5],[-21.2,66.9],[-19.4,48.2]]},
+{"type":"area","kind":"forest","pts":[[20.9,-103.3],[97.5,-103.3],[97.5,-28.5],[82.6,-26.6],[62.9,-30.3],[60.1,-66.8],[47.0,-71.5],[20.9,-82.7]]},
+{"type":"area","kind":"forest","pts":[[67.6,8.9],[97.5,5.2],[97.5,87.5],[78.8,87.5],[71.3,65.0],[61.1,23.9]]},
+{"type":"area","kind":"forest","pts":[[-175.5,-103.3],[-111.9,-103.3],[-91.3,-71.5],[-77.3,-43.4],[-72.6,-13.5],[-89.5,-10.7],[-90.4,14.5],[-79.2,23.9],[-80.1,63.2],[-113.8,66.0],[-134.4,57.6],[-136.2,46.3],[-156.8,31.4],[-175.5,22.0]]},
+{"type":"area","kind":"forest","pts":[[-44.6,-77.1],[-28.1,-84.6],[-28.1,-28.5],[-58.6,-29.4],[-62.4,-50.9],[-50.2,-58.4]]},
+{"type":"area","kind":"forest","pts":[[-58.1,-19.5],[-26.6,-19.5],[-26.6,-3.2],[-58.1,-3.2]]},
+{"type":"area","kind":"forest","pts":[[-59.2,12.7],[-44.6,10.8],[-46.5,46.3],[-59.6,38.9]]},
+{"type":"area","kind":"forest","pts":[[-59.6,55.7],[-37.1,66.9],[-7.2,87.5],[-60.5,87.5]]},
+{"type":"area","kind":"forest","pts":[[-83.9,-105.1],[-27.8,-105.1],[-27.8,-91.1],[-44.6,-96.7],[-65.2,-86.4]]},
+{"type":"road","name":"북흘로","width":8,"pts":[[-106.3,-107.0],[-94.2,-90.2],[-82.0,-65.9],[-71.7,-41.5],[-65.7,-19.1],[-62.9,5.2],[-64.0,42.6],[-65.9,80.0],[-67.0,98.7]]},
+{"type":"road","width":5.5,"pts":[[-62.4,3.3],[-25.9,2.4],[22.7,1.8]]},
+{"type":"road","width":4.5,"pts":[[-6.6,1.5],[-6.6,-60.2],[4.0,-56.9]]},
+{"type":"road","width":3,"pts":[[-25.5,-103.3],[-25.2,-24.7]]},
+{"type":"road","width":3,"pts":[[-61.8,-24.7],[-44.6,-21.9],[-25.2,-23.2]]},
+{"type":"road","width":4,"pts":[[-63.7,45.4],[-54.9,50.1],[-25.9,73.5],[1.2,98.7]]},
+{"type":"road","width":3,"pts":[[22.7,7.4],[48.0,12.7],[57.3,31.4],[64.8,57.6],[71.3,70.7]]},
+{"type":"road","width":3,"pts":[[58.2,-60.2],[59.2,-17.2],[52.6,12.7]]},
+{"type":"building","name":"E1동","g":101,"rect":true,"floors":3,"roof":"gable","color":"#d9673e","wall":"#b5563a","win":"normal","band":"0","eave":0.6,"pts":[[-21.8,-80.1],[6.8,-80.1],[6.8,-67.0],[-21.8,-67.0]]},
+{"type":"building","name":"E1동","g":101,"rect":true,"floors":3,"roof":"gable","color":"#d9673e","wall":"#7fb09a","win":"normal","band":"0","eave":0.6,"pts":[[-2.2,-79.0],[6.6,-79.0],[6.6,-58.4],[-2.2,-58.4]]},
+{"type":"building","name":"E2동","g":102,"rect":true,"floors":3,"roof":"gable","color":"#d9673e","wall":"#f3ecdd","win":"normal","band":"0","eave":0.6,"pts":[[-22.9,-60.6],[-11.7,-60.6],[-11.7,-26.6],[-22.9,-26.6]]},
+{"type":"building","name":"E2동","g":102,"rect":true,"floors":2,"roof":"flat","color":"#e4d3ae","wall":"#f0a69c","win":"normal","band":"0","eave":0.6,"pts":[[-12.1,-52.8],[-9.1,-52.8],[-9.1,-27.0],[-12.1,-27.0]]},
+{"type":"building","name":"E3동","g":103,"rect":true,"floors":2,"roof":"gable","color":"#d9673e","wall":"#f3ecdd","win":"normal","band":"0","eave":0.6,"pts":[[-23.5,-18.4],[-12.8,-18.4],[-12.8,-1.9],[-23.5,-1.9]]},
+{"type":"building","name":"E3동","g":103,"rect":true,"floors":2,"roof":"flat","color":"#e4d3ae","wall":"#b5563a","win":"glass","band":"0","eave":0.6,"pts":[[-13.2,-17.6],[-9.8,-17.6],[-9.8,-7.9],[-13.2,-7.9]]},
+{"type":"building","name":"B1동","g":104,"rect":true,"floors":2,"roof":"hip","color":"#d9673e","wall":"#f0a69c","win":"normal","band":"1","eave":0.7,"pts":[[13.9,-45.7],[24.0,-45.7],[24.0,-11.6],[13.9,-11.6]]},
+{"type":"building","name":"B1동","g":104,"rect":true,"floors":3,"roof":"gable","color":"#d9673e","wall":"#f0a69c","win":"glass","band":"0","eave":0.4,"pts":[[11.7,-32.9],[15.8,-32.9],[15.8,-23.2],[11.7,-23.2]]},
+{"type":"building","name":"B2동","g":105,"rect":true,"floors":2,"roof":"hip","color":"#d9673e","wall":"#f0a69c","win":"normal","band":"1","eave":0.7,"pts":[[29.1,-49.4],[55.8,-49.4],[55.8,-40.2],[29.1,-40.2]]},
+{"type":"building","name":"B2동","g":105,"rect":true,"floors":2,"roof":"hip","color":"#d9673e","wall":"#f0a69c","win":"normal","band":"1","eave":0.7,"pts":[[46.3,-49.0],[55.8,-49.0],[55.8,-21.9],[46.3,-21.9]]},
+{"type":"building","name":"B2동","g":105,"rect":true,"floors":3,"roof":"hip","color":"#d9673e","wall":"#f0a69c","win":"normal","band":"0","eave":0.5,"pts":[[46.5,-33.7],[54.9,-33.7],[54.9,-23.2],[46.5,-23.2]]},
+{"type":"building","name":"A동","g":106,"rect":true,"floors":2,"roof":"hip","color":"#74503f","wall":"#f0a69c","win":"normal","band":"0","eave":1.2,"pts":[[21.8,-6.0],[37.7,-6.0],[37.7,6.7],[21.8,6.7]]},
+{"type":"building","name":"A동","g":106,"rect":false,"floors":2,"roof":"hip","color":"#74503f","wall":"#f0a69c","win":"normal","band":"0","eave":1.6,"pts":[[43.9,-9.8],[53.4,0.5],[44.2,10.1],[34.7,1.1]]},
+{"type":"building","name":"A동","g":106,"rect":true,"floors":4,"roof":"flat","color":"#e4d3ae","wall":"#f0a69c","win":"round","band":"0","eave":0,"pts":[[33.0,-9.0],[36.4,-9.0],[36.4,-1.9],[33.0,-1.9]]},
+{"type":"building","name":"","g":0,"rect":false,"floors":3,"roof":"flat","color":"#8b929a","wall":"#a3b1b8","win":"none","band":"0","eave":0.3,"pts":[[37.7,-53.9],[55.6,-60.1],[56.2,-49.2],[38.1,-49.6]]},
+{"type":"building","name":"","g":0,"rect":false,"floors":1,"roof":"flat","color":"#e4d3ae","wall":"#ffffff","win":"normal","band":"0","eave":0.3,"pts":[[34.1,-67.5],[43.9,-69.0],[45.7,-58.9],[36.4,-57.3]]},
+{"type":"building","name":"","g":107,"rect":true,"floors":2,"roof":"gable","color":"#74503f","wall":"#f3ecdd","win":"normal","band":"0","eave":0.6,"pts":[[-42.0,9.7],[-20.9,9.7],[-20.9,31.8],[-42.0,31.8]]},
+{"type":"building","name":"","g":107,"rect":true,"floors":2,"roof":"gable","color":"#74503f","wall":"#f3ecdd","win":"normal","band":"0","eave":0.6,"pts":[[-42.5,33.6],[-22.0,33.6],[-22.0,46.0],[-42.5,46.0]]},
+{"type":"building","name":"","g":108,"rect":false,"floors":1,"roof":"gable","color":"#74503f","wall":"#f3ecdd","win":"normal","band":"0","eave":0.6,"pts":[[-60.7,-87.2],[-51.1,-81.8],[-61.8,-55.4],[-71.3,-62.1]]},
+{"type":"building","name":"","g":108,"rect":false,"floors":1,"roof":"gable","color":"#74503f","wall":"#f3ecdd","win":"normal","band":"0","eave":0.6,"pts":[[-49.8,-93.2],[-44.6,-89.8],[-50.6,-79.3],[-56.2,-84.2]]},
+{"type":"building","name":"부속기독학교","g":109,"rect":false,"floors":1,"roof":"gable","color":"#74503f","wall":"#f3ecdd","win":"normal","band":"0","eave":0.6,"pts":[[-163.9,33.6],[-140.0,52.3],[-143.7,59.1],[-168.8,41.1]]},
+{"type":"building","name":"부속기독학교","g":109,"rect":false,"floors":1,"roof":"gable","color":"#74503f","wall":"#f3ecdd","win":"normal","band":"0","eave":0.6,"pts":[[-176.1,43.7],[-168.8,40.4],[-160.2,56.1],[-170.3,57.9]]},
+{"type":"building","name":"","g":0,"rect":true,"floors":1,"roof":"flat","color":"#4d7cab","wall":"#ffffff","win":"none","band":"0","eave":0.2,"pts":[[56.2,20.9],[61.4,20.9],[61.4,33.6],[56.2,33.6]]},
+{"type":"building","name":"","g":0,"rect":true,"floors":1,"roof":"gable","color":"#8b929a","wall":"#f3ecdd","win":"normal","band":"0","eave":0.3,"pts":[[64.8,-25.5],[72.8,-25.5],[72.8,-19.9],[64.8,-19.9]]},
+{"type":"tree","size":15,"shape":"round","pts":[[37.1,-28.8]]},
+{"type":"tree","size":8,"shape":"round","pts":[[1.6,-49.6]]},
+{"type":"tree","size":8.5,"shape":"round","pts":[[5.1,-35.9]]},
+{"type":"tree","size":8,"shape":"round","pts":[[4.0,-22.5]]},
+{"type":"tree","size":5,"shape":"round","pts":[[10.9,-51.8]]},
+{"type":"tree","size":7,"shape":"round","pts":[[-40.5,-27.0]]},
+{"type":"tree","size":4,"shape":"round","pts":[[-9.4,-5.1]]},
+{"type":"tree","size":3,"shape":"round","pts":[[13.4,-17.2]]},
+{"type":"tree","size":4,"shape":"round","pts":[[56.4,-17.2]]},
+{"type":"tree","size":4,"shape":"round","pts":[[20.9,-57.4]]},
+{"type":"prop","what":"flag","rot":0,"pts":[[8.7,-7.9]]},
+{"type":"prop","what":"flag","rot":0,"pts":[[7.7,-4.9]]},
+{"type":"prop","what":"flag","rot":0,"pts":[[5.2,-3.1]]},
+{"type":"prop","what":"flag","rot":0,"pts":[[2.1,-3.1]]},
+{"type":"prop","what":"flag","rot":0,"pts":[[-0.4,-4.9]]},
+{"type":"prop","what":"flag","rot":0,"pts":[[-1.4,-7.9]]},
+{"type":"prop","what":"flag","rot":0,"pts":[[-0.4,-10.8]]},
+{"type":"prop","what":"flag","rot":0,"pts":[[2.1,-12.7]]},
+{"type":"prop","what":"flag","rot":0,"pts":[[5.2,-12.7]]},
+{"type":"prop","what":"flag","rot":0,"pts":[[7.7,-10.9]]},
+{"type":"prop","what":"bench","rot":130,"pts":[[0.3,-11.3]]},
+{"type":"prop","what":"bench","rot":230,"pts":[[7.0,-11.3]]},
+{"type":"prop","what":"bench","rot":0,"pts":[[27.4,-17.2]]},
+{"type":"prop","what":"bench","rot":0,"pts":[[33.0,-17.2]]},
+{"type":"prop","what":"bench","rot":0,"pts":[[28.3,-8.3]]},
+{"type":"prop","what":"swing","rot":90,"pts":[[14.9,-8.3]]},
+{"type":"prop","what":"swing","rot":0,"pts":[[24.2,9.3]]},
+{"type":"prop","what":"lamp","rot":0,"pts":[[26.1,-19.1]]},
+{"type":"prop","what":"lamp","rot":0,"pts":[[-3.8,-13.5]]},
+{"type":"prop","what":"lamp","rot":0,"pts":[[11.1,-13.5]]},
+{"type":"prop","what":"lamp","rot":0,"pts":[[-4.6,-54.6]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-72.5,23.9]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-72.5,26.9]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-72.5,29.9]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-72.5,36.1]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-72.5,40.7]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-72.5,43.5]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-72.5,46.7]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-72.5,53.8]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-72.5,56.6]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-72.5,62.2]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-85.0,-6.0]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-85.0,-3.8]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-85.0,0.7]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-85.0,3.3]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-85.0,7.4]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-85.0,12.1]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-73.8,-1.7]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-73.8,0.9]]},
+{"type":"prop","what":"car","rot":90,"pts":[[-73.8,11.2]]},
+{"type":"prop","what":"car","rot":0,"pts":[[-86.5,74.0]]},
+{"type":"prop","what":"car","rot":0,"pts":[[-84.2,74.0]]},
+{"type":"prop","what":"car","rot":0,"pts":[[-82.0,74.0]]},
+{"type":"prop","what":"car","rot":0,"pts":[[-77.3,74.0]]},
+{"type":"prop","what":"car","rot":0,"pts":[[-74.9,74.0]]},
+{"type":"prop","what":"car","rot":0,"pts":[[-88.0,86.0]]},
+{"type":"prop","what":"car","rot":0,"pts":[[-85.7,86.0]]},
+{"type":"prop","what":"car","rot":0,"pts":[[-81.1,86.0]]},
+{"type":"prop","what":"car","rot":45,"pts":[[-86.9,-95.0]]},
+{"type":"prop","what":"car","rot":45,"pts":[[-83.9,-93.2]]},
+{"type":"prop","what":"car","rot":45,"pts":[[-77.9,-74.1]]},
+{"type":"prop","what":"car","rot":45,"pts":[[-74.5,-77.5]]},
+{"type":"prop","what":"car","rot":45,"pts":[[-71.7,-79.9]]}]/*END*/;
+
+let items=[], bg={kind:'air',fade:100,photoW:200}, photo=null, photoSrc='', sel=null, tool='select', draft=null, areaKind='grass';
+let view={x:0,y:0,s:3}, hist=[], hi=-1, nid=1, three=null, last={color:COLORS[0],floors:2,roof:'gable',width:5,wall:WALLS[0],win:'normal',band:'0',eave:.6,what:'flag',rot:0};
+const cv=$('#cv'), cx=cv.getContext('2d');
+
+// ---------- 저장과 되돌리기 ----------
+const num=(v,a,b,d)=>{v=Number(v);return Number.isFinite(v)?Math.min(b,Math.max(a,v)):d};
+function clean(list){ if(!Array.isArray(list)) throw Error('형식'); return list.slice(0,5000).map(o=>{
+  if(!o||!['building','road','area','tree','label','prop'].includes(o.type)||!Array.isArray(o.pts)) return null;
+  const pts=o.pts.slice(0,500).map(p=>[num(p[0],-1e5,1e5,0),num(p[1],-1e5,1e5,0)]); const need={building:3,area:3,road:2,tree:1,label:1,prop:1}[o.type]; if(pts.length<need) return null;
+  const r={id:nid++,type:o.type,pts,name:String(o.name||'').slice(0,60)};
+  if(o.type==='building') Object.assign(r,{g:num(o.g,0,1e15,0),rect:!!o.rect&&pts.length===4,floors:num(o.floors,1,40,2),roof:['gable','hip'].includes(o.roof)?o.roof:'flat',wall:/^#[0-9a-f]{6}$/i.test(o.wall)?o.wall:WALLS[0],win:WINS.some(w=>w[0]===o.win)?o.win:'normal',band:o.band==='1'?'1':'0',eave:num(o.eave,0,3,.6),color:/^#[0-9a-f]{6}$/i.test(o.color)?o.color:COLORS[0]});
+  if(o.type==='road') r.width=num(o.width,1,40,5);
+  if(o.type==='area') r.kind=GROUND[o.kind]?o.kind:'grass';
+  if(o.type==='tree') Object.assign(r,{size:num(o.size,2,20,6),shape:o.shape==='cone'?'cone':'round'});
+  if(o.type==='prop') Object.assign(r,{what:PROPS.some(w=>w[0]===o.what)?o.what:'flag',rot:num(o.rot,0,360,0)});
+  if(o.type==='label') r.size=num(o.size,10,60,18);
+  return r;}).filter(Boolean); }
+function store(){ const d={items,bg,view}; try{localStorage.setItem(KEY,JSON.stringify({...d,photoSrc}))}catch(e){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}} }
+function commit(){ const s=JSON.stringify(items); if(s!==hist[hi]){hist=hist.slice(0,hi+1);hist.push(s);if(hist.length>150)hist.shift();hi=hist.length-1} store(); btns(); }
+function go(d){ if(hi+d<0||hi+d>=hist.length) return; hi+=d; items=JSON.parse(hist[hi]); draft=null; merging=false; if(!cur()) sel=null; refresh(); store(); btns(); if(three) build3D(); }
+function btns(){ $('#undo').disabled=hi<=0; $('#redo').disabled=hi>=hist.length-1; }
+const cur=()=>items.find(o=>o.id===sel);
+// 합친 건물은 같은 g 번호를 나눠 가져요. 이름, 층수, 색, 이동과 회전이 함께 바뀌어요.
+let merging=false;
+const mates=o=>o.g?items.filter(b=>b.g===o.g):[o], snap=o=>mates(o).map(b=>[b,JSON.parse(JSON.stringify(b.pts))]), allPts=o=>mates(o).flatMap(b=>b.pts), lead=o=>!o.g||mates(o)[0]===o;
+
+// ---------- 항공사진 ----------
+const cache=new Map();
+function tile(z,x,y){ const k=z+'/'+x+'/'+y; let t=cache.get(k); if(!t){ t=new Image(); t.crossOrigin='anonymous'; t.ok=false;
+  t.ready=new Promise(r=>{t.onload=()=>{t.ok=true;draw();r()};t.onerror=()=>{t.bad=true;r()}}); t.src=TILE(z,x,y); cache.set(k,t); if(cache.size>900) cache.delete(cache.keys().next().value);} return t; }
+function tileList(v,z){ const n=2**z,T=F/n,x0=(v.x-v.w/2/v.s)/F+OX,x1=(v.x+v.w/2/v.s)/F+OX,y0=(v.y-v.h/2/v.s)/F+OY,y1=(v.y+v.h/2/v.s)/F+OY,r=[];
+  for(let y=Math.floor(y0*n);y<=y1*n;y++) for(let x=Math.floor(x0*n);x<=x1*n;x++) r.push([x,y,(x/n-OX)*F,(y/n-OY)*F,T]); return r; }
+const zoomOf=v=>Math.max(5,Math.min(19,Math.ceil(Math.log2(v.s*F/256)-.35)));
+
+// ---------- 그리기 ----------
+const center=p=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const [x,y] of p){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}return[(x0+x1)/2,(y0+y1)/2]};
+function paint(c,v,o={}){
+  const S=(x,y)=>[(x-v.x)*v.s+v.w/2,(y-v.y)*v.s+v.h/2], path=(p,close)=>{c.beginPath();p.forEach((q,i)=>c[i?'lineTo':'moveTo'](...S(...q)));if(close)c.closePath()};
+  c.fillStyle=bg.kind==='none'&&o.ground?'#cfdfbd':'#fff'; c.fillRect(0,0,v.w,v.h); c.globalAlpha=bg.fade/100;
+  if(bg.kind==='air'){ const z=zoomOf(v); for(const [x,y,mx,my,T] of tileList(v,z)){ const [a,b]=S(mx,my),[a2,b2]=S(mx+T,my+T),t=tile(z,x,y); const X=Math.floor(a),Y=Math.floor(b),W=Math.ceil(a2)-X,H=Math.ceil(b2)-Y;
+      if(t.ok) c.drawImage(t,X,Y,W,H); else for(let d=1;d<5;d++){ const p=cache.get((z-d)+'/'+(x>>d)+'/'+(y>>d)); if(p&&p.ok){const k=256/2**d;c.drawImage(p,(x%2**d)*k,(y%2**d)*k,k,k,X,Y,W,H);break} } } }
+  if(bg.kind==='photo'&&photo){ const w=bg.photoW,h=w*photo.height/photo.width,[a,b]=S(-w/2,-h/2); c.drawImage(photo,a,b,w*v.s,h*v.s); }
+  c.globalAlpha=1; c.lineJoin=c.lineCap='round';
+  for(const a of items) if(a.type==='area'){ path(a.pts,1); c.globalAlpha=o.ground?.92:.7; c.fillStyle=GROUND[a.kind][1]; c.fill(); c.globalAlpha=1; }
+  for(const r of items) if(r.type==='road'){ path(r.pts); c.strokeStyle='#8d8878'; c.lineWidth=Math.max(2,(r.width+.7)*v.s); c.stroke(); c.strokeStyle='#efe9da'; c.lineWidth=Math.max(1,r.width*v.s); c.stroke(); }
+  if(o.ground) return;
+  for(const b of items) if(b.type==='building'&&b.g&&lead(b)){ const l=mates(b); c.save(); c.translate(3,4); c.fillStyle='rgba(20,30,25,.28)'; for(const q of l){path(q.pts,1);c.fill()} c.restore(); c.strokeStyle='#fff'; c.lineWidth=4; for(const q of l){path(q.pts,1);c.stroke()} for(const q of l){path(q.pts,1);c.fillStyle=q.color;c.fill()} c.strokeStyle='rgba(255,255,255,.65)'; c.lineWidth=1.5; for(const q of l){const g=ridge(q);if(g){path(g);c.stroke()}} }
+  for(const b of items) if(b.type==='building'&&!b.g){ c.save(); c.translate(3,4); path(b.pts,1); c.fillStyle='rgba(20,30,25,.28)'; c.fill(); c.restore(); path(b.pts,1); c.globalAlpha=.88; c.fillStyle=b.color; c.fill(); c.globalAlpha=1; c.strokeStyle='#fff'; c.lineWidth=2; c.stroke();
+    const g=ridge(b); if(g){ path(g); c.strokeStyle='rgba(255,255,255,.65)'; c.lineWidth=1.5; c.stroke(); } }
+  for(const t of items) if(t.type==='tree'){ const [a,b]=S(...t.pts[0]),r=Math.max(3,t.size/2*v.s); c.beginPath(); c.arc(a,b,r,0,7); c.fillStyle=t.shape==='cone'?'#2f6b45':'#4e9a4f'; c.fill(); c.strokeStyle='rgba(255,255,255,.75)'; c.lineWidth=1.2; c.stroke(); }
+  for(const t of items) if(t.type==='prop'){ const [a,b]=S(...t.pts[0]),k=Math.max(v.s,2.2),[w,h,f]={flag:[1.6,1.6,PCOL[t.id%6]],bench:[1.8,.7,'#8a6242'],swing:[2.6,1.6,'#fff'],lamp:[.9,.9,'#ffe28a'],car:[1.9,4.4,CARC[t.id%6]]}[t.what]; c.save(); c.translate(a,b); c.rotate(t.rot*Math.PI/180); c.beginPath(); if(t.what==='flag'||t.what==='lamp') c.arc(0,0,w/2*k,0,7); else c.rect(-w/2*k,-h/2*k,w*k,h*k); c.fillStyle=f; c.fill(); c.strokeStyle='#1f2a27'; c.lineWidth=1; c.stroke(); c.restore(); }
+  for(const t of items) if(t.name&&t.type!=='tree'&&t.type!=='prop'&&lead(t)){ const [a,b]=S(...(t.type==='road'?t.pts[Math.floor(t.pts.length/2)]:center(allPts(t)))); text(c,t.name,a,b,(t.type==='label'?t.size:14)*(o.k||1)); }
+}
+function text(c,s,x,y,size){ c.font=`700 ${size}px "Malgun Gothic",sans-serif`; c.textAlign='center'; c.textBaseline='middle'; c.lineWidth=size/3.5; c.strokeStyle='#fff'; c.lineJoin='round'; c.strokeText(s,x,y); c.fillStyle='#1f2a27'; c.fillText(s,x,y); }
+function ridge(b){ if(b.roof==='flat'||b.pts.length!==4) return null; const P=b.pts,m=(i,j)=>[(P[i][0]+P[j][0])/2,(P[i][1]+P[j][1])/2],d=(i,j)=>Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]),long=d(0,1)>=d(1,2); const R=long?[m(1,2),m(3,0)]:[m(0,1),m(2,3)]; if(b.roof!=='hip') return R; const L=Math.hypot(R[0][0]-R[1][0],R[0][1]-R[1][1])||1,t=Math.min(.5,(long?d(1,2):d(0,1))/2/L); return [[R[0][0]+(R[1][0]-R[0][0])*t,R[0][1]+(R[1][1]-R[0][1])*t],[R[1][0]+(R[0][0]-R[1][0])*t,R[1][1]+(R[0][1]-R[1][1])*t]]; }
+let queued=0;
+function draw(){ if(!queued) queued=requestAnimationFrame(()=>{queued=0;now()}); }
+const full=()=>({...view,w:cv.clientWidth,h:cv.clientHeight});
+const toS=p=>[(p[0]-view.x)*view.s+cv.clientWidth/2,(p[1]-view.y)*view.s+cv.clientHeight/2], toM=(x,y)=>[(x-cv.clientWidth/2)/view.s+view.x,(y-cv.clientHeight/2)/view.s+view.y];
+function handles(o){ const h=o.type==='tree'||o.type==='label'||o.type==='prop'?[]:o.pts.map((p,i)=>({i,p:toS(p)})); if(h.length){ const s=allPts(o).map(toS),c=center(s),top=Math.min(...s.map(p=>p[1])); h.push({i:'rot',p:[c[0],top-34],from:[c[0],top]}); } return h; }
+function now(){ const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight; if(!w||!h||three) return; if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  cx.setTransform(d,0,0,d,0,0); paint(cx,full());
+  const o=cur(); if(o) for(const b of mates(o)) if(b!==o){ cx.beginPath(); b.pts.map(toS).forEach((p,i)=>cx[i?'lineTo':'moveTo'](...p)); cx.closePath(); cx.strokeStyle='#ffd43b'; cx.lineWidth=3; cx.stroke(); }
+  if(o){ const s=o.pts.map(toS); cx.strokeStyle='#ffd43b'; cx.lineWidth=3; cx.beginPath(); if(s.length===1) cx.arc(...s[0],Math.max(14,(o.type==='tree'?o.size/2:0)*view.s+5),0,7); else{ s.forEach((p,i)=>cx[i?'lineTo':'moveTo'](...p)); if(o.type!=='road') cx.closePath(); } cx.stroke();
+    for(const k of handles(o)){ if(k.from){cx.beginPath();cx.moveTo(...k.from);cx.lineTo(...k.p);cx.lineWidth=2;cx.stroke()} cx.beginPath(); cx.arc(...k.p,k.i==='rot'?9:7,0,7); cx.fillStyle=k.i==='rot'?'#ffd43b':'#fff'; cx.fill(); cx.strokeStyle='#1f2a27'; cx.lineWidth=2; cx.stroke(); cx.strokeStyle='#ffd43b'; } }
+  if(draft){ const p=[...draft.pts]; if(draft.hover&&tool!=='rect') p.push(draft.hover); cx.beginPath(); p.map(toS).forEach((q,i)=>cx[i?'lineTo':'moveTo'](...q)); if(tool!=='road'&&p.length>2){cx.closePath();cx.fillStyle='rgba(255,212,59,.35)';cx.fill()} cx.strokeStyle='#ffd43b'; cx.lineWidth=3; cx.stroke(); if(tool!=='rect') for(const q of draft.pts){cx.beginPath();cx.arc(...toS(q),6,0,7);cx.fillStyle='#fff';cx.fill();cx.strokeStyle='#1f2a27';cx.lineWidth=2;cx.stroke()} }
+  let m=[1,2,5,10,20,50,100,200,500,1000,5000,1e5].find(v=>v*view.s>70); cx.fillStyle='rgba(255,255,255,.88)'; cx.fillRect(10,h-38,m*view.s+20,30); cx.fillStyle='#1f2a27'; cx.fillRect(20,h-16,m*view.s,3); cx.font='12px "Malgun Gothic",sans-serif'; cx.textAlign='left'; cx.textBaseline='alphabetic'; cx.fillText(m+'m',20,h-21); }
+
+// ---------- 고르기와 끌기 ----------
+const inside=(p,g)=>{let r=false;for(let i=0,j=g.length-1;i<g.length;j=i++) if((g[i][1]>p[1])!==(g[j][1]>p[1])&&p[0]<(g[j][0]-g[i][0])*(p[1]-g[i][1])/(g[j][1]-g[i][1])+g[i][0]) r=!r;return r};
+const seg=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)};
+function hit(p){ for(const t of ['label','prop','tree','building','road','area']) for(let i=items.length-1;i>=0;i--){ const o=items[i]; if(o.type!==t) continue;
+  if(t==='label'){ const w=Math.max(24,o.name.length*o.size*.5)/view.s; if(Math.abs(p[0]-o.pts[0][0])<w&&Math.abs(p[1]-o.pts[0][1])<o.size/view.s) return o; }
+  else if(t==='prop'){ if(Math.hypot(p[0]-o.pts[0][0],p[1]-o.pts[0][1])<Math.max(1.4,8/view.s)) return o; }
+  else if(t==='tree'){ if(Math.hypot(p[0]-o.pts[0][0],p[1]-o.pts[0][1])<Math.max(o.size/2,7/view.s)) return o; }
+  else if(t==='road'){ for(let k=1;k<o.pts.length;k++) if(seg(p,o.pts[k-1],o.pts[k])<Math.max(o.width/2,6/view.s)) return o; }
+  else if(inside(p,o.pts)) return o; } return null; }
+const near=(p,g,d)=>inside(p,g)||g.some((a,i)=>seg(p,a,g[(i+1)%g.length])<d);
+const ptr=new Map(); let drag=null;
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+function zoomAt(x,y,k){ const m=toM(x,y); view.s=Math.max(.15,Math.min(40,view.s*k)); view.x=m[0]-(x-cv.clientWidth/2)/view.s; view.y=m[1]-(y-cv.clientHeight/2)/view.s; draw(); lazyStore(); }
+let lz; const lazyStore=()=>{clearTimeout(lz);lz=setTimeout(store,400)};
+function add(o){ o.id=nid++; items.push(o); return o; }
+cv.addEventListener('pointerdown',e=>{ if(document.activeElement!==document.body) document.activeElement.blur(); try{cv.setPointerCapture(e.pointerId)}catch(_){} const s=pos(e),m=toM(...s); ptr.set(e.pointerId,s);
+  if(ptr.size===2){ if(drag&&drag.undo) drag.undo(); if(tool==='rect') draft=null; const [a,b]=[...ptr.values()]; drag={k:'pinch',d:Math.hypot(a[0]-b[0],a[1]-b[1]),c:[(a[0]+b[0])/2,(a[1]+b[1])/2]}; draw(); return; }
+  if(ptr.size>2) return;
+  const pan=()=>{drag={k:'pan',s,x:view.x,y:view.y}};
+  if(e.button) return pan();
+  if(tool==='select'){ const o=cur(); if(merging&&o){ const f=items.filter(b=>b.type==='building'&&!mates(o).includes(b)&&inside(m,b.pts)).pop(); if(f) merge(o,f); else pan(); return; } if(o){ const h=handles(o).reverse().find(h=>Math.hypot(h.p[0]-s[0],h.p[1]-s[1])<14); if(h){ const orig=JSON.parse(JSON.stringify(o.pts)); drag={k:h.i==='rot'?'rot':'pt',i:h.i,o,orig,list:snap(o),c:center(allPts(o)),m,undo(){this.list.forEach(([b,p])=>b.pts=p)}}; return; } }
+    const f=hit(m); sel=f?f.id:null; refresh(); if(f){ drag={k:'move',o:f,list:snap(f),m,s,undo(){this.list.forEach(([b,p])=>b.pts=p)}}; } else pan(); }
+  else if(tool==='rect'){ draft={pts:[m,m,m,m]}; drag={k:'rect',a:m}; }
+  else if(tool==='tree'){ const n=items.length; add(treeAt(m)); drag={k:'tree',p:m,undo(){items.length=n}}; draw(); }
+  else if(tool==='prop'){ const n=items.length; add({type:'prop',pts:[m],name:'',what:last.what,rot:last.rot}); drag={k:'prop',undo(){items.length=n}}; draw(); }
+  else if(tool==='label'){ drag={k:'label',m}; }
+  else drag={k:'click',m,s};
+});
+const treeAt=p=>({type:'tree',pts:[p],name:'',size:last.size||6,shape:last.shape||'round'});
+cv.addEventListener('pointermove',e=>{ const s=pos(e),m=toM(...s); if(ptr.has(e.pointerId)) ptr.set(e.pointerId,s);
+  if(!drag){ if(draft&&tool!=='rect'){draft.hover=m;draw()} cv.style.cursor=tool!=='select'?'crosshair':cur()&&handles(cur()).some(h=>Math.hypot(h.p[0]-s[0],h.p[1]-s[1])<14)?'pointer':hit(m)?'move':'grab'; return; }
+  const g=drag;
+  if(g.k==='pinch'&&ptr.size===2){ const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),c=[(a[0]+b[0])/2,(a[1]+b[1])/2]; view.x-=(c[0]-g.c[0])/view.s; view.y-=(c[1]-g.c[1])/view.s; zoomAt(...c,d/(g.d||1)); g.d=d; g.c=c; }
+  else if(g.k==='pan'){ view.x=g.x-(s[0]-g.s[0])/view.s; view.y=g.y-(s[1]-g.s[1])/view.s; }
+  else if(g.k==='move'){ if(!g.go&&Math.hypot(s[0]-g.s[0],s[1]-g.s[1])<4) return; g.go=1; g.list.forEach(([b,l])=>b.pts=l.map(p=>[p[0]+m[0]-g.m[0],p[1]+m[1]-g.m[1]])); }
+  else if(g.k==='rot'){ let a=Math.atan2(m[0]-g.c[0],g.c[1]-m[1])-Math.atan2(g.m[0]-g.c[0],g.c[1]-g.m[1]); if(e.shiftKey) a=Math.round(a/(Math.PI/12))*Math.PI/12; const C=Math.cos(a),N=Math.sin(a); g.list.forEach(([b,l])=>b.pts=l.map(([x,y])=>{x-=g.c[0];y-=g.c[1];return[g.c[0]+x*C-y*N,g.c[1]+x*N+y*C]})); }
+  else if(g.k==='pt'){ if(g.o.rect){ const q=g.orig,i=g.i,o=q[(i+2)%4],a=q[(i+1)%4],b=q[(i+3)%4],u=[a[0]-o[0],a[1]-o[1]],v=[b[0]-o[0],b[1]-o[1]],lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1,d=[m[0]-o[0],m[1]-o[1]],du=Math.max(1,(d[0]*u[0]+d[1]*u[1])/lu),dv=Math.max(1,(d[0]*v[0]+d[1]*v[1])/lv),n=[]; n[(i+2)%4]=o; n[(i+1)%4]=[o[0]+u[0]/lu*du,o[1]+u[1]/lu*du]; n[(i+3)%4]=[o[0]+v[0]/lv*dv,o[1]+v[1]/lv*dv]; n[i]=[n[(i+1)%4][0]+v[0]/lv*dv,n[(i+1)%4][1]+v[1]/lv*dv]; g.o.pts=n; size(); } else g.o.pts[g.i]=m; }
+  else if(g.k==='rect'){ const a=g.a; draft.pts=[a,[m[0],a[1]],m,[a[0],m[1]]]; }
+  else if(g.k==='tree'&&Math.hypot(m[0]-g.p[0],m[1]-g.p[1])>(last.size||6)*.9){ add(treeAt(m)); g.p=m; }
+  draw();
+});
+function up(e){ const had=ptr.delete(e.pointerId); if(!had||!drag) return; const g=drag; if(g.k==='pinch'){ if(!ptr.size) drag=null; return; } drag=null; const s=pos(e),m=toM(...s);
+  if(e.type==='pointercancel'){ if(g.undo) g.undo(); if(tool==='rect') draft=null; draw(); return; }
+  if(g.k==='rect'){ const p=draft.pts; draft=null; if(Math.abs(p[2][0]-p[0][0])>1&&Math.abs(p[2][1]-p[0][1])>1) made({type:'building',rect:true,pts:p,name:'',floors:last.floors,roof:last.roof,color:last.color,wall:last.wall,win:last.win,band:last.band,eave:last.eave}); }
+  else if(g.k==='label'){ made({type:'label',pts:[g.m],name:'새 글자',size:18}); const i=$('#props input'); if(i){i.focus();i.select()} }
+  else if(g.k==='click'){ if(Math.hypot(s[0]-g.s[0],s[1]-g.s[1])<12) point(g.m); }
+  else if(g.k==='pan') store(); else commit();
+  draw(); }
+cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(...pos(e),Math.exp(-Math.max(-240,Math.min(240,e.deltaY))*.0016))},{passive:false});
+function made(o){ add(o); sel=o.id; setTool('select'); commit(); }
+function point(m){ if(!draft) draft={pts:[]}; const s=toS(m),n=draft.pts.length,f=n&&toS(draft.pts[0]),l=n&&toS(draft.pts[n-1]);
+  if(tool!=='road'&&n>2&&Math.hypot(s[0]-f[0],s[1]-f[1])<14) return finish();
+  if(n&&Math.hypot(s[0]-l[0],s[1]-l[1])<6) return finish();
+  draft.pts.push(m); draft.hover=null; tip(); }
+function finish(){ if(!draft) return; const p=draft.pts,need=tool==='road'?2:3; if(p.length<need){tip(`점을 ${need}개 이상 찍어 주세요.`);return} draft=null;
+  if(tool==='road') made({type:'road',pts:p,name:'',width:last.width}); else if(tool==='area') made({type:'area',pts:p,name:'',kind:areaKind}); else made({type:'building',rect:false,pts:p,name:'',floors:last.floors,roof:'flat',color:last.color,wall:last.wall,win:last.win,band:last.band,eave:last.eave}); }
+
+// ---------- 화면 ----------
+$('#tools').innerHTML=TOOLS.map(t=>`<button data-t="${t[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${t[2]}</svg>${t[1]}</button>`).join('');
+$('#tools').onclick=e=>{const b=e.target.closest('button');if(b){if(three)close3D();setTool(b.dataset.t)}};
+function setTool(t){ tool=t; draft=null; merging=false; if(t!=='select') sel=null; refresh(); }
+function tip(msg){ $('#tipText').textContent=msg||(merging?'합칠 건물을 누르세요. 여러 개면 하나씩 이어서 합칠 수 있어요.':three?'끌면 돌고, 휠로 크기를 바꿔요. 오른쪽 버튼으로 끌면 옆으로 움직여요.':TOOLS.find(t=>t[0]===tool)[3]); const d=!three&&draft&&tool!=='rect'&&draft.pts.length; $('#done').classList.toggle('hide',!d); $('#cancel').classList.toggle('hide',!d&&!merging); }
+const field=(label,el)=>{const l=document.createElement('label');l.className='f';const s=document.createElement('span');s.textContent=label;l.append(s,el);return l};
+function input(o,k,type,at={}){ const i=document.createElement(at.opts?'select':'input'); if(at.opts) for(const [v,t] of at.opts) i.add(new Option(t,v)); else{ i.type=type; for(const a of ['min','max','step','placeholder','maxLength']) if(at[a]!=null) i[a]=at[a]; } i.value=o[k];
+  i.oninput=()=>{ let v=i.value; if(type==='number'||type==='range'){ if(v===''||!Number.isFinite(+v)) return; v=num(v,at.min,at.max,o[k]); } o[k]=v; if(o.g&&k==='name') mates(o).forEach(b=>b[k]=v); if(k!=='name') last[k]=v; if(at.after) at.after(); draw(); };
+  i.onchange=()=>{ i.value=o[k]; commit(); if(three) build3D(); }; return i; }
+function size(){ const o=cur(),e=$('#size'); if(!o||!e) return; const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]).toFixed(1); e.textContent=`크기: ${d(o.pts[0],o.pts[1])}m × ${d(o.pts[1],o.pts[2])}m`; }
+function refresh(){ document.querySelectorAll('#tools button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tool)); tip();
+  const P=$('#props'),o=cur(); P.replaceChildren(); const h=document.createElement('h2'),help=t=>{const p=document.createElement('p');p.className='help';p.textContent=t;P.append(p);return p}; P.append(h);
+  if(!o){ if(tool==='area'){ h.textContent='땅 종류'; const b={kind:areaKind}; const i=input(b,'kind','',{opts:Object.entries(GROUND).map(([k,v])=>[k,v[0]])}); i.onchange=()=>{areaKind=b.kind}; P.append(field('무엇을 그릴까요?',i)); help('숲으로 고르면 입체로 볼 때 나무가 저절로 채워져요.'); }
+    else if(tool==='prop'){ h.textContent='소품'; const a=input(last,'what','',{opts:PROPS}),b=input(last,'rot','range',{min:0,max:360}); a.onchange=b.onchange=null; P.append(field('무엇을 놓을까요?',a),field('방향',b)); }
+    else if(tool==='tree'){ h.textContent='나무'; last.size??=6; last.shape??='round'; const a=input(last,'size','range',{min:2,max:20}),b=input(last,'shape','',{opts:[['round','둥근 나무'],['cone','뾰족한 나무']]}); a.onchange=b.onchange=null; P.append(field('나무 크기',a),field('모양',b)); }
+    else{ h.textContent='그리는 순서'; help('1. 왼쪽에서 네모 건물을 골라 사진 속 지붕을 따라 끌어요.'); help('2. 노란 점으로 돌리고, 흰 점으로 크기를 맞춰요.'); help('3. 이름과 층수를 적고 입체로 보기를 눌러요.'); help('그린 내용은 이 브라우저에 저절로 저장돼요. 다른 컴퓨터로 옮기려면 작업 파일을 저장하세요.'); }
+    draw(); return; }
+  h.textContent={building:'건물',road:'길',area:'땅',tree:'나무',label:'글자',prop:'소품'}[o.type];
+  if(o.type!=='tree'&&o.type!=='prop') P.append(field(o.type==='label'?'내용':'이름',input(o,'name','text',{maxLength:60,placeholder:'예: A동'})));
+  if(o.type==='building'){ P.append(field('층수',input(o,'floors','number',{min:1,max:40}))); if(o.pts.length===4) P.append(field('지붕 모양',input(o,'roof','',{opts:ROOFS})));
+    const sw=(t,cs,ns,k)=>{ const w=document.createElement('div'); w.className='f'; w.innerHTML='<span></span><div class="sw"></div>'; w.firstChild.textContent=t; cs.forEach((c,i)=>{const b=document.createElement('button');b.style.background=c;b.setAttribute('aria-label',ns[i]);b.title=ns[i];b.setAttribute('aria-pressed',o[k]===c);b.onclick=()=>{last[k]=c;(k==='color'?mates(o):[o]).forEach(b=>b[k]=c);commit();refresh();if(three)build3D()};w.lastChild.append(b)}); P.append(w); };
+    sw('지붕 색',COLORS,ROOFN,'color'); sw('벽 색',WALLS,WALLN,'wall'); P.append(field('창문',input(o,'win','',{opts:WINS})),field('벽의 검은 띠',input(o,'band','',{opts:[['0','없음'],['1','있음']]}))); if(o.pts.length===4) P.append(field('처마 길이',input(o,'eave','range',{min:0,max:3,step:.1})));
+    if(o.rect){help('').id='size';size()}
+    const q=document.createElement('div'); q.className='row'; q.style.marginBottom='10px'; for(const [t,f] of [['다른 건물과 합치기',()=>{if(three)close3D();merging=true;tip()}],...(o.g?[['다시 나누기',split]]:[])]){const b=document.createElement('button');b.className='btn';b.textContent=t;b.onclick=f;q.append(b)} P.append(q); if(o.g) help('합친 건물이에요. 이름과 지붕 색은 함께 바뀌고, 나머지는 누른 부분만 바뀌어요.'); }
+  if(o.type==='road') P.append(field('폭 (m)',input(o,'width','number',{min:1,max:40,step:.5})));
+  if(o.type==='area') P.append(field('종류',input(o,'kind','',{opts:Object.entries(GROUND).map(([k,v])=>[k,v[0]])})));
+  if(o.type==='tree') P.append(field('크기',input(o,'size','range',{min:2,max:20})),field('모양',input(o,'shape','',{opts:[['round','둥근 나무'],['cone','뾰족한 나무']]})));
+  if(o.type==='prop') P.append(field('종류',input(o,'what','',{opts:PROPS})),field('방향',input(o,'rot','range',{min:0,max:360})));
+  if(o.type==='label') P.append(field('글자 크기',input(o,'size','range',{min:10,max:60})));
+  const r=document.createElement('div'); r.className='row'; for(const [t,f,c] of [['하나 더 만들기',dup,''],['지우기',del,'del']]){const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.onclick=f;r.append(b)} P.append(r); draw(); }
+function merge(a,b){ const l=[...mates(a),...mates(b)],g=Date.now(),name=a.name||b.name; for(const o of l){o.g=g;o.name=name} merging=false; commit(); refresh(); tip('합쳤어요. 이제 한 건물처럼 움직여요.'); }
+function split(){ const o=cur(); if(!o) return; mates(o).forEach(b=>{b.g=0;if(b!==o)b.name=''}); commit(); refresh(); if(three) build3D(); }
+function del(){ if(!cur()) return; const gone=mates(cur()); items=items.filter(o=>!gone.includes(o)); sel=null; commit(); refresh(); if(three) build3D(); }
+function dup(){ const o=cur(); if(!o) return; const g=o.g?Date.now():0; for(const b of mates(o)){ const n=JSON.parse(JSON.stringify(b)); n.pts=n.pts.map(p=>[p[0]+6,p[1]+6]); if(g) n.g=g; add(n); if(b===o) sel=n.id; } commit(); refresh(); if(three) build3D(); }
+$('#undo').onclick=()=>go(-1); $('#redo').onclick=()=>go(1); $('#done').onclick=finish; $('#cancel').onclick=()=>{draft=null;merging=false;tip();draw()};
+const zoomBtn=k=>{ if(three){three.dolly(k)} else zoomAt(cv.clientWidth/2,cv.clientHeight/2,k) };
+$('#zin').onclick=()=>zoomBtn(1.4); $('#zout').onclick=()=>zoomBtn(1/1.4); $('#home').onclick=()=>{ if(three){three.reset();return} view={x:0,y:0,s:Math.min(cv.clientWidth/190,cv.clientHeight/170)}; draw(); store(); };
+addEventListener('keydown',e=>{ if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const c=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
+  if(c&&k==='z'){e.preventDefault();go(e.shiftKey?1:-1)} else if(c&&k==='y'){e.preventDefault();go(1)} else if(c&&k==='d'){e.preventDefault();dup()} else if(c) return;
+  else if(k==='enter'&&draft){e.preventDefault();finish()} else if(k==='escape'){ if(merging){merging=false;tip()} else if(draft){draft=null;tip();draw()} else if(tool!=='select') setTool('select'); else{sel=null;refresh()} }
+  else if((k==='delete'||k==='backspace')){ if(draft&&draft.pts.length&&tool!=='rect'){draft.pts.pop();tip();draw()} else del() }
+  else if(k.startsWith('arrow')&&cur()&&!three){ e.preventDefault(); const d={arrowup:[0,-.5],arrowdown:[0,.5],arrowleft:[-.5,0],arrowright:[.5,0]}[k]; mates(cur()).forEach(b=>b.pts=b.pts.map(p=>[p[0]+d[0],p[1]+d[1]])); draw(); clearTimeout(nudge); nudge=setTimeout(commit,400); } });
+let nudge;
+// 배경
+function bgUI(){ $('#bgKind').value=bg.kind; $('#fade').value=bg.fade; $('#photoW').value=bg.photoW; $('#fadeBox').classList.toggle('hide',bg.kind==='none'); $('#photoBox').classList.toggle('hide',bg.kind!=='photo'); $('#credit').textContent=bg.kind==='air'?CREDIT:''; draw(); }
+function bgSet(){ bgUI(); store(); if(three) build3D(); }
+$('#bgKind').onchange=e=>{ if(e.target.value==='photo'&&!photo){ $('#filePhoto').click(); e.target.value=bg.kind; return; } bg.kind=e.target.value; bgSet(); };
+$('#fade').oninput=e=>{bg.fade=+e.target.value;draw()}; $('#fade').onchange=bgSet; $('#photoW').onchange=e=>{bg.photoW=num(e.target.value,5,5000,bg.photoW);bgSet()}; $('#photoPick').onclick=()=>$('#filePhoto').click();
+function loadPhoto(src){ return new Promise((r,j)=>{const i=new Image();i.onload=()=>{photo=i;photoSrc=src;r()};i.onerror=j;i.src=src}); }
+$('#filePhoto').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; try{ const u=URL.createObjectURL(f),i=new Image(); await new Promise((r,j)=>{i.onload=r;i.onerror=j;i.src=u}); const k=Math.min(1,2400/Math.max(i.width,i.height)),c=document.createElement('canvas'); c.width=i.width*k; c.height=i.height*k; c.getContext('2d').drawImage(i,0,0,c.width,c.height); URL.revokeObjectURL(u); await loadPhoto(c.toDataURL('image/jpeg',.85)); bg.kind='photo'; bgSet(); }catch(_){ tip('이 사진은 열 수 없어요. JPG나 PNG 파일을 골라 주세요.'); } };
+// 파일
+function down(href,name){ const a=document.createElement('a'); a.href=href; a.download=name; a.click(); }
+const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`};
+$('#save').onclick=()=>{ const u=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,items,bg,view,photoSrc})],{type:'application/json'})); down(u,`조감도_${stamp()}.json`); setTimeout(()=>URL.revokeObjectURL(u),5000); };
+$('#open').onclick=()=>$('#fileOpen').click();
+async function load(d){ const n=clean(d.items); items=n; sel=null; draft=null; const b=d.bg||{}; bg={kind:['air','photo','none'].includes(b.kind)?b.kind:'air',fade:num(b.fade,10,100,100),photoW:num(b.photoW,5,5000,200)}; const v=d.view||{}; view={x:num(v.x,-1e5,1e5,0),y:num(v.y,-1e5,1e5,0),s:num(v.s,.15,40,3)}; photo=null; photoSrc=''; if(typeof d.photoSrc==='string'&&d.photoSrc.startsWith('data:image/')) await loadPhoto(d.photoSrc).catch(()=>{}); if(bg.kind==='photo'&&!photo) bg.kind='air'; }
+$('#fileOpen').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; try{ await load(JSON.parse(await f.text())); commit(); bgUI(); refresh(); if(three) build3D(); }catch(_){ tip('조감도 작업 파일이 아니에요. 이 페이지에서 저장한 .json 파일을 골라 주세요.'); } };
+$('#sample').onclick=()=>{ items=clean(SAMPLE); sel=null; draft=null; merging=false; commit(); if(three) build3D(); else $('#home').onclick(); refresh(); tip('기본 그림을 불러왔어요. 되돌리기를 누르면 그리던 그림으로 돌아가요.'); };
+$('#clear').onclick=()=>{ if(three) close3D(); items=[]; sel=null; commit(); setTool('select'); tip('모두 지웠어요. 되돌리기를 누르면 다시 나와요.'); };
+function creditOn(c,w,h){ if(bg.kind!=='air') return; const s=Math.max(12,w/110); c.font=s+'px "Malgun Gothic",sans-serif'; c.textAlign='right'; c.textBaseline='bottom'; const t=CREDIT,tw=c.measureText(t).width; c.fillStyle='rgba(255,255,255,.85)'; c.fillRect(w-tw-s*1.4,h-s*1.8,tw+s*1.4,s*1.8); c.fillStyle='#1f2a27'; c.fillText(t,w-s*.7,h-s*.35); }
+$('#png').onclick=async()=>{ const c=document.createElement('canvas'),x=c.getContext('2d'); if(three){ three.shot(c,x); }
+  else{ const k=2,v=full(); v.w*=k; v.h*=k; v.s*=k; c.width=v.w; c.height=v.h; if(bg.kind==='air') await Promise.all(tileList(v,zoomOf(v)).map(t=>tile(zoomOf(v),t[0],t[1]).ready)); paint(x,v,{k}); }
+  creditOn(x,c.width,c.height); c.toBlob(b=>{ if(!b){tip('그림을 만들지 못했어요. 다시 눌러 주세요.');return} const u=URL.createObjectURL(b); down(u,`조감도_${stamp()}.png`); setTimeout(()=>URL.revokeObjectURL(u),5000); }); };
+
+// ---------- 입체 보기 ----------
+let opening=false;
+$('#mode').onclick=()=>three?close3D():open3D();
+function close3D(){ three.dispose(); three=null; $('#three').style.display='none'; $('#three').replaceChildren(); cv.style.display=''; $('#mode').textContent='입체로 보기'; refresh(); }
+async function open3D(){ if(opening) return; opening=true; $('#mode').disabled=true; tip('입체 조감도를 만들고 있어요.');
+  try{ const T=await import('three'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js'); draft=null; if(tool!=='select') setTool('select');
+    const box=$('#three'); box.style.display='block'; cv.style.display='none';
+    const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setPixelRatio(Math.min(2,devicePixelRatio||1)); r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap; box.append(r.domElement);
+    const sc=new T.Scene(); sc.background=new T.Color('#cfe4ee'); const cam=new T.PerspectiveCamera(38,1,1,6000),oc=new OrbitControls(cam,r.domElement); oc.maxPolarAngle=1.5; oc.enableDamping=true;
+    sc.add(new T.HemisphereLight('#ffffff','#9aa88a',1.6)); const sun=new T.DirectionalLight('#fff3dc',2.1); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096); sun.shadow.bias=-.0005; sun.shadow.normalBias=.4; sc.add(sun,sun.target);
+    const grp=new T.Group(); sc.add(grp); let alive=true,area=null;
+    const fit=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}; const ro=new ResizeObserver(fit); ro.observe(box); fit();
+    three={T,grp,sun,gen:0,shot(c,x){const w=box.clientWidth,h=box.clientHeight,p=r.getPixelRatio();r.setPixelRatio(Math.min(4,2400/w));r.setSize(w,h);r.render(sc,cam);c.width=r.domElement.width;c.height=r.domElement.height;x.drawImage(r.domElement,0,0);r.setPixelRatio(p);r.setSize(w,h);r.render(sc,cam)},setArea(a){const first=!area;area=a;if(first)this.reset()},
+      look(x,y,z,tx,ty,tz){oc.target.set(tx,ty,tz);cam.position.set(x,y,z);oc.update()},reset(){const area=focus(),d=area.size*1.02;oc.target.set(area.x,0,area.y);cam.position.set(area.x-d*.25,d*.62,area.y+d*.78);oc.update()},
+      dolly(k){cam.position.sub(oc.target).multiplyScalar(1/k).add(oc.target)}, dispose(){alive=false;ro.disconnect();empty();oc.dispose();r.dispose();r.forceContextLoss()}};
+    (function loop(){if(!alive)return;requestAnimationFrame(loop);oc.update();r.render(sc,cam)})();
+    await build3D(); if(three){$('#mode').textContent='평면에서 고치기';refresh();}
+  }catch(e){ console.error(e); if(three) close3D(); cv.style.display=''; $('#three').style.display='none'; tip('입체 보기를 열지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'); }
+  opening=false; $('#mode').disabled=false; }
+function empty(){ three.grp.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.material) for(const m of [].concat(o.material)){ if(m.map) m.map.dispose(); m.dispose(); } }); three.grp.clear(); }
+function rng(s){ return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+async function build3D(){ const gen=++three.gen,T=three.T; let all=items.flatMap(o=>o.pts); if(!all.length) all=[[-60,-60],[60,60]]; const c=center(all); let sz=140; for(const p of all) sz=Math.max(sz,2*Math.abs(p[0]-c[0])+50,2*Math.abs(p[1]-c[1])+50); sz=Math.min(sz,1500);
+  const N=sz>500?4096:2048,v={x:c[0],y:c[1],s:N/sz,w:N,h:N},g=document.createElement('canvas'); g.width=g.height=N; if(bg.kind==='air') await Promise.race([Promise.all(tileList(v,zoomOf(v)).map(t=>tile(zoomOf(v),t[0],t[1]).ready)),new Promise(r=>setTimeout(r,12000))]);
+  if(!three||three.gen!==gen) return; paint(g.getContext('2d'),v,{ground:true}); empty(); const G=three.grp;
+  const tx=new T.CanvasTexture(g); tx.colorSpace=T.SRGBColorSpace; tx.anisotropy=8; const gm=new T.Mesh(new T.PlaneGeometry(sz,sz),new T.MeshLambertMaterial({map:tx})); gm.rotation.x=-Math.PI/2; gm.position.set(c[0],0,c[1]); gm.receiveShadow=true; G.add(gm);
+  const base=new T.Mesh(new T.BoxGeometry(sz,6,sz),new T.MeshLambertMaterial({color:'#8a765c'})); base.position.set(c[0],-3.05,c[1]); G.add(base);
+  const S=three.sun,R=sz*.75; S.position.set(c[0]-sz*.5,sz*.8,c[1]+sz*.35); S.target.position.set(c[0],0,c[1]); Object.assign(S.shadow.camera,{left:-R,right:R,top:R,bottom:-R,near:1,far:sz*2.2}); S.shadow.camera.updateProjectionMatrix();
+  const walls=new Map(),wall=o=>{ const key=o.wall+o.win+o.band; if(walls.has(key)) return walls.get(key); const wc=document.createElement('canvas'); wc.width=wc.height=128; const w=wc.getContext('2d'),R=(c,...a)=>{w.fillStyle=c;w.fillRect(...a)}; R(o.wall,0,0,128,128);
+    if(o.win==='normal'){ if(o.band==='1') R('#a8434a',34,30,60,84); else R('rgba(255,255,255,.85)',32,28,64,62); R('#33413f',35,31,58,54); R('#6f9490',39,35,23,46); R('#7fa5a0',66,35,23,46); }
+    if(o.win==='round'){ w.beginPath(); w.arc(64,62,27,0,7); w.fillStyle='#33413f'; w.fill(); w.beginPath(); w.arc(64,62,22,0,7); w.fillStyle='#7fa5a0'; w.fill(); R('#33413f',62,38,4,48); R('#33413f',40,60,48,4); }
+    if(o.win==='glass'){ R('#33413f',8,0,112,128); for(let i=0;i<3;i++) for(let j=0;j<3;j++) R((i+j)%2?'#6f9f9a':'#5f8d8c',12+i*36,4+j*42,32,37); }
+    if(o.band==='1') R('#454c50',0,0,128,17); else R('rgba(60,40,30,.13)',0,122,128,6);
+    const t=new T.CanvasTexture(wc); t.wrapS=t.wrapT=T.RepeatWrapping; t.colorSpace=T.SRGBColorSpace; t.anisotropy=8; const m=new T.MeshLambertMaterial({map:t,emissive:'#3a352d',side:T.DoubleSide}); walls.set(key,m); return m; };
+  const label=(s,x,y,z,size)=>{ const m=document.createElement('canvas'),k=m.getContext('2d'),f=56; k.font=`700 ${f}px "Malgun Gothic",sans-serif`; m.width=Math.ceil(k.measureText(s).width)+40; m.height=84; text(k,s,m.width/2,43,f); const t=new T.CanvasTexture(m); t.colorSpace=T.SRGBColorSpace; const p=new T.Sprite(new T.SpriteMaterial({map:t,depthTest:false,sizeAttenuation:false})); const h=.026*size/18; p.scale.set(h*m.width/m.height,h,1); p.position.set(x,y,z); p.renderOrder=9; G.add(p); };
+  const prop=o=>{ const q=new T.Group(),bx=(c,w,h,d,x,y,z,rx=0)=>{const e=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshLambertMaterial({color:c}));e.position.set(x,y,z);e.rotation.x=rx;e.castShadow=e.receiveShadow=true;q.add(e)}; q.position.set(o.pts[0][0],0,o.pts[0][1]); q.rotation.y=-o.rot*Math.PI/180;
+    if(o.what==='flag'){ const n=o.id; bx('#d8dcde',.14,8.4,.14,0,4.2,0); for(let i=0;i<3;i++) bx(PCOL[(n+i*(n%2?1:2))%6],2.3,.5,.05,1.2,8-.5*i,0); }
+    if(o.what==='bench'){ bx('#8a6242',1.8,.1,.55,0,.5,0); bx('#8a6242',1.8,.5,.08,0,.85,-.28); bx('#54422f',.1,.5,.5,-.75,.25,0); bx('#54422f',.1,.5,.5,.75,.25,0); }
+    if(o.what==='swing'){ const c='#f7f7f3'; bx(c,3,.12,1.7,0,2.5,0); for(const x of [-1.3,1.3]) for(const z of [-.4,.4]) bx(c,.13,2.5,.13,x,1.25,z*1.2,-z*.35); bx(c,1.9,.1,.6,0,.7,0); bx(c,1.9,.6,.08,0,1,-.3); }
+    if(o.what==='lamp'){ bx('#33383a',.12,3.4,.12,0,1.7,0); bx('#fff2bd',.4,.5,.4,0,3.5,0); }
+    if(o.what==='car'){ const c=CARC[o.id%6]; bx(c,1.85,.75,4.4,0,.7,0); bx('#39464d',1.6,.6,2.3,0,1.35,.15); bx(c,1.55,.08,2,0,1.68,.15); bx('#222',1.95,.45,.6,0,.32,1.4); bx('#222',1.95,.45,.6,0,.32,-1.4); }
+    G.add(q); };
+  const trees=[];
+  for(const o of items){ const m=center(o.pts);
+    if(o.type==='building'){ const H=o.floors*3.2,pos=[],uv=[],P=o.pts.reduce((a,p,i)=>{const q=o.pts[(i+1)%o.pts.length];return a+p[0]*q[1]-q[0]*p[1]},0)>0?[...o.pts].reverse():o.pts; P.forEach((a,i)=>{const b=P[(i+1)%P.length],u=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/3.4));pos.push(a[0],0,a[1],b[0],0,b[1],b[0],H,b[1],a[0],0,a[1],b[0],H,b[1],a[0],H,a[1]);uv.push(0,0,u,0,u,o.floors,0,0,u,o.floors,0,o.floors)});
+      const up=p=>{for(let i=0;i<p.length;i+=9){const n=(p[i+5]-p[i+2])*(p[i+6]-p[i])-(p[i+3]-p[i])*(p[i+8]-p[i+2]);if(n<0){const t=p.slice(i+3,i+6);p.splice(i+3,6,...p.slice(i+6,i+9),...t)}}return p};
+      const mk=(p,uvs,mat)=>{const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(p,3));if(uvs)q.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));q.computeVertexNormals();const e=new T.Mesh(q,mat);e.castShadow=e.receiveShadow=true;G.add(e)};
+      mk(pos,uv,wall(o));
+      const rm=new T.MeshLambertMaterial({color:o.color,side:T.DoubleSide}),rg=ridge({roof:o.roof,pts:P}); let top=H;
+      if(rg){ const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),long=d(P[0],P[1])>=d(P[1],P[2]),q=long?[P[0],P[1],P[2],P[3]]:[P[1],P[2],P[3],P[0]],[r1,r2]=long?[rg[0],rg[1]]:[rg[1],rg[0]],span=Math.min(d(P[0],P[1]),d(P[1],P[2])),len=Math.max(d(P[0],P[1]),d(P[1],P[2])); top=H+Math.min(5,Math.max(.9,span*(o.roof==='hip'?.2:.28)));
+        const kl=1+2*o.eave/len,ks=1+2*o.eave/span,ax=[(q[1][0]-q[0][0])/d(q[0],q[1]),(q[1][1]-q[0][1])/d(q[0],q[1])],grow=p=>{const x=p[0]-m[0],y=p[1]-m[1],l=x*ax[0]+y*ax[1],X=x-l*ax[0],Y=y-l*ax[1];return[m[0]+l*ax[0]*kl+X*ks,m[1]+l*ax[1]*kl+Y*ks]};
+        const E=q.map(grow),e=E.map(p=>[p[0],H-.1,p[1]]),A2=o.roof==='hip'?r1:grow(r1),B2=o.roof==='hip'?r2:grow(r2),A=[A2[0],top,A2[1]],B=[B2[0],top,B2[1]];
+        const faces=[...e[0],...e[1],...A,...e[2],...e[3],...B]; if(d(A2,B2)>.05) faces.push(...e[0],...A,...B,...e[2],...B,...A); if(o.roof==='hip') faces.push(...e[1],...e[2],...A,...e[3],...e[0],...B); mk(up(faces),null,rm);
+        if(o.roof==='hip'){ const lo=E.map(p=>[p[0],H-.5,p[1]]),fa=[]; e.forEach((p,i)=>{const n=(i+1)%4;fa.push(...p,...lo[n],...e[n],...p,...lo[i],...lo[n])}); fa.push(...lo[0],...lo[1],...lo[2],...lo[0],...lo[2],...lo[3]); mk(fa,null,new T.MeshLambertMaterial({color:o.band==='1'?'#454c50':'#8a4a44',side:T.DoubleSide})); }
+        else mk([q[1][0],H,q[1][1],q[2][0],H,q[2][1],r1[0],top,r1[1],q[3][0],H,q[3][1],q[0][0],H,q[0][1],r2[0],top,r2[1]],null,new T.MeshLambertMaterial({color:o.wall,emissive:'#3a352d',side:T.DoubleSide})); }
+      else{ const f=T.ShapeUtils.triangulateShape(P.map(p=>new T.Vector2(...p)),[]),z=[]; f.forEach(t=>t.forEach(i=>z.push(P[i][0],H,P[i][1]))); mk(up(z),null,rm); }
+      if(o.name&&lead(o)){ const q=center(allPts(o)); label(o.name,q[0],top+4,q[1],18); } }
+    else if(o.type==='prop') prop(o);
+    else if(o.type==='tree') trees.push([...o.pts[0],o.size,o.shape]);
+    else if(o.type==='area'&&o.kind==='forest'){ const r=rng(o.id*7919+13),xs=o.pts.map(p=>p[0]),ys=o.pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),W=Math.max(...xs)-x0,Hh=Math.max(...ys)-y0,n=Math.min(2500,W*Hh/26); for(let i=0;i<n;i++){const p=[x0+r()*W,y0+r()*Hh],s=5+r()*4,sh=r()<.35?'cone':'round'; if(inside(p,o.pts)&&!items.some(b=>(b.type==='building'||(b.type==='area'&&b.kind!=='forest'))&&near(p,b.pts,2.5)||b.type==='road'&&b.pts.some((a,i)=>i&&seg(p,b.pts[i-1],a)<b.width/2+2.5))) trees.push([...p,s,sh]);} if(o.name) label(o.name,m[0],12,m[1],16); }
+    else if(o.name) label(o.name,...(o.type==='road'?[o.pts[Math.floor(o.pts.length/2)][0],2,o.pts[Math.floor(o.pts.length/2)][1]]:[m[0],2,m[1]]),o.type==='label'?o.size:16); }
+  const M=new T.Matrix4(),q0=new T.Quaternion(),col=new T.Color(),inst=(geo,mat,list,f)=>{ if(!list.length) return; const e=new T.InstancedMesh(geo,mat,list.length); list.forEach((t,i)=>{f(t,M);e.setMatrixAt(i,M);if(mat.userData.leaf){const k=((Math.abs(t[0]*13.7+t[1]*7.3))%1)*.1;e.setColorAt(i,col.setHSL(.3+k*.3,.38,.19+k*.9))}}); e.castShadow=e.receiveShadow=true; e.frustumCulled=false; G.add(e); };
+  const leaf=()=>{const m=new T.MeshLambertMaterial();m.userData.leaf=1;return m},put=(t,y,sx,sy)=>M.compose(new T.Vector3(t[0],y,t[1]),q0,new T.Vector3(sx,sy,sx));
+  inst(new T.CylinderGeometry(.06,.09,1,6),new T.MeshLambertMaterial({color:'#7a5a40'}),trees,t=>put(t,t[2]*.22,t[2],t[2]*.45));
+  inst(new T.IcosahedronGeometry(.5,1),leaf(),trees.filter(t=>t[3]==='round'),t=>put(t,t[2]*.72,t[2],t[2]*.9)); inst(new T.ConeGeometry(.42,1.2,8),leaf(),trees.filter(t=>t[3]==='cone'),t=>put(t,t[2]*.85,t[2],t[2]));
+  three.setArea({x:c[0],y:c[1],size:sz}); }
+// 처음 볼 곳: 건물이 가장 많이 모인 자리
+function focus(){ const l=items.filter(o=>o.type==='building').map(o=>center(o.pts)); if(!l.length) return {x:0,y:0,size:140}; const md=a=>a.sort((p,q)=>p-q)[a.length>>1],x=md(l.map(p=>p[0])),y=md(l.map(p=>p[1])); return {x,y,size:Math.max(80,Math.min(1200,md(l.map(p=>Math.hypot(p[0]-x,p[1]-y)))*3.6))}; }
+
+// ---------- 시작 ----------
+(async()=>{ let d=null; try{d=JSON.parse(localStorage.getItem(KEY))}catch(_){} let ok=false; if(d) try{await load(d);ok=true}catch(_){}
+  if(!ok){ items=clean(SAMPLE); view={x:0,y:0,s:Math.min(cv.clientWidth/190,cv.clientHeight/170)}; }
+  commit(); bgUI(); refresh(); new ResizeObserver(draw).observe($('#stage')); })();
+</script>
+</body>
+</html>
