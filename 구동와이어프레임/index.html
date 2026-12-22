@@ -347,6 +347,15 @@ label.chip:has(input:checked){background:var(--cam);border-color:var(--cam);colo
 .nav.adm button.on svg{fill:rgba(37,99,235,.12)}
 .admbar{background:var(--pl);color:#1D4ED8}
 .admbar .tag{color:#1D4ED8}
+/* 관리자 모드: 이전 시안처럼 회색 톤으로 구분 (진한 회색 띠·메뉴 + 귤색 강조) */
+#app.admin{--cam:#3D434D;--pl:#E6E8EB;--bg:#F1F2F4;--g5:#F1F2F4;--g4:#E8EAED;--g3:#D9DCE1}
+#app.admin .admbar{background:#2B2F36;color:#fff}
+#app.admin .admbar .tag{color:#F6BE6A}
+#app.admin .admbar .sw.on{background:#F6BE6A}
+#app.admin .nav.adm{background:#2B2F36;border-top-color:#2B2F36}
+#app.admin .nav.adm button{color:#9AA1AC}
+#app.admin .nav.adm button.on{color:#F6BE6A}
+#app.admin .nav.adm button.on svg{fill:rgba(246,190,106,.18)}
 .qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .qgrid .qt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px 12px;background:#fff;border:1px solid var(--g3);border-radius:16px;font-size:13px;font-weight:600;color:var(--ink);min-height:92px}
 .qgrid .qt i{width:44px;height:44px;border-radius:14px;background:var(--pl);color:var(--cam);display:flex;align-items:center;justify-content:center}
@@ -581,7 +590,7 @@ async function addRepairLive(d){
   const r = mapRepair(res[0], []); S.repairs.unshift(r); return r;
 }
 function setModeUi(){
-  const forced = (() => { try { return localStorage.getItem('uofn-demo') === '1'; } catch (e) { return false; } })();
+  const forced = new URLSearchParams(location.search).get('demo') === '1' || (() => { try { return localStorage.getItem('uofn-demo') === '1'; } catch (e) { return false; } })();
   const box = document.getElementById('modeBox'), note = document.getElementById('noteBox');
   document.getElementById('gRoles').style.display = LIVE ? 'none' : '';
   document.getElementById('gJump').style.display = LIVE ? 'none' : '';
@@ -595,6 +604,8 @@ function setModeUi(){
 async function boot(){
   LIVE = false;
   let forced = false; try { forced = localStorage.getItem('uofn-demo') === '1'; } catch (e) {}
+  /* 발표 슬라이드에 넣을 때: 주소 끝 ?demo=1 → 기억하지 않고 이번만 시연 모드(가짜 데이터) */
+  if (new URLSearchParams(location.search).get('demo') === '1') forced = true;
   if (!forced) { try { await sb('/rest/v1/guestrooms?select=id&limit=1', {anon:true}); LIVE = true; } catch (e) { LIVE = false; } }
   S = seed();
   if (LIVE) {
@@ -1660,6 +1671,7 @@ function render(top){
   const sc0 = app.querySelector('.scroll'); const keep = top ? 0 : (sc0 ? sc0.scrollTop : 0);
   app.innerHTML = (V[v]() + nav());
   app.classList.toggle('nopad', v === 'splash');
+  app.classList.toggle('admin', !!S.admin);
   const sc = app.querySelector('.scroll'); if (sc) sc.scrollTop = keep;
   applyEdits(); applyLang(); trScan();
   document.querySelectorAll('#roles button').forEach(b => b.classList.toggle('on', b.dataset.role === S.role));

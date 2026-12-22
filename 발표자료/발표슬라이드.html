@@ -66,6 +66,24 @@ h1{font-size:112px;line-height:1.18;font-weight:800;letter-spacing:-.03em;margin
 .dt .press span{font-size:30px;color:#fff;background:#E09A1F;padding:4px 16px;border-radius:999px}
 .dt p{font-size:48px;line-height:1.45;color:var(--sub);margin-top:34px;word-break:keep-all}
 .dt p b{color:var(--pri)}
+/* 실제 앱으로 시연: 휴대폰 틀 안에 배포된 앱을 그대로 띄워요 */
+.livebar{margin-left:auto;display:flex;gap:12px}
+.lb{font:700 28px Pretendard,'Malgun Gothic',sans-serif;color:var(--sub);background:#fff;border:2px solid var(--line);padding:10px 24px;border-radius:999px;cursor:pointer}
+.lb.on{color:#fff;background:#16A34A;border-color:#16A34A}
+#reloadApp{display:none}
+body.live #reloadApp{display:inline-block}
+.liveshot{display:none;position:absolute;left:0;top:0;width:313px;height:668px;background:#fff;border:4px solid var(--ink);border-radius:44px;overflow:hidden;box-shadow:0 20px 60px rgba(23,43,77,.2);z-index:2}
+.liveshot iframe{position:absolute;left:0;top:0;width:375px;height:812px;border:0;transform:scale(.8128);transform-origin:0 0}
+.liveshot .wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--mute);text-align:center;line-height:1.5}
+body.live .liveshot{display:block}
+body.live .s3 .shot{visibility:hidden}
+body.live.playing .liveshot{display:none}
+body.live.playing .s3 .shot{visibility:visible}
+.s3 .hint{display:none;position:absolute;left:-40px;top:680px;width:393px;text-align:center;font-size:22px;color:var(--mute)}
+body.live .s3 .hint{display:block}
+body.live.playing .s3 .hint{display:none}
+#toast{position:absolute;left:50%;top:40px;transform:translateX(-50%);background:#172B4D;color:#fff;font-size:30px;font-weight:600;padding:14px 30px;border-radius:16px;z-index:7;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
 /* 음성과 함께 재생 */
 #cap{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);max-width:1640px;background:rgba(14,26,46,.9);color:#fff;font-size:46px;font-weight:600;line-height:1.35;padding:16px 38px;border-radius:20px;text-align:center;word-break:keep-all;opacity:0;transition:opacity .2s;z-index:6;pointer-events:none}
 #cap.on{opacity:1}
@@ -101,8 +119,11 @@ body.playing .foot,body.playing .help{visibility:hidden}
     <span class="tag">3 · 시연 <span class="time">45초</span></span>
     <div class="chips">
       <span class="chip">① 게스트 예약</span><span class="chip">② 수리 요청</span><span class="chip">③ 식사 신청</span><span class="chip">④ 관리자 처리</span>
+      <span class="livebar"><button type="button" class="lb" id="reloadApp">↻ 앱 처음 화면</button><button type="button" class="lb" id="liveBtn">● 실제 앱으로 시연</button></span>
     </div>
     <div class="demo">
+      <div class="liveshot" id="liveShot"><span class="wait">앱을 불러오는 중…</span><iframe id="appFrame" title="제주열방대학 앱 (시연 모드)" loading="eager"></iframe></div>
+      <div class="hint">앱 바깥을 누르면 다음 단계로</div>
       <div class="dp" data-step="1" data-only>
         <div class="shot"><span class="ph">사진 자리<br>시연캡처/01_게스트예약.jpg</span><img src="시연캡처/01_게스트예약.jpg" alt="" onerror="this.remove()"><i class="tap" style="left:50%;top:86%"></i></div>
         <div class="dt"><div class="no">1</div><h2>로그인 없이 단체 예약</h2><div class="press"><span>누를 곳</span>「예약 요청하기」 버튼</div><p>신청이 끝나면 <b>「예약 요청이 접수됐어요」</b> 화면이 나와요.</p></div>
@@ -142,7 +163,8 @@ body.playing .foot,body.playing .help{visibility:hidden}
   </section>
 
   <div id="cap"></div>
-  <div class="help">→ 또는 클릭: 하나씩 · ← 되돌리기 · F 전체 화면 · P 음성 재생</div>
+  <div id="toast"></div>
+  <div class="help">→ 또는 클릭: 하나씩 · ← 되돌리기 · F 전체 화면 · P 음성 재생 · 3장: 앱 바깥을 누르면 다음</div>
 </div>
 
 <script>
@@ -276,6 +298,30 @@ async function autoplay(){
 }
 playBtn.addEventListener('click', e => { e.stopPropagation(); autoplay(); playBtn.blur(); });
 stage.addEventListener('click', () => { if (!playing) next(); });
+
+/* 실제 앱으로 시연: 기본은 켬. 인터넷이 없거나 10초 안에 안 열리면 캡처 사진으로 바꿔요.
+   주소에 ?app=다른주소 를 붙이면 그 앱을 띄워요(예: 내 컴퓨터에서 시험할 때) */
+const APP_URL = new URLSearchParams(location.search).get('app') || 'https://jeju-uofn-app.vercel.app/?demo=1&proto=0';
+const frame = document.getElementById('appFrame'), liveBtn = document.getElementById('liveBtn'), toastEl = document.getElementById('toast');
+let liveOn = false, appLoaded = false, loadTimer = null;
+function toast(t){ toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('on'), 3500); }
+function loadApp(){
+  appLoaded = false; frame.src = APP_URL;
+  clearTimeout(loadTimer);
+  loadTimer = setTimeout(() => { if (!appLoaded && liveOn) { setLive(false); toast('앱이 열리지 않아 캡처 사진으로 보여 줘요'); } }, 10000);
+}
+frame.addEventListener('load', () => { if (frame.src) { appLoaded = true; clearTimeout(loadTimer); } });
+function setLive(on){
+  liveOn = on;
+  document.body.classList.toggle('live', on);
+  liveBtn.classList.toggle('on', on);
+  liveBtn.textContent = on ? '● 실제 앱 켜짐 (사진으로 보기)' : '○ 실제 앱으로 시연';
+  if (on && !frame.src) loadApp();
+}
+liveBtn.addEventListener('click', e => { e.stopPropagation(); if (!liveOn && !navigator.onLine) { toast('인터넷 연결이 없어요'); return; } setLive(!liveOn); liveBtn.blur(); });
+document.getElementById('reloadApp').addEventListener('click', e => { e.stopPropagation(); loadApp(); e.currentTarget.blur(); });
+document.getElementById('liveShot').addEventListener('click', e => e.stopPropagation());
+if (navigator.onLine) setLive(true); else setLive(false);
 fit();
 const hh = location.hash.slice(1).split('.');
 cur = Math.max(0, Math.min(slides.length - 1, (parseInt(hh[0]) || 1) - 1));
@@ -288,6 +334,7 @@ if (qp.has('still')) {
   const stl = document.createElement('style');
   stl.textContent = '*{transition:none!important}.tap{animation:none!important}#playbtn{display:none}';
   document.head.appendChild(stl);
+  setLive(false);
   if (qp.get('cap')) { capEl.textContent = qp.get('cap'); capEl.classList.add('on'); }
 }
 </script>
