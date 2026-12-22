@@ -79,15 +79,16 @@ h1{font-size:112px;line-height:1.18;font-weight:800;letter-spacing:-.03em;margin
 .fill{color:#B7791F;background:#FFF4D6;border-bottom:3px dashed #F2B84B;padding:0 12px;border-radius:6px}
 /* 소개 */
 .intro .row{flex:1;margin-top:48px}
-.intro .card{display:flex;flex-direction:column;padding:52px 56px}
+.intro .card{display:flex;flex-direction:column;padding:52px 56px 32px}
 .intro .card .k{font-size:32px;font-weight:700;color:var(--pri)}
 .intro .card h3{font-size:68px;margin-top:14px}
 .intro .card .en{font-size:34px;color:var(--mute);margin-top:6px}
-.intro .card ul{list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:18px}
-.intro .card li{font-size:38px;color:var(--sub);line-height:1.4;padding-left:36px;position:relative;word-break:keep-all}
+.intro .card ul{list-style:none;margin:24px 0 24px;display:flex;flex-direction:column;gap:12px}
+.intro .card li{font-size:36px;color:var(--sub);line-height:1.4;padding-left:36px;position:relative;word-break:keep-all}
 .intro .card li::before{content:"";position:absolute;left:4px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--pri)}
 .intro .card li b{color:var(--ink)}
-.intro .card .q{margin-top:auto;font-size:40px;font-weight:700;color:var(--pri);background:var(--pl);border-radius:20px;padding:22px 30px;word-break:keep-all}
+.intro .card .q{margin-top:auto;font-size:35px;font-weight:600;line-height:1.45;text-align:center;color:#fff;background:linear-gradient(135deg,#2F6FE0,#1E4FC4);border-radius:24px;padding:24px 16px;box-shadow:0 14px 32px rgba(37,99,235,.24);word-break:keep-all}
+.intro .card .q em{font-style:normal;font-weight:800;color:#FFD98A}
 /* 누가 쓰나 */
 .users .row{gap:28px}
 .users .card{padding:40px 34px}
@@ -239,9 +240,9 @@ body.playing .foot,body.playing .help{visibility:hidden}
           <li><b>수리, 시설 예약, 게스트룸, 식사</b> 신청을 받아 처리해요</li>
           <li><b>굿즈 사무실</b>에 상주하며 민원을 받아요</li>
         </ul>
-        <div class="q">손으로 장부를 쓰고,<br>카톡·전화·엑셀·구글 시트 등<br>여러 곳에서 요청을 받아요</div>
+        <div class="q" data-step="2">손으로 장부를 쓰고,<br>카톡·전화·엑셀·구글 시트 등<br><em>여러 곳에서 요청을 받아요</em></div>
       </div>
-      <div class="card" data-step="2">
+      <div class="card" data-step="1">
         <span class="k">우리 캠퍼스</span>
         <h3>제주열방대학</h3>
         <span class="en">University of the Nations Jeju</span>
@@ -249,7 +250,7 @@ body.playing .foot,body.playing .help{visibility:hidden}
           <li>YWAM이 <b>1978년</b> 하와이 코나에서 시작한 국제 대학, <b>140여 개국</b>에 베이스</li>
           <li><b>DTS</b>(신앙 기본 훈련)와 선교 훈련 중심. 1년 <b>4쿼터</b>로 운영되고, <b>약 200명</b>의 학생과 간사가 함께 지내요</li>
         </ul>
-        <div class="q">교회 수련회, 다른 베이스 아웃리치 팀까지<br>늘 많은 사람이 오가서<br>생활 요청이 끊이지 않아요</div>
+        <div class="q" data-step="2">교회 수련회, 다른 베이스 아웃리치 팀까지<br>늘 많은 사람이 오가서<br><em>생활 요청이 끊이지 않아요</em></div>
       </div>
     </div>
     <div class="foot"><span>제주열방대학 앱</span><span class="dots"></span></div>
