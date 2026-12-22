@@ -42,7 +42,7 @@ aside h2{font-size:16px;margin:0 0 10px}aside section+section{margin-top:22px;pa
 .sw{display:flex;gap:7px;flex-wrap:wrap}.sw button{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #b9c5bf;padding:0}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--on)}
 .row{display:flex;gap:8px;flex-wrap:wrap}.help{color:var(--sub);font-size:14px;margin:0 0 8px}.del{color:var(--bad)}
 .hide{display:none!important}
-@media(max-width:820px){body{grid-template:52px 1fr auto minmax(0,34vh)/1fr}nav{grid-row:3;flex-direction:row;border:0;border-top:1px solid var(--line);overflow-x:auto;padding:4px}nav button{min-width:62px}aside{grid-row:4;border:0;border-top:1px solid var(--line);padding:12px 16px}}
+@media(max-width:820px){body{grid-template:52px 1fr auto minmax(0,34vh)/1fr}nav{grid-row:3;flex-direction:row;border:0;border-top:1px solid var(--line);overflow-x:auto;padding:4px}nav button{min-width:62px}aside{grid-row:4;border:0;border-top:1px solid var(--line);padding:12px 16px}#mode{position:sticky;right:0;box-shadow:0 0 0 7px #fff,12px 0 0 7px #fff}body.solid{grid-template:52px 1fr/1fr}body.solid nav,body.solid aside{display:none}}
 </style>
 </head>
 <body>
@@ -452,13 +452,13 @@ function finish(){ if(!draft) return; const p=draft.pts,need=tool==='road'?2:3; 
 $('#tools').innerHTML=TOOLS.map(t=>`<button data-t="${t[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${t[2]}</svg>${t[1]}</button>`).join('');
 $('#tools').onclick=e=>{const b=e.target.closest('button');if(b){if(three)close3D();setTool(b.dataset.t)}};
 function setTool(t){ tool=t; draft=null; merging=false; if(t!=='select') sel=null; refresh(); }
-function tip(msg){ $("#tip").classList.remove("hide"); if(three&&three.walk&&!msg) msg=$('#stick').classList.contains('hide')?'방향키나 WASD를 누르고 있으면 걸어요. Shift를 함께 누르면 뛰고, 화면을 끌면 둘러봐요.':'왼쪽 동그라미를 밀면 걸어요. 끝까지 밀면 뛰고, 화면을 끌면 둘러봐요.'; $('#tipText').textContent=msg||(merging?'합칠 건물을 누르세요. 여러 개면 하나씩 이어서 합칠 수 있어요.':three?'누른 곳으로 시점이 옮겨 가요. 끌면 돌고, 휠로 가까이 가거나 멀어져요.':TOOLS.find(t=>t[0]===tool)[3]); const d=!three&&draft&&tool!=='rect'&&draft.pts.length; $('#done').classList.toggle('hide',!d); $('#cancel').classList.toggle('hide',!d&&!merging); }
+function tip(msg){ $("#tip").classList.remove("hide"); if(three&&three.walk&&!msg) msg=$('#stick').classList.contains('hide')?'방향키나 WASD를 누르고 있으면 걸어요. Shift를 함께 누르면 뛰고, 화면을 끌면 둘러봐요.':'왼쪽 동그라미를 밀면 걸어요. 끝까지 밀면 뛰고, 화면을 끌면 둘러봐요.'; $('#tipText').textContent=msg||(merging?'합칠 건물을 누르세요. 여러 개면 하나씩 이어서 합칠 수 있어요.':three?'누른 곳으로 시점이 옮겨 가요. 끌면 돌고, '+(matchMedia('(pointer:coarse)').matches?'두 손가락을 벌리면 가까워져요.':'휠로 가까이 가거나 멀어져요.'):TOOLS.find(t=>t[0]===tool)[3]); const d=!three&&draft&&tool!=='rect'&&draft.pts.length; $('#done').classList.toggle('hide',!d); $('#cancel').classList.toggle('hide',!d&&!merging); }
 const field=(label,el)=>{const l=document.createElement('label');l.className='f';const s=document.createElement('span');s.textContent=label;l.append(s,el);return l};
 function input(o,k,type,at={}){ const i=document.createElement(at.opts?'select':'input'); if(at.opts) for(const [v,t] of at.opts) i.add(new Option(t,v)); else{ i.type=type; for(const a of ['min','max','step','placeholder','maxLength']) if(at[a]!=null) i[a]=at[a]; } i.value=o[k];
   i.oninput=()=>{ let v=i.value; if(type==='number'||type==='range'){ if(v===''||!Number.isFinite(+v)) return; v=num(v,at.min,at.max,o[k]); } o[k]=v; if(o.g&&k==='name') mates(o).forEach(b=>b[k]=v); if(k!=='name') last[k]=v; if(at.after) at.after(); draw(); };
   i.onchange=()=>{ i.value=o[k]; commit(); if(three) build3D(); }; return i; }
 function size(){ const o=cur(),e=$('#size'); if(!o||!e) return; const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]).toFixed(1); e.textContent=`크기: ${d(o.pts[0],o.pts[1])}m × ${d(o.pts[1],o.pts[2])}m`; }
-function refresh(){ document.querySelectorAll('#tools button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tool)); tip();
+function refresh(){ document.body.classList.toggle('solid',!!(three||opening)&&!cur()); document.querySelectorAll('#tools button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tool)); tip();
   const P=$('#props'),o=cur(); P.replaceChildren(); const h=document.createElement('h2'),help=t=>{const p=document.createElement('p');p.className='help';p.textContent=t;P.append(p);return p}; P.append(h);
   if(!o){ if(tool==='area'){ h.textContent='땅 종류'; const b={kind:areaKind}; const i=input(b,'kind','',{opts:Object.entries(GROUND).map(([k,v])=>[k,v[0]])}); i.onchange=()=>{areaKind=b.kind}; P.append(field('무엇을 그릴까요?',i)); help('숲으로 고르면 입체로 볼 때 나무가 저절로 채워져요.'); }
     else if(tool==='prop'){ h.textContent='소품'; const a=input(last,'what','',{opts:PROPS}),b=input(last,'rot','range',{min:0,max:360}); a.onchange=b.onchange=null; P.append(field('무엇을 놓을까요?',a),field('방향',b)); }
@@ -540,7 +540,7 @@ function person(T){ const g=new T.Group(),mats=[],geos=[],m=(c,r=.85)=>{const x=
     dispose(){ geos.forEach(o=>o.dispose()); mats.forEach(o=>o.dispose()); tx.dispose(); } }; }
 $('#mode').onclick=()=>three?close3D():open3D();
 function close3D(){ $('#walk').classList.add('hide'); $('#stick').classList.add('hide'); three.dispose(); three=null; $('#three').style.display='none'; $('#three').replaceChildren(); cv.style.display=''; $('#mode').textContent='입체로 보기'; refresh(); }
-async function open3D(){ if(opening) return; opening=true; $('#mode').disabled=true; tip('입체 조감도를 만들고 있어요. 몇 초 걸려요.');
+async function open3D(){ if(opening) return; opening=true; $('#mode').disabled=true; refresh(); tip('입체 조감도를 만들고 있어요. 몇 초 걸려요.');
   try{ const T=await import('three'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js'); draft=null; if(tool!=='select') setTool('select');
     const box=$('#three'); box.style.display='block'; cv.style.display='none';
     const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setPixelRatio(Math.min(2,devicePixelRatio||1)); r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap; r.shadowMap.autoUpdate=false; r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=.78; box.append(r.domElement);
@@ -586,7 +586,7 @@ async function open3D(){ if(opening) return; opening=true; $('#mode').disabled=t
       eye(x,z,deg,p=-6,smooth=false,d=4.6){ if(fly) land(); const v=cam.getWorldDirection(V()),from=this.walk?cam.position.clone().addScaledVector(v,10):oc.target.clone(); [x,z]=pushOut([x,z],this.rounds); yaw=deg==null?Math.atan2(-v.x,-v.z):-deg*Math.PI/180; pitch=p*Math.PI/180; dist=d; this.setWalk(true); Object.assign(P,{x,z,y:this.groundAt([x,z]),h:yaw}); if(deg==null&&d>1){ const y0=yaw; for(const t of [0,.6,-.6,1.2,-1.2,1.9,-1.9,3.14]){ yaw=y0+t; if(free(d)>d*.8) break; if(t===3.14) yaw=y0; } P.h=yaw; } me.move(0,1); const pos=chase(),tar=pos.clone().addScaledVector(dirOf(),10); if(smooth) flyTo(from,pos,tar,58,1.3); else{fly=null;place(pos,tar,58);aim()} },
       // 걷던 자리 위로 올라가서 내려다보기
       rise(){ if(!this.walk) return; if(fly) land(); const t=V(P.x,P.y,P.z),from=cam.position.clone().addScaledVector(dirOf(),10); this.picked=[P.x,P.z]; this.setWalk(false); oc.enabled=false; flyTo(from,V(P.x+Math.sin(yaw)*58,P.y+46,P.z+Math.cos(yaw)*58),t,38,1.1); },
-      reset(){const a=focus(),d=a.size*1.02;fly=null;this.picked=null;this.setWalk(false);place(V(a.x-d*.25,d*.62,a.y+d*.78),V(a.x,0,a.y),38);oc.update()},
+      reset(){const a=focus(),d=a.size*1.02*Math.min(1.7,Math.max(1,.95/cam.aspect));fly=null;this.picked=null;this.setWalk(false);place(V(a.x-d*.25,d*.62,a.y+d*.78),V(a.x,0,a.y),38);oc.update()},
       dolly(k){ if(fly) land(); if(this.walk){ dist=dist<1?(k<1?1.6:0):dist/k; if(dist<1.5) dist=k>1?0:1.6; dist=Math.min(14,dist); shown=Math.min(shown,Math.max(dist,.01)); aim(); } else {cam.position.sub(oc.target).multiplyScalar(1/k).add(oc.target);dirty=true} },
       // 시간만큼 진행하기
       tick(dt){ if(markT>0){ markT-=dt; mark.material.opacity=Math.max(0,Math.min(1,markT*1.4)); mark.visible=markT>0; dirty=true; }
@@ -601,7 +601,7 @@ async function open3D(){ if(opening) return; opening=true; $('#mode').disabled=t
     let t0=performance.now();
     (function loop(t){ if(!alive) return; requestAnimationFrame(loop); const dt=Math.min(.1,((t||t0)-t0)/1000); t0=t||t0; if(three) three.tick(dt); if(dirty){dirty=false;r.render(sc,cam)} })();
     await build3D(); if(three){$('#mode').textContent='평면에서 고치기';$('#walk').classList.remove('hide');refresh();}
-  }catch(e){ console.error(e); if(three) close3D(); cv.style.display=''; $('#three').style.display='none'; tip('입체 보기를 열지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'); }
+  }catch(e){ console.error(e); if(three) close3D(); cv.style.display=''; $('#three').style.display='none'; opening=false; refresh(); tip('입체 보기를 열지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'); }
   opening=false; $('#mode').disabled=false; }
 function empty(){ const keep=new Set(Object.values(three.mats||{})); three.grp.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.isInstancedMesh) o.dispose(); if(o.material&&!keep.has(o.material)){ o.material.map?.dispose(); o.material.dispose(); } }); three.grp.clear(); }
 function rng(s){ return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
@@ -901,7 +901,7 @@ function focus(){ const l=items.filter(o=>o.type==='building').map(o=>center(o.p
 // ---------- 시작 ----------
 (async()=>{ let d=null; try{d=JSON.parse(localStorage.getItem(KEY))}catch(_){} let ok=false; if(d) try{await load(d);ok=true}catch(_){}
   if(!ok){ items=clean(SAMPLE); view={x:0,y:0,s:Math.min(cv.clientWidth/190,cv.clientHeight/170)}; }
-  commit(); bgUI(); refresh(); new ResizeObserver(draw).observe($('#stage')); })();
+  commit(); bgUI(); refresh(); new ResizeObserver(draw).observe($('#stage')); if(items.length) open3D(); })();
 </script>
 </body>
 </html>
