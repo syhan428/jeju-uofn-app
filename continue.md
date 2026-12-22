@@ -9,11 +9,11 @@
 - 나는 제주열방대학 운영처 간사야. 한국어로 대답해 줘. 결정할 일은 선택지로 묻고, 추천안에 「(추천)」을 붙여 줘.
 - 앱은 `구동와이어프레임/index.html` 한 파일이야. `main`에 푸시하면 Vercel이 자동으로 배포해.
   - 앱 주소: https://jeju-uofn-app.vercel.app
-- 저장소는 비공개야(github.com/syhan428/jeju-uofn-app). 비밀번호나 관리자용 키는 어디에도 넣지 마.
+- 저장소는 공개야(github.com/syhan428/jeju-uofn-app). 비밀번호나 관리자용 키는 어디에도 넣지 마.
 - 발표 자료는 `발표자료/` 폴더에 있어. 발표는 2026-12-23 제주대학교 콘텐츠 AI 부트캠프야.
   - 발표 슬라이드는 `발표슬라이드.html`이야. `N` 키로 대본 창, `E` 키로 수정 모드가 열려.
   - 휴대폰용 대본은 `대본_휴대폰.html`이야.
-  - 슬라이드 주소: https://jeju-uofn-app.vercel.app/slides/ (사본은 `구동와이어프레임/slides/`). 저장소가 비공개라 예전 GitHub Pages 주소는 열리지 않아.
+  - 슬라이드 주소: https://jeju-uofn-app.vercel.app/slides/ (사본은 `구동와이어프레임/slides/`). GitHub Pages 주소(https://syhan428.github.io/jeju-uofn-app/발표자료/발표슬라이드.html)도 열려.
 - 커밋과 푸시는 내가 확인한 뒤에만 해 줘. 올리기 전에 비밀 값이 없는지 검사해 줘.
 - 작업이 하나 끝날 때마다 `개발일지.md` 맨 아래에 이어서 적어 줘.
 

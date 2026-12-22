@@ -30,8 +30,8 @@
 ## 주소
 
 - 앱: https://jeju-uofn-app.vercel.app (`?demo=1` 시연 모드, `?proto=1` 시안 패널)
-- 저장소: https://github.com/syhan428/jeju-uofn-app (**비공개**, 브랜치 `main`. 2026-12-22 잠깐 공개했다가 다시 비공개로 바꿈)
-- 발표 슬라이드: https://jeju-uofn-app.vercel.app/slides/ (원본은 `발표자료/발표슬라이드.html`, 배포용 사본은 `구동와이어프레임/slides/`. 원본을 고치면 사본도 같이 고칠 것. 사본은 `?app=` 기능을 보안 때문에 뺐으니 그대로 덮어쓰지 말 것). GitHub Pages 주소는 저장소가 비공개라 열리지 않음
+- 저장소: https://github.com/syhan428/jeju-uofn-app (**공개**, 브랜치 `main`)
+- 발표 슬라이드: https://jeju-uofn-app.vercel.app/slides/ (원본은 `발표자료/발표슬라이드.html`, 배포용 사본은 `구동와이어프레임/slides/`. 원본을 고치면 사본도 같이 고칠 것. 사본은 `?app=` 기능을 보안 때문에 뺐으니 그대로 덮어쓰지 말 것). GitHub Pages 주소(https://syhan428.github.io/jeju-uofn-app/발표자료/발표슬라이드.html)도 열림. 비공개로 바꾸면 Pages 주소만 꺼짐
 - DB: Supabase 프로젝트 `jeju-uofn-app` (서울)
 
 ## 작업 규칙
@@ -40,7 +40,7 @@
 - 화면 코드는 `구동와이어프레임/index.html` 한 파일. `main`에 push하면 Vercel이 자동 배포.
 - 화면 코드에는 Supabase 공개용(publishable) 키만 쓴다. 관리자용(service_role/secret) 키, DB 비밀번호, 시험 계정 비밀번호는 코드·문서·커밋 어디에도 넣지 않는다.
 - 비밀번호·인증 번호는 사용자가 직접 입력한다. 삭제처럼 되돌리기 어려운 작업은 먼저 확인한다.
-- 커밋·푸시는 사용자가 확인한 뒤에 한다. 올리기 전에 비밀 값이 없는지 검사한다. 저장소를 다시 공개할 수도 있으니, 공개돼도 괜찮은 내용만 올린다.
+- 커밋·푸시는 사용자가 확인한 뒤에 한다. 올리기 전에 비밀 값이 없는지 검사한다. 저장소가 공개라서 올린 것은 누구나 볼 수 있다.
 
 ## 개발일지 쌓기 규칙
 
