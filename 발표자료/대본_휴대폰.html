@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>발표 대본 · 휴대폰용</title>
+<meta name="claude:search" content="휴대폰에서 읽기 좋게 만든 10장짜리 발표 대본입니다. 장마다 읽을 문장이 큰 글씨로 나오고, 위쪽 번호로 장을 옮기며, 글자 크기를 키우거나 줄일 수 있습니다. 문장을 누르면 지금 읽는 곳이 표시되는 프롬프터 같은 화면입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1722);--ink:light-dark(#14213a,#e8eef7);--mut:light-dark(#6b7a90,#8d9bb0);--line:light-dark(#e6ebf2,#223044);--ac:#2563eb;--hi:light-dark(#fff1c9,#3a3014);--fs:21px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans KR','Malgun Gothic',sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 14px 8px}
+.top{display:flex;align-items:center;gap:8px}
+h1{font-size:18px;margin:0;font-weight:800;margin-right:auto}
+.top button{font:700 15px inherit;font-family:inherit;min-width:44px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;width:40px;height:36px;border-radius:999px;display:grid;place-items:center;text-decoration:none;font-weight:700;color:var(--mut);border:1px solid var(--line)}
+nav a.on{background:var(--ac);border-color:var(--ac);color:#fff}
+main{max-width:720px;margin:0 auto;padding:4px 16px 40vh}
+section{padding:22px 0 8px;border-bottom:1px dashed var(--line);scroll-margin-top:100px}
+h2{font-size:15px;color:var(--ac);margin:0 0 2px;font-weight:800}
+.h{font-size:14px;color:var(--mut);margin:0 0 12px}
+p{font-size:var(--fs);line-height:1.75;margin:0 -8px 14px;padding:6px 8px;border-radius:10px;white-space:pre-line;word-break:keep-all;cursor:pointer;-webkit-tap-highlight-color:transparent}
+p.on{background:var(--hi)}
+p .s{display:block;font-size:12px;color:var(--mut);font-weight:700;line-height:1.4}
+.demo{font-size:15px;color:var(--mut);margin:0 0 14px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 0}
+</style></head><body>
+<header><div class="top"><h1>발표 대본</h1><span id="tot" style="font-size:13px;color:var(--mut)"></span><button id="dn" aria-label="글자 작게">가−</button><button id="up" aria-label="글자 크게">가+</button></div>
+<nav id="nav"></nav></header>
+<main id="m"></main>
+<footer>문장을 누르면 지금 읽는 곳으로 표시돼요</footer>
+<script type="application/json" id="d">[{"n": "표지", "h": "제주열방대학 캠퍼스 앱", "l": ["안녕하십니까. 제주열방대학 캠퍼스 앱을 만든 원성연입니다."]}, {"n": "소개", "h": "", "l": ["저는 현재 제주열방대학 운영처에서 간사로 봉사하고 있습니다.", "열방대학은 국제 예수전도단이 1978년 하와이 코나에서 시작한 국제 대학으로, 지금은 140여 개 나라에 베이스가 있고, 제주는 코나와 함께 손꼽히는 큰 캠퍼스입니다.\n열방대학에선 신앙 기본 훈련인 DTS와 선교 훈련이 주로 진행되며, 1년 네 쿼터 동안 수백에서 수천명의 사람들이 오갑니다.\n저는 이 학교의 운영처, 즉 학교가 돌아가기 위한 모든 잡다한 업무를 맡고 있는데요, 다양한 외부 단체 팀까지 늘 사람이 오가다 보니 다양한 요청이 끊이지 않습니다."]}, {"n": "문제", "h": "흩어진 신청, 쌓이는 확인", "l": ["문제는 이 요청들이 모두 흩어져 있다는 것입니다.", "시설 예약, 수리, 굿즈 구매가 카톡, 전화, 엑셀, 종이로 따로 들어오고, 담당자는 그것을 하나하나 찾아 챙겨야 했습니다."]}, {"n": "해결", "h": "신청부터 처리까지 한 앱에서", "l": ["그래서 흩어진 신청을 하나의 앱으로 모았습니다.", "게스트도, 학생도, 스텝도 이 앱 하나로 신청합니다.", "관리자는 한 화면에서 처리하고, 처리 결과를 앱이 알아서 알려 줍니다."]}, {"n": "사용자", "h": "역할에 따라 쓰는 기능이 달라요", "l": ["사용자는 역할에 따라 네 가지입니다.", "손님은 로그인 없이 학교를 둘러보고 예약하고,\n학생은 수리를 요청하고 진행 상황을 확인합니다.\n스태프는 식사 신청과 소통 기능까지 넓혔습니다.", "그리고 관리 스태프가 접수함에서 이 모든 요청을 받아 처리합니다."]}, {"n": "시연", "h": "", "l": ["실제 화면으로 보겠습니다. 로그인 없이 들어오면 학교 소개와 챗봇, 예약 화면이 나옵니다.", "로그인하면 탭 구성이 바뀝니다. 수리를 요청하면 지금 어디까지 진행됐는지 바로 보입니다.", "매주 따로 받던 식수 신청도 이제 여기서 한 번에 받습니다.", "관리 스태프는 접수함에서 처리하고, 버튼 하나로 요청한 사람에게 알림을 보냅니다."]}, {"n": "만든 방법", "h": "기획부터 배포까지, AI와 함께", "l": ["만든 방법입니다.\n이 앱은 기획부터 배포까지 AI와 함께 만들었습니다.", "기획서와 화면 설계를 프롬프트로 바꿔 AI에게 구현을 맡기고, 직접 눌러 보며 어긋난 곳을 다시 고치는 과정을 수십 번 반복했습니다.\n또 여러 나라 사람이 함께 사는 캠퍼스라 다섯 개 언어를 넣고, 글과 단체톡은 읽는 사람의 언어로 자동 번역되게 했습니다.", "개인정보는 데이터베이스 단계에서 지킵니다. 내 신청은 나와 관리자만 볼 수 있습니다."]}, {"n": "지금 어디까지", "h": "지금은 시안, 다음은 시범 운영", "l": ["현재 진행과 목표입니다.\n지금은 누구나 열어 볼 수 있는 시안 단계입니다.", "다음으로 운영처에서 2주 동안 직접 써 보고, 부서별 담당자와 세부 사항을 다듬겠습니다.", "그리고 캠퍼스에서 정식으로 쓰는 것이 목표입니다."]}, {"n": "배운 점", "h": "만들면서 배운 것", "l": ["만들면서 배운 점은 세 가지입니다.\n첫째, 혼자서도 큰 그림을 이끌 수 있다는 것입니다.\n기획부터 배포까지 혼자 총괄해 보면서, 한 사람이 AI와 함께 큰일을 해내는 시대를 실감했습니다.", "둘째, 딸깍이지만 딸깍이 아닙니다.\n버튼 한 번이면 될 것 같아도, 무엇을 만들지 정하고 판단하는 일은 결국 사람의 몫이었습니다.\n처음 도전한 게임은 그림, 소리, 게임성까지 챙길 것이 끝이 없다는 것을 깨달았습니다. 게임 주제 완성하신 분들, 정말 존경합니다. 언젠가 꼭 완성하겠습니다.", "셋째, 저는 의미가 있어야 만들 수 있습니다.\n매 순간 이것이 정말 의미 있는지 되물었습니다. AI로 저품질 콘텐츠를 쏟아내기보다, 사람에게 정말 필요한 것을 만들고 싶습니다."]}, {"n": "마무리", "h": "사람을 잇는 도구를 만드는 사람", "l": ["오늘 보여 드린 앱은 흩어진 요청을 이었지만, 결국 그 너머의 사람과 사람을 잇는 일이었습니다. 저는 그런 도구를 만드는 사람이 되고 싶습니다.", "오른쪽은 이번 부트캠프에서 시도해 본 작업들입니다. 여기서 배운 것들을 계속해서 적용하고 내것으로 만들어가길 소망합니다.", "들어 주셔서 감사합니다."]}]</script>
+<script>{
+const S = JSON.parse(document.getElementById('d').textContent);
+const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sec = t => Math.round(t.length / 7);
+const m = document.getElementById('m'), nav = document.getElementById('nav');
+m.innerHTML = S.map((s, i) => '<section id="s' + (i + 1) + '"><h2>' + (i + 1) + ' · ' + esc(s.n) + ' <span style="color:var(--mut);font-weight:400">약 ' + s.l.reduce((n, t) => n + sec(t), 0) + '초</span></h2>'
+  + (s.h ? '<div class="h">' + esc(s.h) + '</div>' : '')
+  + (i === 5 ? '<div class="demo">▶ 6장에서 「눌러서 실제 앱 시연」을 누르고 진행해요</div>' : '')
+  + s.l.map((t, k) => '<p data-k="' + i + '.' + k + '">' + (i ? '<span class="s">클릭 ' + (k + 1) + '</span>' : '') + esc(t) + '</p>').join('') + '</section>').join('');
+nav.innerHTML = S.map((s, i) => '<a href="#s' + (i + 1) + '" data-i="' + i + '">' + (i + 1) + '</a>').join('');
+const all = S.flatMap(s => s.l).reduce((n, t) => n + sec(t), 0);
+document.getElementById('tot').textContent = '약 ' + Math.floor(all / 60) + '분 ' + (all % 60) + '초';
+let fs = 21; try { fs = +localStorage.getItem('ms-fs') || 21; } catch (e) {}
+const setFs = v => { fs = Math.max(16, Math.min(32, v)); document.documentElement.style.setProperty('--fs', fs + 'px'); try { localStorage.setItem('ms-fs', fs); } catch (e) {} };
+setFs(fs);
+document.getElementById('up').onclick = () => setFs(fs + 2);
+document.getElementById('dn').onclick = () => setFs(fs - 2);
+m.addEventListener('click', e => { const p = e.target.closest('p'); if (!p) return; document.querySelectorAll('p.on').forEach(x => x.classList.remove('on')); p.classList.add('on'); try { localStorage.setItem('ms-on', p.dataset.k); } catch (er) {} });
+nav.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); document.getElementById('s' + (+a.dataset.i + 1)).scrollIntoView({behavior: 'smooth'}); });
+try { const k = localStorage.getItem('ms-on'); const p = k && m.querySelector('p[data-k="' + k + '"]'); if (p) p.classList.add('on'); } catch (e) {}
+const secs = [...m.querySelectorAll('section')];
+const io = new IntersectionObserver(es => { const v = secs.find(x => { const r = x.getBoundingClientRect(); return r.bottom > 120; }); if (!v) return; const i = secs.indexOf(v); nav.querySelectorAll('a').forEach((a, j) => a.classList.toggle('on', j === i)); const a = nav.children[i]; if (a) a.scrollIntoView({block: 'nearest', inline: 'center'}); }, {threshold: [0, 1], rootMargin: '-100px 0px 0px 0px'});
+secs.forEach(x => io.observe(x));
+}</script>
+</body></html>

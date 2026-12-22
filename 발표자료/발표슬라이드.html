@@ -162,6 +162,7 @@ body.playing #playbtn{background:#172B4D;opacity:.5}
 /* 수정 모드 */
 #editbtn{position:fixed;right:230px;top:14px;z-index:10;font:700 18px Pretendard,'Malgun Gothic',sans-serif;color:#172B4D;background:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;opacity:.92}
 body.playing #editbtn{display:none}
+body:not(.live) #reloadApp{display:none}
 /* 대본 창 */
 #notebtn{position:fixed;right:380px;top:14px;z-index:10;font:700 18px Pretendard,'Malgun Gothic',sans-serif;color:#172B4D;background:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;opacity:.92}
 :root{--nw:min(460px,42vw)}
@@ -288,7 +289,7 @@ body.playing .foot,body.playing .help{visibility:hidden}
     <span class="tag">6 · 시연 <span class="time">45초</span></span>
     <div class="chips">
       <span class="chip">① 게스트 예약</span><span class="chip">② 수리 요청</span><span class="chip">③ 식사 신청</span><span class="chip">④ 관리자 처리</span>
-      <span class="livebar"><button type="button" class="lb" id="reloadApp">↻ 앱 처음 화면</button><button type="button" class="lb" id="liveBtn">● 실제 앱으로 시연</button></span>
+      <span class="livebar"><button type="button" class="lb" id="reloadApp">↻ 앱 처음 화면</button><button type="button" class="lb" id="liveBtn">▶ 눌러서 실제 앱 시연</button></span>
     </div>
     <div class="demo">
       <div class="liveshot" id="liveShot"><span class="wait">앱을 불러오는 중…</span><iframe id="appFrame" title="제주열방대학 앱 (시연 모드)" loading="eager"></iframe></div>
@@ -542,13 +543,13 @@ function setLive(on){
   liveOn = on;
   document.body.classList.toggle('live', on);
   liveBtn.classList.toggle('on', on);
-  liveBtn.textContent = on ? '● 실제 앱 켜짐 (사진으로 보기)' : '○ 실제 앱으로 시연';
+  liveBtn.textContent = on ? '● 시연 중 (끄고 사진으로 보기)' : '▶ 눌러서 실제 앱 시연';
   if (on && !frame.src) loadApp();
 }
 liveBtn.addEventListener('click', e => { e.stopPropagation(); if (!liveOn && !navigator.onLine) { toast('인터넷 연결이 없어요'); return; } setLive(!liveOn); liveBtn.blur(); });
 document.getElementById('reloadApp').addEventListener('click', e => { e.stopPropagation(); loadApp(); e.currentTarget.blur(); });
 document.getElementById('liveShot').addEventListener('click', e => e.stopPropagation());
-if (navigator.onLine) setLive(true); else setLive(false);
+setLive(false); // 시연은 버튼을 눌러야 켜져요
 fit();
 const hh = location.hash.slice(1).split('.');
 cur = Math.max(0, Math.min(slides.length - 1, (parseInt(hh[0]) || 1) - 1));
