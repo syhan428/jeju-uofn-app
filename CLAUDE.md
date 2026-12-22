@@ -31,7 +31,7 @@
 
 - 앱: https://jeju-uofn-app.vercel.app (`?demo=1` 시연 모드, `?proto=1` 시안 패널)
 - 저장소: https://github.com/syhan428/jeju-uofn-app (**비공개**, 브랜치 `main`. 2026-12-22 잠깐 공개했다가 다시 비공개로 바꿈)
-- 발표 슬라이드: 비공개 저장소라 GitHub Pages(https://syhan428.github.io/jeju-uofn-app/…)는 지금 열리지 않음. 로컬에서는 `발표자료` 폴더를 정적 서버로 열어서 봄
+- 발표 슬라이드: https://jeju-uofn-app.vercel.app/slides/ (원본은 `발표자료/발표슬라이드.html`, 배포용 사본은 `구동와이어프레임/slides/`. 원본을 고치면 사본도 같이 고칠 것. 사본은 `?app=` 기능을 보안 때문에 뺐으니 그대로 덮어쓰지 말 것). GitHub Pages 주소는 저장소가 비공개라 열리지 않음
 - DB: Supabase 프로젝트 `jeju-uofn-app` (서울)
 
 ## 작업 규칙
