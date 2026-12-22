@@ -66,6 +66,76 @@ h1{font-size:112px;line-height:1.18;font-weight:800;letter-spacing:-.03em;margin
 .dt .press span{font-size:30px;color:#fff;background:#E09A1F;padding:4px 16px;border-radius:999px}
 .dt p{font-size:48px;line-height:1.45;color:var(--sub);margin-top:34px;word-break:keep-all}
 .dt p b{color:var(--pri)}
+/* 표지 */
+.title{flex-direction:row;align-items:center;gap:100px}
+.title .tx{flex:1;height:100%;display:flex;flex-direction:column}
+.title h1{font-size:124px;margin-top:40px}
+.title h1 em{font-style:normal;color:var(--pri)}
+.title .sub{font-size:54px;color:var(--sub);margin-top:36px;line-height:1.4;font-weight:500;word-break:keep-all}
+.title .who{margin-top:auto;display:flex;align-items:center;gap:28px;font-size:44px;font-weight:700}
+.title .who span{font-size:36px;color:var(--sub);font-weight:500}
+.title .ev{font-size:30px;color:var(--mute);margin-top:18px}
+.title .shot{height:860px;max-height:none}
+.fill{color:#B7791F;background:#FFF4D6;border-bottom:3px dashed #F2B84B;padding:0 12px;border-radius:6px}
+/* 소개 */
+.intro .row{flex:1;margin-top:48px}
+.intro .card{display:flex;flex-direction:column;padding:52px 56px}
+.intro .card .k{font-size:32px;font-weight:700;color:var(--pri)}
+.intro .card h3{font-size:68px;margin-top:14px}
+.intro .card .en{font-size:34px;color:var(--mute);margin-top:6px}
+.intro .card ul{list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:18px}
+.intro .card li{font-size:38px;color:var(--sub);line-height:1.4;padding-left:36px;position:relative;word-break:keep-all}
+.intro .card li::before{content:"";position:absolute;left:4px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--pri)}
+.intro .card li b{color:var(--ink)}
+.intro .card .q{margin-top:auto;font-size:40px;font-weight:700;color:var(--pri);background:var(--pl);border-radius:20px;padding:22px 30px;word-break:keep-all}
+/* 누가 쓰나 */
+.users .row{gap:28px}
+.users .card{padding:40px 34px}
+.users .card .lg{font-size:30px;font-weight:700;color:var(--mute);margin-top:22px}
+.users .card h3{font-size:52px;margin-top:6px}
+.users .card p{font-size:36px}
+.users .card.adm{background:#2B2F36;border-color:#2B2F36}
+.users .card.adm h3{color:#fff}.users .card.adm p{color:#C9CED6}.users .card.adm p b{color:#F6BE6A}
+.users .card.adm .n{background:#3D434D;color:#F6BE6A}.users .card.adm .lg{color:#9AA1AC}
+/* 지금 어디까지 */
+.road{display:flex;align-items:stretch;margin-top:64px}
+.road .st{flex:1;background:#fff;border:2px solid var(--line);border-radius:32px;padding:44px 40px}
+.road .st.now{border-color:var(--pri);box-shadow:0 10px 40px rgba(37,99,235,.18)}
+.road .ar{width:90px;display:flex;align-items:center;justify-content:center;font-size:60px;color:var(--mute);flex:none}
+.road .st .k{display:inline-block;font-size:30px;font-weight:700;color:var(--mute);background:var(--bg);border-radius:999px;padding:6px 20px}
+.road .st.now .k{color:#fff;background:var(--pri)}
+.road .st h3{font-size:56px;font-weight:700;margin-top:22px;letter-spacing:-.02em}
+.road .st ul{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.road .st li{font-size:36px;color:var(--sub);line-height:1.4;word-break:keep-all}
+.road .st li b{color:var(--ink)}
+/* 만든 방법 */
+.build .card p{font-size:34px}
+.flow{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.flow span{font-size:32px;font-weight:600;color:var(--ink);background:var(--bg);border-radius:14px;padding:10px 18px}
+.flow span i{font-style:normal;color:var(--pri);font-weight:800;margin-right:10px}
+/* 배운 점 */
+.s4 .card .lg{font-size:28px;font-weight:700;color:var(--pri);margin-top:22px}
+.s4 .card h3{margin-top:6px}
+.s4 .card p{font-size:36px}
+/* 다른 프로젝트 */
+.endw{flex-direction:row;gap:70px;align-items:stretch}
+.endw .tx{width:640px;flex:none;display:flex;flex-direction:column}
+.endw h1{font-size:96px;margin-top:40px}
+.endw .lead{font-size:40px;margin-top:32px}
+.endw .thanks{margin-top:auto;font-size:64px;font-weight:800;color:#fff}
+.endw .foot{margin-top:18px}
+.gal{flex:1;display:flex;flex-direction:column;gap:18px;padding-top:6px}
+.gal .gh{font-size:28px;font-weight:700;color:rgba(255,255,255,.85)}
+.gal .gg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.gi{position:relative;height:300px;border-radius:24px;overflow:hidden;background:#0E1A2E center/cover no-repeat;box-shadow:0 14px 40px rgba(10,30,80,.35)}
+.gi .cp{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 14px;background:linear-gradient(transparent,rgba(10,20,40,.85));color:#fff}
+.gi .cp small{display:block;font-size:20px;font-weight:700;color:#F6BE6A}
+.gi .cp b{font-size:30px;font-weight:800}
+.gi .cp span{font-size:21px;color:rgba(255,255,255,.8);margin-left:10px}
+.mini{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.14);border-radius:18px;padding:12px 16px}
+.mini i{width:130px;height:74px;border-radius:12px;background:center/cover no-repeat;flex:none}
+.mini span{font-size:22px;color:rgba(255,255,255,.9);line-height:1.35}
+.mini span b{color:#fff}
 /* 실제 앱으로 시연: 휴대폰 틀 안에 배포된 앱을 그대로 띄워요 */
 .livebar{margin-left:auto;display:flex;gap:12px}
 .lb{font:700 28px Pretendard,'Malgun Gothic',sans-serif;color:var(--sub);background:#fff;border:2px solid var(--line);padding:10px 24px;border-radius:999px;cursor:pointer}
@@ -89,34 +159,133 @@ body.live.playing .s3 .hint{display:none}
 #cap.on{opacity:1}
 #playbtn{position:fixed;right:18px;top:14px;z-index:10;font:700 18px Pretendard,'Malgun Gothic',sans-serif;color:#fff;background:#2563EB;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;opacity:.92}
 body.playing #playbtn{background:#172B4D;opacity:.5}
+/* 수정 모드 */
+#editbtn{position:fixed;right:230px;top:14px;z-index:10;font:700 18px Pretendard,'Malgun Gothic',sans-serif;color:#172B4D;background:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;opacity:.92}
+body.playing #editbtn{display:none}
+/* 대본 창 */
+#notebtn{position:fixed;right:380px;top:14px;z-index:10;font:700 18px Pretendard,'Malgun Gothic',sans-serif;color:#172B4D;background:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;opacity:.92}
+:root{--nw:min(460px,42vw)}
+body.notes #playbtn{right:calc(var(--nw) + 18px)}body.notes #editbtn{right:calc(var(--nw) + 230px)}body.notes #notebtn{right:calc(var(--nw) + 380px);background:#F2B84B}
+body.editing #notebtn{display:none}
+#notes{display:none;position:fixed;top:0;right:0;bottom:0;width:var(--nw);z-index:15;flex-direction:column;background:#fff;border-left:1px solid #E6EBF2;font-family:Pretendard,'Malgun Gothic',sans-serif;color:#172B4D}
+body.notes #notes{display:flex}
+#notes .nh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #E6EBF2}
+#notes .nh b{font-size:18px;white-space:nowrap}
+#notes .nh span{font-size:12px;color:#8492A6;margin-right:auto;line-height:1.3}
+#notes .nh button{white-space:nowrap;font:600 13px Pretendard,'Malgun Gothic',sans-serif;border:1px solid #E6EBF2;background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;color:#172B4D}
+#nlist{flex:1;overflow:auto;padding:6px 12px 60px}
+.ns{padding:6px 2px 10px;opacity:.5;border-bottom:1px dashed #E6EBF2}
+.ns.on{opacity:1}
+.ns h5{display:flex;justify-content:space-between;font-size:14px;color:#2563EB;margin:10px 6px 6px}
+.ns h5 span{color:#8492A6;font-weight:500}
+.nl{display:flex;gap:10px;padding:8px;border-radius:10px}
+.ns.on .nl.now{background:#FFF4D6}
+.ns.on .nl.done .nt{color:#8492A6}
+.nl i{flex:none;width:24px;height:24px;margin-top:3px;border-radius:50%;background:#DBEAFE;color:#2563EB;font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.nt{flex:1;white-space:pre-wrap;font-size:17px;line-height:1.65;outline:none;border-radius:6px;padding:2px 5px;word-break:keep-all;cursor:text}
+.nt:hover{background:#F5F8FC}
+.nt:focus{background:#F5F8FC;box-shadow:0 0 0 2px #F2B84B}
+.nt.chg{box-shadow:inset 0 -3px 0 rgba(242,184,75,.65)}
+#notes .nf{font-size:12px;color:#8492A6;padding:10px 16px;border-top:1px solid #E6EBF2;line-height:1.5}
+#edbar{display:none;position:fixed;left:0;right:0;top:0;z-index:20;align-items:center;gap:10px;padding:10px 16px;background:#F2B84B;font:600 16px Pretendard,'Malgun Gothic',sans-serif;color:#172B4D}
+#edbar b{margin-right:auto}
+#edbar button{font:700 15px Pretendard,'Malgun Gothic',sans-serif;border:0;border-radius:999px;padding:8px 16px;background:#fff;color:#172B4D;cursor:pointer}
+#edbar button.pri{background:#172B4D;color:#fff}
+#edbar .msg{font-weight:500;font-size:14px}
+body.editing #edbar{display:flex}
+body.editing #editbtn,body.editing #playbtn{display:none}
+body.editing [data-step]{opacity:1!important;transform:none!important}
+body.editing [data-eid]{outline:2px dashed rgba(242,184,75,.7);outline-offset:4px;border-radius:6px;cursor:text}
+body.editing [data-eid]:focus{outline:3px solid #F2B84B;background:rgba(255,244,214,.6)}
+body.editing .cover [data-eid]:focus{background:rgba(255,255,255,.15)}
+[data-eid].chg{box-shadow:inset 0 -5px 0 rgba(242,184,75,.55)}
+body:not(.editing) [data-eid].chg{box-shadow:none}
 body.playing .foot,body.playing .help{visibility:hidden}
 @media (prefers-reduced-motion:reduce){[data-step]{transition:none;transform:none}}
 </style>
 </head>
 <body>
 <button id="playbtn" type="button">▶ 음성과 함께 재생</button>
+<button id="editbtn" type="button">✎ 수정 모드</button>
+<button id="notebtn" type="button">📝 대본</button>
+<aside id="notes"><div class="nh"><b>발표 대본</b><span id="ntot"></span><button type="button" id="nreset">이 장 되돌리기</button><button type="button" id="nclose">닫기</button></div>
+  <div id="nlist"></div>
+  <div class="nf">문장을 눌러 고치면 자동 저장되고(Shift+Enter 줄바꿈) 자막에도 바로 반영돼요 · 번호를 누르면 그 장면으로 가요 · 「수정 모드 → 파일로 저장」을 하면 대본도 함께 저장돼요</div></aside>
+<div id="edbar"><b>수정 모드 · 점선 글자를 눌러 고치세요 (자동 저장)</b><span class="msg" id="edmsg"></span>
+  <button type="button" id="edPrev">◀ 이전 장</button><button type="button" id="edNext">다음 장 ▶</button>
+  <button type="button" id="edReset">이 장 원래대로</button><button type="button" class="pri" id="edSave">파일로 저장</button><button type="button" id="edDone">끝내기</button></div>
 <div id="stage">
 
-  <section class="slide s1 on">
-    <span class="tag">1 · 문제 <span class="time">15초</span></span>
+  <section class="slide title on">
+    <div class="tx">
+      <span class="tag">제주열방대학 운영처 프로젝트</span>
+      <h1>제주열방대학<br><em>캠퍼스 앱</em></h1>
+      <p class="sub">학교에 필요한 모든 일을<br>한 곳에서</p>
+      <div class="who">원성연 <span>운영처 간사</span></div>
+      <div class="ev">제주대학교 콘텐츠 AI 부트캠프 · 2026년 12월 23일</div>
+    </div>
+    <div class="shot"><img src="시연캡처/00_첫화면.jpg" alt="앱 첫 화면"></div>
+  </section>
+
+  <section class="slide intro">
+    <span class="tag">2 · 소개 <span class="time">30초</span></span>
+    <div class="row">
+      <div class="card" data-step="1">
+        <span class="k">발표자</span>
+        <h3>원성연</h3>
+        <span class="en">제주열방대학 운영처 간사 · 4개월 차</span>
+        <ul>
+          <li><b>수리, 시설 예약, 게스트룸, 식사</b> 신청을 받아 처리해요</li>
+          <li><b>굿즈 사무실</b>에 상주하며 민원을 받아요</li>
+        </ul>
+        <div class="q">손으로 장부를 쓰고,<br>카톡·전화·엑셀·구글 시트 등<br>여러 곳에서 요청을 받아요</div>
+      </div>
+      <div class="card" data-step="2">
+        <span class="k">우리 캠퍼스</span>
+        <h3>제주열방대학</h3>
+        <span class="en">University of the Nations Jeju</span>
+        <ul>
+          <li>YWAM이 <b>1978년</b> 하와이 코나에서 시작한 국제 대학, <b>140여 개국</b>에 베이스</li>
+          <li><b>DTS</b>(신앙 기본 훈련)와 선교 훈련 중심. 1년 <b>4쿼터</b>로 운영되고, <b>약 200명</b>의 학생과 간사가 함께 지내요</li>
+        </ul>
+        <div class="q">교회 수련회, 다른 베이스 아웃리치 팀까지<br>늘 많은 사람이 오가서<br>생활 요청이 끊이지 않아요</div>
+      </div>
+    </div>
+    <div class="foot"><span>제주열방대학 앱</span><span class="dots"></span></div>
+  </section>
+
+  <section class="slide s1">
+    <span class="tag">3 · 문제 <span class="time">15초</span></span>
     <h1 data-step="1">흩어진 신청,<br><em>쌓이는 확인</em></h1>
-    <p class="lead" data-step="2">수리·예약·게스트룸·식사 신청이 <b>카톡·종이·전화</b>로 나뉘어<br>간사가 일일이 챙겨야 해요.</p>
+    <p class="lead" data-step="2">시설 신청·예약, 굿즈 구매가 <b>카톡, 전화, 엑셀, 종이</b>로 나뉘어<br>담당자가 하나하나 챙겨야 해요.</p>
     <div class="foot"><span>제주열방대학 앱</span><span class="dots"></span></div>
   </section>
 
   <section class="slide">
-    <span class="tag">2 · 해결 <span class="time">20초</span></span>
+    <span class="tag">4 · 해결 <span class="time">20초</span></span>
     <h1 data-step="1">신청부터 처리까지<br>한 앱에서</h1>
     <div class="row">
-      <div class="card" data-step="2"><div class="n">1</div><h3>신청</h3><p>게스트·학생·간사가<br>한 앱에서 신청</p></div>
+      <div class="card" data-step="2"><div class="n">1</div><h3>신청</h3><p>게스트·학생·스태프가<br>한 앱에서 신청</p></div>
       <div class="card" data-step="3"><div class="n">2</div><h3>처리</h3><p>관리자 모드에서<br>한눈에 확인·배정</p></div>
       <div class="card" data-step="3" style="transition-delay:.25s"><div class="n">3</div><h3>알림</h3><p>처리 상태와 식사 마감을<br>앱에서 바로 안내</p></div>
     </div>
     <div class="foot"><span>제주열방대학 앱</span><span class="dots"></span></div>
   </section>
 
+  <section class="slide users">
+    <span class="tag">5 · 사용자 <span class="time">20초</span></span>
+    <h1 data-step="1">역할에 따라 쓰는 기능이 달라요</h1>
+    <div class="row">
+      <div class="card" data-step="2"><div class="n">1</div><div class="lg">로그인 없이</div><h3>게스트</h3><p>학교를 둘러보고<br><b>단체 예약, 게스트룸</b>을 신청해요</p></div>
+      <div class="card" data-step="2" style="transition-delay:.15s"><div class="n">2</div><div class="lg">아이디 로그인</div><h3>학생</h3><p><b>수리 요청</b>하고<br>「내 요청」에서 진행을 봐요</p></div>
+      <div class="card" data-step="2" style="transition-delay:.3s"><div class="n">3</div><div class="lg">아이디 로그인</div><h3>스태프</h3><p>학생 기능에 더해<br><b>식사 신청</b>, 커뮤니티로 <b>소통</b>해요</p></div>
+      <div class="card adm" data-step="3"><div class="n">4</div><div class="lg">운영처가 지정</div><h3>관리 스태프</h3><p>접수함에서 <b>처리하고<br>결과를 알려 줘요</b></p></div>
+    </div>
+    <div class="foot"><span>제주열방대학 앱</span><span class="dots"></span></div>
+  </section>
+
   <section class="slide s3">
-    <span class="tag">3 · 시연 <span class="time">45초</span></span>
+    <span class="tag">6 · 시연 <span class="time">45초</span></span>
     <div class="chips">
       <span class="chip">① 게스트 예약</span><span class="chip">② 수리 요청</span><span class="chip">③ 식사 신청</span><span class="chip">④ 관리자 처리</span>
       <span class="livebar"><button type="button" class="lb" id="reloadApp">↻ 앱 처음 화면</button><button type="button" class="lb" id="liveBtn">● 실제 앱으로 시연</button></span>
@@ -138,42 +307,109 @@ body.playing .foot,body.playing .help{visibility:hidden}
       </div>
       <div class="dp" data-step="4" data-only>
         <div class="shot"><span class="ph">사진 자리<br>시연캡처/04_관리자처리.jpg</span><img src="시연캡처/04_관리자처리.jpg" alt="" onerror="this.remove()"><i class="tap" style="left:73%;top:71%"></i></div>
-        <div class="dt"><div class="no">4</div><h2>간사가 접수함에서 처리</h2><div class="press"><span>누를 곳</span>「수리」 → 방금 요청 → 「완료 처리하기」</div><p>처리하면 요청한 사람에게 <b>바로 알림</b>이 가요.</p></div>
+        <div class="dt"><div class="no">4</div><h2>관리 스태프가 접수함에서 처리</h2><div class="press"><span>누를 곳</span>「수리」 → 방금 요청 → 「완료 처리하기」</div><p>처리하면 요청한 사람에게 <b>바로 알림</b>이 가요.</p></div>
       </div>
     </div>
     <div class="foot"><span>제주열방대학 앱</span><span class="dots"></span></div>
   </section>
 
-  <section class="slide s4">
-    <span class="tag">4 · 배운 점 <span class="time">45초</span></span>
-    <h1>만들면서 배운 것</h1>
-    <div class="row" data-focus="seq">
-      <div class="card" data-step="1"><div class="n">1</div><h3>게임은 어려웠어요</h3><p>영상·소리·글·진행 화면까지 총괄할 게 끝없었어요. <b>다음엔 단계별로 기획해 꼭 재도전!</b></p></div>
-      <div class="card" data-step="2"><div class="n">2</div><h3>사람이 준 확신</h3><p>유용할까? 받아들여질까? 이 의심은 주변의 <b>긍정적인 피드백과 응원</b>으로 풀렸어요.</p></div>
-      <div class="card" data-step="3"><div class="n">3</div><h3>혼자 총괄한 경험</h3><p>바이브 코딩으로 큰 일을 혼자 이끌어 봤어요. <b>큰 프로젝트를 유연하게 돌리는 사람이 되고 싶어요.</b></p></div>
+  <section class="slide build">
+    <span class="tag">7 · 만든 방법 <span class="time">35초</span></span>
+    <h1 data-step="1">기획부터 배포까지, AI와 함께</h1>
+    <div class="row">
+      <div class="card" data-step="2"><div class="n">1</div><h3>프롬프트로 설계·검증</h3><div class="flow"><span><i>1</i>기획서·화면 설계</span><span><i>2</i>프롬프트로 구현 지시</span><span><i>3</i>실제 화면에서 테스트</span><span><i>4</i>피드백·수정 반복</span></div></div>
+      <div class="card" data-step="2" style="transition-delay:.15s"><div class="n">2</div><h3>5개 언어, 자동 번역</h3><p>여러 나라 사람이 살고 오가는 캠퍼스라 <b>한·영·중·일·스페인어</b>로 써요. 커뮤니티 글과 단체톡은 <b>읽는 사람 언어로 자동 번역</b>돼요</p></div>
+      <div class="card" data-step="3"><div class="n">3</div><h3>DB가 지키는 개인정보</h3><p><b>행 단위 접근 규칙(RLS)</b>으로 내 신청은 나와 관리자만 열려요. <b>관리 권한</b>은 운영처만 줄 수 있어요</p></div>
+    </div>
+    <div class="foot"><span>Supabase(데이터) · Vercel(배포) · GitHub(코드 보관)</span><span class="dots"></span></div>
+  </section>
+
+  <section class="slide">
+    <span class="tag">8 · 지금 어디까지 <span class="time">20초</span></span>
+    <h1 data-step="1">지금은 시안, 다음은 시범 운영</h1>
+    <div class="road">
+      <div class="st now" data-step="1"><span class="k">지금</span><h3>중간 시안</h3><ul><li>인터넷 주소로 <b>누구나 열어 볼 수</b> 있어요</li><li>신청이 <b>실제 데이터</b>로 저장돼요</li></ul></div>
+      <div class="ar" data-step="2">→</div>
+      <div class="st" data-step="2"><span class="k">다음</span><h3>시범 운영</h3><ul><li><b>운영처 내부</b>에서 약 2주 사용해 보기</li><li><b>부서별 담당자</b>와 세부 사항 다듬기</li></ul></div>
+      <div class="ar" data-step="3">→</div>
+      <div class="st" data-step="3"><span class="k">목표</span><h3>캠퍼스 정식 사용</h3><ul><li><b>실제 과정·건물·지도</b> 내용 채우기</li><li>사진 사용 동의 확인</li></ul></div>
     </div>
     <div class="foot"><span>제주열방대학 앱</span><span class="dots"></span></div>
   </section>
 
-  <section class="slide cover">
-    <span class="tag">5 · 마무리 <span class="time">15초</span></span>
-    <h1 data-step="1">다음 단계</h1>
-    <p class="lead" data-step="2">지금은 <b style="color:#fff">시안 단계</b>예요.<br>더 많은 기능을 추가해<br><b style="color:#fff">열방대학 캠퍼스 안에서 직접 사용하는 것</b>이 목표예요.</p>
-    <div class="foot"><span data-step="3" style="font-size:44px;color:#fff;font-weight:700">감사합니다</span><span class="dots"></span></div>
+  <section class="slide s4">
+    <span class="tag">9 · 배운 점 <span class="time">60초</span></span>
+    <h1>만들면서 배운 것</h1>
+    <div class="row" data-focus="seq">
+      <div class="card" data-step="1"><div class="n">1</div><div class="lg">프로젝트 디렉팅</div><h3>혼자서, 큰 그림을</h3><p>기획·디자인·개발·배포를 혼자 총괄했어요. <b>AI와 상의해 큰 일을 이뤄 가는 힘</b>이 자랐어요</p></div>
+      <div class="card" data-step="2"><div class="n">2</div><div class="lg">사람의 몫</div><h3>딸깍, 하지만<br>딸깍이 아니다</h3><p>아이디어와 판단은 여전히 사람 몫. 끝없이 고민하고 공부해야 해요. <b>게임도 언젠가 꼭 완성할 거예요</b></p></div>
+      <div class="card" data-step="3"><div class="n">3</div><div class="lg">만드는 이유</div><h3>의미가 있어야<br>만들 수 있다</h3><p>AI 공해에 보태기보다 <b>사람과 사람을 잇는 데</b> AI를 써서, 더 나은 세상을 만들고 싶어요</p></div>
+    </div>
+    <div class="foot"><span>제주열방대학 앱</span><span class="dots"></span></div>
+  </section>
+
+  <section class="slide cover endw">
+    <div class="tx">
+      <span class="tag">10 · 마무리 <span class="time">25초</span></span>
+      <h1 data-step="1">사람을 잇는<br>도구를 만드는<br>사람</h1>
+      <p class="lead" data-step="1">캠퍼스 앱은 그 첫걸음이에요.<br>더 많은 것보다 <b style="color:#fff">더 의미 있는 것</b>으로<br><b style="color:#fff">세상의 문화를 바꾸고 싶어요.</b></p>
+      <div class="thanks" data-step="3">감사합니다</div>
+      <div class="foot"><span>제주열방대학 앱</span><span class="dots"></span></div>
+    </div>
+    <div class="gal" data-step="2">
+      <div class="gh">그리고, 지금 만들고 있는 것들</div>
+      <div class="gg">
+        <div class="gi" style="background-image:url('프로젝트/adventure.jpg');background-position:center 22%"><div class="cp"><small>게임</small><b>제주 어드벤처</b><span>처음 기획한 제주 여행 게임</span></div></div>
+        <div class="gi" style="background-image:url('프로젝트/aioffice.jpg')"><div class="cp"><small>실험</small><b>AI 오피스</b><span>AI 직원과 함께 일하는 3D 사무실</span></div></div>
+        <div class="gi" style="background-image:url('프로젝트/today.jpg');background-position:left top"><div class="cp"><small>공통 과제</small><b>오늘 제주</b><span>공통 과제로 만든 오름 추천</span></div></div>
+        <div class="gi" style="background-image:url('프로젝트/tabacare.jpg');background-position:left top"><div class="cp"><small>사업 구상</small><b>타바케어</b><span>브랜드 랜딩·경쟁사 분석·설문</span></div></div>
+      </div>
+      <div class="mini"><i style="background-image:url('프로젝트/runner.jpg')"></i><i style="background-image:url('프로젝트/farm.jpg')"></i><span><b>미니 게임</b><br>귤이 러너 3D · 제주 감귤 농장</span></div>
+    </div>
   </section>
 
   <div id="cap"></div>
   <div id="toast"></div>
-  <div class="help">→ 또는 클릭: 하나씩 · ← 되돌리기 · F 전체 화면 · P 음성 재생 · 3장: 앱 바깥을 누르면 다음</div>
+  <div class="help">→ 또는 클릭: 하나씩 · ← 되돌리기 · F 전체 화면 · P 음성 재생 · E 수정 모드 · N 대본 · 6장: 앱 바깥을 누르면 다음</div>
 </div>
 
+<!-- 발표 대본: [번호, 장(0부터), 움직임 단계, 읽을 문장] -->
+<script type="application/json" id="script-data">
+[["f0-1", 0, 0, "안녕하십니까. 제주열방대학 캠퍼스 앱을 만든 원성연입니다."],
+["n2-1", 1, 1, "저는 현재 제주열방대학 운영처에서 간사로 봉사하고 있습니다."],
+["n2-2", 1, 2, "열방대학은 국제 예수전도단이 1978년 하와이 코나에서 시작한 국제 대학으로, 지금은 140여 개 나라에 베이스가 있고, 제주는 코나와 함께 손꼽히는 큰 캠퍼스입니다.\n열방대학에선 신앙 기본 훈련인 DTS와 선교 훈련이 주로 진행되며, 1년 네 쿼터 동안 수백에서 수천명의 사람들이 오갑니다.\n저는 이 학교의 운영처, 즉 학교가 돌아가기 위한 모든 잡다한 업무를 맡고 있는데요, 다양한 외부 단체 팀까지 늘 사람이 오가다 보니 다양한 요청이 끊이지 않습니다."],
+["f1-1", 2, 1, "문제는 이 요청들이 모두 흩어져 있다는 것입니다."],
+["n3-2", 2, 2, "시설 예약, 수리, 굿즈 구매가 카톡, 전화, 엑셀, 종이로 따로 들어오고, 담당자는 그것을 하나하나 찾아 챙겨야 했습니다."],
+["f2-1", 3, 1, "그래서 흩어진 신청을 하나의 앱으로 모았습니다."],
+["n5-2", 3, 2, "게스트도, 학생도, 스텝도 이 앱 하나로 신청합니다."],
+["f2-3", 3, 3, "관리자는 한 화면에서 처리하고, 처리 결과를 앱이 알아서 알려 줍니다."],
+["n4-1", 4, 1, "사용자는 역할에 따라 네 가지입니다."],
+["n4-2", 4, 2, "손님은 로그인 없이 학교를 둘러보고 예약하고,\n학생은 수리를 요청하고 진행 상황을 확인합니다.\n스태프는 식사 신청과 소통 기능까지 넓혔습니다."],
+["n4-3", 4, 3, "그리고 관리 스태프가 접수함에서 이 모든 요청을 받아 처리합니다."],
+["f3-1", 5, 1, "실제 화면으로 보겠습니다. 로그인 없이 들어오면 학교 소개와 챗봇, 예약 화면이 나옵니다."],
+["f3-2", 5, 2, "로그인하면 탭 구성이 바뀝니다. 수리를 요청하면 지금 어디까지 진행됐는지 바로 보입니다."],
+["f3-3", 5, 3, "매주 따로 받던 식수 신청도 이제 여기서 한 번에 받습니다."],
+["n6-4", 5, 4, "관리 스태프는 접수함에서 처리하고, 버튼 하나로 요청한 사람에게 알림을 보냅니다."],
+["n7-1", 6, 1, "이 앱은 기획부터 배포까지 AI와 함께 만들었습니다."],
+["n7-2", 6, 2, "기획서와 화면 설계를 프롬프트로 바꿔 AI에게 구현을 맡기고, 직접 눌러 보며 어긋난 곳을 다시 고치는 과정을 수십 번 반복했습니다.\n또 여러 나라 사람이 함께 사는 캠퍼스라 다섯 개 언어를 넣고, 글과 단체톡은 읽는 사람의 언어로 자동 번역되게 했습니다."],
+["n7-3", 6, 3, "개인정보는 데이터베이스 단계에서 지킵니다. 내 신청은 나와 관리자만 볼 수 있습니다."],
+["n8-1", 7, 1, "지금은 누구나 열어 볼 수 있는 시안 단계입니다."],
+["n8-2", 7, 2, "다음으로 운영처에서 2주 동안 직접 써 보고, 부서별 담당자와 세부 사항을 다듬겠습니다."],
+["n8-3", 7, 3, "그리고 캠퍼스에서 정식으로 쓰는 것이 목표입니다."],
+["n9-1", 8, 1, "만들면서 배운 점은 세 가지입니다. 첫째, 혼자서도 큰 그림을 이끌 수 있다는 것입니다. 기획부터 배포까지 혼자 총괄해 보면서, 한 사람이 AI와 함께 큰일을 해내는 시대를 실감했습니다."],
+["n9-2", 8, 2, "둘째, 딸깍이지만 딸깍이 아닙니다. 버튼 한 번이면 될 것 같아도, 무엇을 만들지 정하고 판단하는 일은 결국 사람의 몫이었습니다. 처음 도전한 게임은 그림, 소리, 게임성까지 챙길 것이 끝이 없어 아직 미완성이지만, 언젠가 꼭 완성하겠습니다."],
+["n9-3", 8, 3, "셋째, 의미가 있어야 만들 수 있습니다. 매 순간 이것이 정말 의미 있는지 되물었습니다. AI로 저품질 콘텐츠를 쏟아내기보다, 사람에게 정말 필요한 것을 만들고 싶습니다."],
+["n10-1", 9, 1, "오늘 보여 드린 앱은 흩어진 요청을 이었지만, 결국 그 너머의 사람과 사람을 잇는 일이었습니다. 저는 그런 도구를 만드는 사람이 되고 싶습니다."],
+["n10-2", 9, 2, "오른쪽은 이번 부트캠프에서 시도해 본 작업들입니다. 여기서 배운 것들을 계속 이어 가겠습니다."],
+["n10-3", 9, 3, "들어 주셔서 감사합니다."]]
+</script>
 <script>
 const stage = document.getElementById('stage');
 const slides = [...document.querySelectorAll('.slide')];
 const maxStep = slides.map(s => Math.max(0, ...[...s.querySelectorAll('[data-step]')].map(e => +e.dataset.step)));
 let cur = 0, step = 0;
 
-slides.forEach(s => { s.querySelector('.dots').innerHTML = slides.map(() => '<i></i>').join(''); });
+slides.forEach(s => { const d = s.querySelector('.dots'); if (d) d.innerHTML = slides.map(() => '<i></i>').join(''); });
 
 function paint(){
   slides.forEach((s, i) => {
@@ -208,11 +444,15 @@ function prev(){
   paint();
 }
 function fit(){
-  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  const w = innerWidth - (document.body.classList.contains('notes') ? document.getElementById('notes').offsetWidth : 0);
+  const k = Math.min(w / 1920, innerHeight / 1080);
+  stage.style.left = (w / 2) + 'px';
   stage.style.transform = 'translate(-50%,-50%) scale(' + k + ')';
 }
 addEventListener('resize', fit);
 addEventListener('keydown', e => {
+  if (e.target.isContentEditable) return;
+  if (document.body.classList.contains('editing')) { if (e.key === 'Escape') setEditing(false); return; }
   if (playing) { if (e.key === 'Escape') stopPlay(); else if (e.key !== 'f' && e.key !== 'F') return; }
   if (e.key === 'p' || e.key === 'P') { autoplay(); return; }
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
@@ -222,23 +462,10 @@ addEventListener('keydown', e => {
   else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
 });
 /* 음성과 함께 재생: [음성번호, 장, 단계, 자막] */
-const CUES = [
- ['1-1',0,1,'신청은 늘 흩어져서 들어와요. 그래서 확인은 자꾸 쌓였어요.'],
- ['1-2',0,2,'수리, 예약, 게스트룸, 식사. 카톡, 종이, 전화로 나뉘어서, 간사가 일일이 챙겨야 했어요.'],
- ['2-1',1,1,'그래서 한 앱에 모았어요.'],
- ['2-2',1,2,'게스트, 학생, 간사 누구나 여기서 신청해요.'],
- ['2-3',1,3,'관리자 모드에서 한눈에 처리하고요. 처리 상태와 식사 마감도 앱이 바로 알려 줘요.'],
- ['3-1',2,1,'외부 단체는 로그인 없이 여기서 바로 신청해요. 누르면 접수 완료 화면이 나와요.'],
- ['3-2',2,2,'수리는 사진과 함께 올려요. 접수부터 완료까지 어디쯤인지 앱에서 볼 수 있어요.'],
- ['3-3',2,3,'식사는 열 머리글 한 번으로 일주일치를 골라요. 마감 시간이 보이고, 지나면 알림이 가요.'],
- ['3-4',2,4,'간사는 접수함에서 한눈에 보고 처리해요. 누르면 요청한 사람에게 바로 알려 줘요.'],
- ['4-1',3,1,'처음엔 제주 여행 게임 앱을 기획했어요. 그런데 영상, 소리, 글까지 챙길 게 끝이 없었고, 재미만을 위한 앱이라 이게 정말 재밌나, 하는 의심이 컸어요. 다음엔 단계별로 기획해서 꼭 다시 도전할게요.'],
- ['4-2',3,2,'이 앱도 유용할까, 의심했지만, 주변의 피드백과 응원이 확신을 줬어요.'],
- ['4-3',3,3,'바이브 코딩으로 큰 프로젝트를 혼자 총괄해 봤어요. 이 경험을 쌓아서, 큰 일을 유연하게 돌리는 사람이 되고 싶어요.'],
- ['5-1',4,1,'다음 단계예요.'],
- ['5-2',4,2,'지금은 시안 단계예요. 더 많은 기능을 추가해서 열방대학 캠퍼스 안에서 직접 사용하는 것이 목표예요.'],
- ['5-3',4,3,'감사합니다.']
-];
+const CUES = JSON.parse(document.getElementById('script-data').textContent);
+const SC_KEY = 'slide-script-v1', SC_ORIG = {};
+CUES.forEach(c => { SC_ORIG[c[0]] = c[3]; });
+try { const o = JSON.parse(localStorage.getItem(SC_KEY) || '{}'); CUES.forEach(c => { const v = o[c[0]]; if (v && v.o === c[3]) c[3] = v.t; }); } catch (e) {}
 let playing = false, runId = 0, curAudio = null;
 const capEl = document.getElementById('cap'), playBtn = document.getElementById('playbtn');
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -291,13 +518,13 @@ async function autoplay(){
     step = st; paint(); await wait(450);
     if (rid !== runId) return;
     await playCue(id, tx);
-    if (si === 2) await wait(1500);       /* 시연 장면은 앱을 누르는 시간만큼 잠깐 쉬어요 */
+    if (si === 5) await wait(1500);       /* 시연 장면은 앱을 누르는 시간만큼 잠깐 쉬어요 */
   }
   await wait(1500);
   if (rid === runId) stopPlay();
 }
 playBtn.addEventListener('click', e => { e.stopPropagation(); autoplay(); playBtn.blur(); });
-stage.addEventListener('click', () => { if (!playing) next(); });
+stage.addEventListener('click', () => { if (!playing && !document.body.classList.contains('editing')) next(); });
 
 /* 실제 앱으로 시연: 기본은 켬. 인터넷이 없거나 10초 안에 안 열리면 캡처 사진으로 바꿔요.
    주소에 ?app=다른주소 를 붙이면 그 앱을 띄워요(예: 내 컴퓨터에서 시험할 때) */
@@ -337,6 +564,140 @@ if (qp.has('still')) {
   setLive(false);
   if (qp.get('cap')) { capEl.textContent = qp.get('cap'); capEl.classList.add('on'); }
 }
+/* ---------- 수정 모드: 글자를 직접 고치고, 이 브라우저에 자동 저장 · 「파일로 저장」으로 새 HTML 내려받기 ---------- */
+const ED_KEY = 'slide-edits-v1';
+const ED_SEL = '.tag,h1,h2,h3,h4,p,li,.q,.k,.en,.lg,.lb2,.who,.ev,.press,.chip,.flow span,.thanks,.road .st .k,.foot>span:first-child,.dt .no,.card .n';
+const edEls = [];
+slides.forEach((sl, si) => {
+  let k = 0;
+  sl.querySelectorAll(ED_SEL).forEach(el => {
+    if (el.closest('[data-eid]') || el.querySelector(ED_SEL)) return;   /* 가장 안쪽 글자만 */
+    if (el.closest('.liveshot,.livebar,.shot')) return;
+    el.dataset.eid = si + '.' + (k++); el.dataset.orig = el.innerHTML; edEls.push(el);
+  });
+});
+function edLoad(){ try { return JSON.parse(localStorage.getItem(ED_KEY) || '{}'); } catch (e) { return {}; } }
+function edStore(m){ try { localStorage.setItem(ED_KEY, JSON.stringify(m)); } catch (e) {} }
+(function applyEdits(){
+  const m = edLoad();
+  edEls.forEach(el => { const v = m[el.dataset.eid]; if (v && v.o === el.dataset.orig) { el.innerHTML = v.h; el.classList.add('chg'); } });
+})();
+const edMsg = document.getElementById('edmsg');
+function setEditing(on){
+  if (on && playing) stopPlay();
+  document.body.classList.toggle('editing', on);
+  edEls.forEach(el => { if (on) el.setAttribute('contenteditable', 'true'); else el.removeAttribute('contenteditable'); });
+  if (!on && document.activeElement) document.activeElement.blur();
+  edMsg.textContent = '';
+}
+edEls.forEach(el => {
+  el.addEventListener('input', () => {
+    const m = edLoad();
+    if (el.innerHTML === el.dataset.orig) { delete m[el.dataset.eid]; el.classList.remove('chg'); }
+    else { m[el.dataset.eid] = {o: el.dataset.orig, h: el.innerHTML}; el.classList.add('chg'); }
+    edStore(m); edMsg.textContent = '저장됨';
+  });
+  el.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text')); });
+});
+document.getElementById('edbar').addEventListener('click', e => e.stopPropagation());
+document.getElementById('editbtn').addEventListener('click', e => { e.stopPropagation(); setEditing(true); e.currentTarget.blur(); });
+document.getElementById('edDone').addEventListener('click', () => setEditing(false));
+document.getElementById('edPrev').addEventListener('click', () => { if (cur > 0) { cur--; step = maxStep[cur]; paint(); } });
+document.getElementById('edNext').addEventListener('click', () => { if (cur < slides.length - 1) { cur++; step = maxStep[cur]; paint(); } });
+document.getElementById('edReset').addEventListener('click', () => {
+  if (!confirm((cur + 1) + '장에서 고친 글자를 모두 원래대로 되돌릴까요?')) return;
+  const m = edLoad();
+  slides[cur].querySelectorAll('[data-eid]').forEach(el => { delete m[el.dataset.eid]; el.innerHTML = el.dataset.orig; el.classList.remove('chg'); });
+  edStore(m); edMsg.textContent = '되돌렸어요';
+});
+document.getElementById('edSave').addEventListener('click', () => {
+  /* 고친 글자를 원본으로 굳힌 HTML 파일을 내려받아요 → 원래 파일과 바꿔 넣으면 돼요 */
+  document.getElementById('script-data').textContent = '\n' + JSON.stringify(CUES).replace(/\],\[/g, '],\n[').replace(/<\//g, '<\\/') + '\n';
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.body.classList.remove('editing', 'playing', 'live', 'notes');
+  doc.querySelectorAll('#nlist').forEach(el => el.innerHTML = '');
+  doc.querySelectorAll('[data-eid]').forEach(el => { el.removeAttribute('contenteditable'); el.removeAttribute('data-eid'); el.removeAttribute('data-orig'); el.classList.remove('chg'); if (!el.className) el.removeAttribute('class'); });
+  doc.querySelectorAll('.slide').forEach((sl, i) => sl.classList.toggle('on', i === 0));
+  doc.querySelectorAll('[data-step]').forEach(el => el.classList.remove('in', 'past', 'dim', 'act'));
+  doc.querySelectorAll('.card').forEach(el => el.classList.remove('act', 'past', 'dim'));
+  doc.querySelectorAll('.chip').forEach(el => el.classList.remove('act', 'done'));
+  doc.querySelectorAll('.dots').forEach(el => el.innerHTML = '');
+  const fr = doc.getElementById('appFrame'); if (fr) fr.removeAttribute('src');
+  ['cap', 'toast'].forEach(id => { const x = doc.getElementById(id); if (x) { x.className = ''; x.textContent = ''; } });
+  doc.getElementById('stage').removeAttribute('style');
+  const out = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([out], {type: 'text/html'}));
+  a.download = '발표슬라이드.html'; document.body.appendChild(a); a.click(); a.remove();
+  edMsg.textContent = '내려받았어요. 발표자료 폴더의 원래 파일과 바꿔 넣으세요';
+});
+addEventListener('keydown', e => { if ((e.key === 'e' || e.key === 'E') && !document.body.classList.contains('editing') && !playing && !e.target.isContentEditable) setEditing(true); });
+/* ---------- 대본 창: 오른쪽에 띄우고 바로 고치기 ---------- */
+const nlist = document.getElementById('nlist');
+const escT = t => t.replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
+const secOf = t => Math.round(t.length / 7);
+function scLoad(){ try { return JSON.parse(localStorage.getItem(SC_KEY) || '{}'); } catch (e) { return {}; } }
+function noteTotal(){ const sec = CUES.reduce((n, c) => n + secOf(c[3]), 0); document.getElementById('ntot').textContent = '약 ' + Math.floor(sec / 60) + '분 ' + (sec % 60) + '초'; }
+function noteRender(){
+  nlist.innerHTML = slides.map((sl, i) => {
+    const cs = CUES.filter(c => c[1] === i); if (!cs.length) return '';
+    const name = ((sl.querySelector('.tag') || {}).firstChild || {}).textContent || (i === 0 ? '표지' : (i + 1) + '장');
+    return '<section class="ns" data-si="' + i + '"><h5>' + escT(i === 0 ? '1 · 표지' : name.trim()) + ' <span data-sec>약 ' + cs.reduce((n, c) => n + secOf(c[3]), 0) + '초</span></h5>'
+      + cs.map(c => '<div class="nl" data-st="' + c[2] + '"><i title="이 장면으로 가기" data-go="' + i + '.' + c[2] + '">' + (c[2] || '·') + '</i><div class="nt' + (c[3] !== SC_ORIG[c[0]] ? ' chg' : '') + '" data-id="' + c[0] + '" contenteditable="true" spellcheck="false">' + escT(c[3]) + '</div></div>').join('')
+      + '</section>';
+  }).join('');
+  noteTotal(); noteSync(true);
+}
+let noteCur = -1;
+function noteSync(force){
+  if (!document.body.classList.contains('notes')) return;
+  nlist.querySelectorAll('.ns').forEach(sec => {
+    const on = +sec.dataset.si === cur; sec.classList.toggle('on', on);
+    sec.querySelectorAll('.nl').forEach(l => { const st = +l.dataset.st; l.classList.toggle('now', on && st === step); l.classList.toggle('done', on && st < step); });
+  });
+  if (force || noteCur !== cur) {
+    noteCur = cur;
+    const sec = nlist.querySelector('.ns[data-si="' + cur + '"]');
+    if (sec && !nlist.contains(document.activeElement)) nlist.scrollTo({top: sec.offsetTop - nlist.offsetTop - 4, behavior: force ? 'auto' : 'smooth'});
+  }
+}
+const paint0 = paint;
+paint = function(){ paint0(); noteSync(); };
+function setNotes(on){
+  document.body.classList.toggle('notes', on);
+  try { localStorage.setItem('slide-notes-open', on ? '1' : '0'); } catch (e) {}
+  fit(); if (on) noteRender();
+}
+nlist.addEventListener('input', e => {
+  const el = e.target.closest('.nt'); if (!el) return;
+  const id = el.dataset.id, c = CUES.find(x => x[0] === id); if (!c) return;
+  c[3] = el.innerText.replace(/\r/g, '').replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  const m = scLoad();
+  if (c[3] === SC_ORIG[id]) { delete m[id]; el.classList.remove('chg'); } else { m[id] = {o: SC_ORIG[id], t: c[3]}; el.classList.add('chg'); }
+  try { localStorage.setItem(SC_KEY, JSON.stringify(m)); } catch (er) {}
+  const sec = el.closest('.ns'); sec.querySelector('[data-sec]').textContent = '약 ' + CUES.filter(x => x[1] === +sec.dataset.si).reduce((n, x) => n + secOf(x[3]), 0) + '초';
+  noteTotal();
+});
+nlist.addEventListener('paste', e => { if (!e.target.closest('.nt')) return; e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text').replace(/\r/g, '')); });
+nlist.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.isComposing) return;
+  e.preventDefault();
+  if (e.shiftKey) document.execCommand('insertLineBreak') || document.execCommand('insertText', false, '\n');
+  else e.target.blur();
+});
+nlist.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (!g) return; const [si, st] = g.dataset.go.split('.').map(Number); cur = si; step = st; paint(); });
+document.getElementById('nreset').addEventListener('click', () => {
+  if (!confirm((cur + 1) + '장 대본을 원래대로 되돌릴까요?')) return;
+  const m = scLoad(); CUES.forEach(c => { if (c[1] === cur) { c[3] = SC_ORIG[c[0]]; delete m[c[0]]; } });
+  try { localStorage.setItem(SC_KEY, JSON.stringify(m)); } catch (er) {}
+  noteRender();
+});
+document.getElementById('notebtn').addEventListener('click', e => { e.stopPropagation(); setNotes(!document.body.classList.contains('notes')); e.currentTarget.blur(); });
+document.getElementById('nclose').addEventListener('click', () => setNotes(false));
+document.getElementById('notes').addEventListener('click', e => e.stopPropagation());
+addEventListener('keydown', e => { if ((e.key === 'n' || e.key === 'N') && !e.target.isContentEditable && !document.body.classList.contains('editing')) setNotes(!document.body.classList.contains('notes')); });
+if (!qp.has('still')) { let o = false; try { o = localStorage.getItem('slide-notes-open') === '1'; } catch (e) {} if (o) setNotes(true); }
 </script>
 </body>
 </html>
